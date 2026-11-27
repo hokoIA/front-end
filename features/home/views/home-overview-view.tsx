@@ -7,6 +7,8 @@ import { PlatformBadge } from "@/components/platforms/platform-badge";
 import { useGoalsQuery } from "@/hooks/api/use-goals-queries";
 import { useKanbanBoardDataQuery } from "@/hooks/api/use-kanban-queries";
 import { useTeamMembersQuery } from "@/hooks/api/use-team-queries";
+import { useRbacMeQuery } from "@/hooks/api/use-rbac-queries";
+import { useAgencyStrategicAttentionQuery } from "@/hooks/api/use-strategic-executions-queries";
 import { useCustomersIntegrationSummaries } from "@/features/integrations/hooks/use-customers-integration-summaries";
 import type { CustomerIntegrationSummary } from "@/features/integrations/types/customer-summary";
 import { normalizeGoal } from "@/features/goals/utils/normalize-goal";
@@ -21,6 +23,7 @@ import type {
 import type { GoalUiModel } from "@/features/goals/types/ui";
 import type { KanbanCardUi, KanbanColumnUi } from "@/features/kanban/types/ui";
 import { cn } from "@/lib/utils/cn";
+import { rbacAllows } from "@/lib/types/rbac";
 import type { LucideIcon } from "lucide-react";
 import {
   AlertTriangle,
@@ -68,6 +71,7 @@ type PriorityItem = {
   detail: string;
   href: string;
   tone: PriorityTone;
+  customerId?: string;
 };
 
 function todayKey() {
@@ -180,10 +184,11 @@ function StatCard({
   );
 }
 
-function PriorityRow({ item }: { item: PriorityItem }) {
+function PriorityRow({ item, onNavigate }: { item: PriorityItem; onNavigate?: () => void }) {
   return (
     <Link
       href={item.href}
+      onClick={onNavigate}
       className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-lg border border-hk-border-subtle bg-hk-surface px-3 py-3 transition-colors hover:border-hk-border hover:bg-hk-surface-muted/70"
     >
       <span
@@ -222,6 +227,7 @@ function EmptyLine({ children }: { children: React.ReactNode }) {
 export function HomeOverviewView() {
   const {
     customers,
+    selectCustomer,
     isReady,
     isLoadingCustomers,
   } = useSelectedCustomer();
@@ -234,6 +240,12 @@ export function HomeOverviewView() {
   const goalsQ = useGoalsQuery(isReady);
   const kanbanQ = useKanbanBoardDataQuery(isReady);
   const teamQ = useTeamMembersQuery(isReady);
+  const rbacQ = useRbacMeQuery();
+  const canReadStrategicAttention = rbacAllows(rbacQ.data, "strategic:read");
+  const strategicAttentionQ = useAgencyStrategicAttentionQuery(
+    rbacQ.isSuccess && canReadStrategicAttention,
+    20,
+  );
 
   const rawGoals = goalsQ.data;
   const goals = useMemo(
@@ -392,6 +404,40 @@ export function HomeOverviewView() {
   }, [kanbanCards, kanbanColumns, nextWeek, today]);
 
   const priorityItems = useMemo<PriorityItem[]>(() => {
+    const strategicItems = (strategicAttentionQ.data?.items ?? []).map((item) => {
+      if (item.type === "strategic_decision_pending") {
+        return {
+          id: `strategic-decision-${item.id_decision}`,
+          title: item.title || "Decisão estratégica pendente",
+          eyebrow: "Decisão estratégica pendente",
+          detail: item.customer_name,
+          href: "/analises/execucoes",
+          tone: "danger" as const,
+          customerId: String(item.id_customer),
+        };
+      }
+      if (item.type === "strategic_execution_failed") {
+        return {
+          id: `strategic-failed-${item.id_execution}`,
+          title: item.customer_name,
+          eyebrow: "Inteligência estratégica",
+          detail: "A execução mais recente precisa de atenção",
+          href: "/analises/execucoes",
+          tone: "warning" as const,
+          customerId: String(item.id_customer),
+        };
+      }
+      return {
+        id: `strategic-progress-${item.id_execution}`,
+        title: item.customer_name,
+        eyebrow: "Inteligência estratégica",
+        detail: item.execution_status === "queued" ? "Execução aguardando processamento" : "Execução em processamento",
+        href: "/analises/execucoes",
+        tone: "info" as const,
+        customerId: String(item.id_customer),
+      };
+    });
+
     const renewalItems = integrationStats.renewalCustomers
       .slice(0, 3)
       .map((summary) => ({
@@ -427,7 +473,7 @@ export function HomeOverviewView() {
         };
       });
 
-    return [...renewalItems, ...overdueGoals, ...dueCards].slice(0, 8);
+    return [...strategicItems, ...renewalItems, ...overdueGoals, ...dueCards].slice(0, 8);
   }, [
     customers,
     customersById,
@@ -435,6 +481,7 @@ export function HomeOverviewView() {
     integrationStats.renewalCustomers,
     kanbanTiming.dueSoon,
     kanbanTiming.overdue,
+    strategicAttentionQ.data?.items,
     today,
   ]);
 
@@ -541,18 +588,27 @@ export function HomeOverviewView() {
           </div>
 
           <div className="grid gap-2">
+            {canReadStrategicAttention && strategicAttentionQ.isError ? (
+              <div className="rounded-lg border border-hk-border-subtle bg-hk-warning-soft px-3 py-2 text-sm text-hk-ink" role="alert">
+                Não foi possível consultar a atenção estratégica agora. As demais prioridades continuam disponíveis.
+              </div>
+            ) : null}
             {loading ? (
               Array.from({ length: 5 }).map((_, index) => (
                 <div key={index} className="hk-skeleton h-[76px] rounded-lg" />
               ))
             ) : priorityItems.length > 0 ? (
               priorityItems.map((item) => (
-                <PriorityRow key={item.id} item={item} />
+                <PriorityRow
+                  key={item.id}
+                  item={item}
+                  onNavigate={item.customerId ? () => selectCustomer(item.customerId!) : undefined}
+                />
               ))
             ) : (
               <EmptyLine>
-                Nenhuma prioridade crítica encontrada nas conexões, metas ou
-                cards abertos.
+                Nenhuma prioridade crítica encontrada na inteligência,
+                conexões, metas ou cards abertos.
               </EmptyLine>
             )}
           </div>
@@ -623,7 +679,7 @@ export function HomeOverviewView() {
                 Metas chegando ao fim
               </h2>
               <p className="text-sm text-hk-muted">
-                Próximos encerramentos e análises pendentes.
+                Próximos encerramentos e avaliações pendentes.
               </p>
             </div>
             <CalendarClock className="size-5 text-hk-action" />

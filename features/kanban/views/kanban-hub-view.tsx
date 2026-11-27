@@ -711,7 +711,7 @@ export function KanbanHubView() {
         }
         description={
           confirm?.kind === "column"
-            ? `A coluna "${confirm.column.name}" será removida. Verifique na API o efeito sobre os cards.`
+            ? `A coluna "${confirm.column.name}" será removida. Cards vinculados a ela poderão ser afetados.`
             : confirm?.kind === "card"
               ? `O card "${confirm.card.title}" será excluído.`
               : confirm?.kind === "label"

@@ -203,8 +203,7 @@ export function GoalCreateFlow({
               Nova meta
             </DialogTitle>
             <DialogDescription className="text-white/85">
-              Etapa {step + 1} de {STEPS.length}: {STEPS[step]}. Campos alinhados
-              ao contrato real do backend.
+              Etapa {step + 1} de {STEPS.length}: {STEPS[step]}.
             </DialogDescription>
           </DialogHeader>
           <div className="mt-4 flex gap-1">
@@ -237,7 +236,7 @@ export function GoalCreateFlow({
                 </Select>
               </div>
               <div className="grid gap-2">
-                <Label>Plataforma (platform_name)</Label>
+                <Label>Plataforma</Label>
                 <Select value={platform_name} onValueChange={setPlatformName}>
                   <SelectTrigger>
                     <SelectValue />
@@ -252,7 +251,7 @@ export function GoalCreateFlow({
                 </Select>
               </div>
               <div className="grid gap-2">
-                <Label>Tipo de meta (tipo_meta)</Label>
+                <Label>Tipo de meta</Label>
                 <Input
                   value={tipo_meta}
                   onChange={(e) => setTipoMeta(e.target.value)}
@@ -273,7 +272,7 @@ export function GoalCreateFlow({
           {step === 1 && (
             <div className="space-y-3">
               <p className="text-sm font-medium text-hk-deep">Descrição</p>
-              <Label htmlFor="goal-desc">Descrição (descricao)</Label>
+              <Label htmlFor="goal-desc">Descrição</Label>
               <Textarea
                 id="goal-desc"
                 rows={8}
@@ -289,7 +288,7 @@ export function GoalCreateFlow({
               <p className="text-sm font-medium text-hk-deep">Período</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="grid gap-2">
-                  <Label htmlFor="g-ini">Início (data_inicio)</Label>
+                  <Label htmlFor="g-ini">Início</Label>
                   <Input
                     id="g-ini"
                     type="date"
@@ -298,7 +297,7 @@ export function GoalCreateFlow({
                   />
                 </div>
                 <div className="grid gap-2">
-                  <Label htmlFor="g-fim">Fim (data_fim)</Label>
+                  <Label htmlFor="g-fim">Fim</Label>
                   <Input
                     id="g-fim"
                     type="date"
@@ -308,8 +307,7 @@ export function GoalCreateFlow({
                 </div>
               </div>
               <p className="text-xs text-hk-muted">
-                Novas metas são enviadas com <strong>status: ativo</strong>, como
-                esperado pelo backend na criação.
+                A meta será criada como ativa e permanecerá vigente durante o período informado.
               </p>
             </div>
           )}

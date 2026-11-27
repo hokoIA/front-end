@@ -79,7 +79,7 @@ export function GoalsOverviewBar(props: {
           loading={props.loading}
         />
         <Stat
-          label="Prontas p/ gerar análise"
+          label="Prontas para avaliação"
           value={props.readyForFinalHint}
           hint=""
           loading={props.loading}

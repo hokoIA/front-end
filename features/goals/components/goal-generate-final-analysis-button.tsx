@@ -36,9 +36,9 @@ export function GoalGenerateFinalAnalysisButton({
       disabled={blocked}
       title={
         periodNotEnded
-          ? "Disponível após a data de fim do período (contrato do backend)."
+          ? "Disponível após a data de fim do período."
           : hasAnalysis
-            ? "Esta meta já possui análise registrada."
+            ? "Esta meta já possui avaliação registrada."
             : undefined
       }
       onClick={() => {
@@ -46,7 +46,7 @@ export function GoalGenerateFinalAnalysisButton({
           try {
             await gen.mutateAsync({ idGoal });
             toast.success(
-              "Análise gerada. A meta foi atualizada com o texto e o status retornados pelo backend.",
+              "Avaliação gerada e registrada na meta.",
             );
           } catch (e) {
             const msg =
@@ -54,7 +54,7 @@ export function GoalGenerateFinalAnalysisButton({
                 ? e.message
                 : e instanceof Error
                   ? e.message
-                  : "Não foi possível gerar a análise.";
+                  : "Não foi possível gerar a avaliação.";
             toast.error(msg);
           }
         })();
@@ -65,7 +65,7 @@ export function GoalGenerateFinalAnalysisButton({
       ) : (
         <CheckCircle2 className="h-4 w-4" aria-hidden />
       )}
-      Gerar análise do período
+      Gerar avaliação do período
     </Button>
   );
 }

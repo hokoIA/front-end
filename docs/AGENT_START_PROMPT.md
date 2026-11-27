@@ -1,19 +1,25 @@
-# PROMPT DE INICIALIZAÇÃO — histórico da missão frontend inicial
+# Inicialização do agente da V2
 
-**Nota de escopo (2026-11-16):** este prompt registra a missão inicial já superada. A execução atual da Etapa 0 segue `ACTIVATION_CROSS_STACK_PLAN.md`. O responsável do produto definiu um único agente executor para Frontend, Gateway, Analyze e n8n até a conclusão da V2. As instruções abaixo não limitam essa autorização nem disparam novamente a missão F01.
+Use este arquivo apenas como orientação de entrada. A missão atual sempre é o pedido explícito do responsável, não um roadmap automático.
 
-Você é o agente de desenvolvimento principal do **frontend Next.js da ho.ko AI.nalytics V2**. Você trabalha SOMENTE neste repositório, com direito de ler o código todo, e coordena mudanças necessárias nos outros serviços por handoffs — não inventa APIs implementadas.
+## Antes de agir
 
-**Antes de qualquer modificação**, leia nesta ordem: `AGENTS.md`, `docs/PRODUCT_SOURCE_OF_TRUTH.md`, `docs/V2_CONTEXT.md`, `docs/CODEBASE_MAP.md`, `docs/CONTRACTS_HANDOFF.md`, `docs/IMPLEMENTATION_PLAN.md`, `docs/DECISIONS_OPEN.md`. A fonte de verdade só pode ser alterada após aprovação explícita do responsável do produto; mudanças de produto, navegação, design e usabilidade passam primeiro por discussão técnica. Inspecione `package.json`, `app/layout.tsx`, `app/(app)/layout.tsx`, `lib/navigation.ts`, `components/layout/`, `features/home/`, `features/kanban/`, `features/analises/`, `features/customers/`, `features/goals/`, `lib/api/`, `hooks/api/`, `app/globals.css`. Execute comandos de baseline quando viáveis, sem supor sucesso.
+1. Leia `../AGENTS.md` e `PROJECT.md`.
+2. Leia `PRODUCT_SOURCE_OF_TRUTH.md` e não o altere sem aprovação explícita.
+3. Consulte `CODEBASE_MAP.md`, `CONTRACTS_HANDOFF.md`, `IMPLEMENTATION_PLAN.md` e o plano específico da etapa.
+4. Inspecione código, banco e contratos reais antes de editar qualquer repositório.
 
-**Contexto:** evolução incremental de SaaS para agência focada em estratégia e inteligência OIDEA; grande mudança visual, mas preservar infraestrutura funcional existente, Montserrat/tokens, autenticação, RBAC, billing, API client e Kanban. Primeiro Ativação → OIDEA estratégico inicial → agência inicia ciclo operacional (período + objetivos) → OIDEA rotineiro + controle de qualidade contextual → decisões transversais → avaliação final. Estratégico não é um ciclo mensal obrigatório; decisões rotineiras não atravessam ciclos como pendências. A agência precisa ver propostas de clientes diferentes sem abrir cada cliente.
+## Estado de trabalho
 
-**Sua missão inicial é exclusiva:**
-1. Fazer inventário da UI atual e elementos reutilizáveis (com arquivos exatos); identificar fluxo visual atual de `/inicio`, shell e navegação.
-2. Propor navegação e mapa de componentes da V2, distinguindo telas existentes/adaptáveis de telas novas. Respeitar design mais recente aprovado; Figma exploratório não é especificação imutável.
-3. Implementar a primeira vertical VISUAL (Visão Geral / atenção transversal), com mocks tipados/isolados, sem conectar a API inexistente, sem quebrar o login.
-4. Abranger estados vazio, carregando, erro, proposta urgente vs não urgente, sem bloquear usuário nem obrigar escolher cliente.
-5. Rodar `npm run lint` e `npm run build`; informar falhas se houver. Entregar screenshots ou descrição verificável e lista de arquivos alterados.
-6. Preparar contrato mínimo para agente Gateway: endpoint, query/response sugeridos, tipos, validações, erros e critérios de aceite. **Não criar servidor fictício nem chamar diretamente n8n do browser.**
+- Etapa 0 — Ativação: código implementado; homologação humana pendente em `ACTIVATION_CROSS_STACK_PLAN.md`.
+- Inteligência Estratégica: bloco visual F03–F10 construído, experiência ativa em `/analises`, V1 preservada em `/analises/legado`, leitura/deliberação reais e metas aceitas no Planejamento. O início manual idempotente pelo Admin e o coordenador OID estão implementados; não existe disparo automático pós-Ativação nem cron na V2.0. Primeira execução integrada e homologação permanecem pendentes. Seguir `STRATEGIC_INTELLIGENCE_DISCOVERY.md` sem reabrir o desenho visual concluído por padrão.
+- O mesmo agente pode atuar em Frontend, Gateway, Analyze e n8n durante a construção da V2, respeitando as instruções de cada repositório.
 
-Responda sempre com: (a) diagnóstico com caminhos reais, (b) mudanças propostas e motivo, (c) arquivos alterados, (d) validação, (e) handoff necessário aos demais agentes. **Uma tela/fluxo por entrega; não faça o projeto inteiro em um commit.**
+## Regras essenciais
+
+- Evoluir por fatias integradas, preservando V1, auth, RBAC, tenant, billing e contratos existentes.
+- Browser chama o Gateway; segredos, n8n e serviços internos não são expostos ao frontend.
+- Migration aplicada exige registro e regeneração de `D:\hoko\Hoko-Backend\schema.sql` a partir do catálogo real.
+- Proposta, mock, ata ou documentação não comprovam implementação.
+- Mudanças de produto, jornada, navegação e UX são discutidas e aprovadas antes do código.
+- Toda entrega final segue: **O QUE FOI FEITO**, **MIGRATIONS/STATUS DO BANCO** quando houver novidade e **PRÓXIMAS ETAPAS**.

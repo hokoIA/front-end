@@ -111,6 +111,7 @@ export function CreateCustomerFlow({
               onChange={(e) => setName(e.target.value)}
               placeholder="Nome do cliente ou projeto"
               autoComplete="name"
+              maxLength={255}
             />
           </div>
           <div className="grid gap-2">
@@ -120,6 +121,7 @@ export function CreateCustomerFlow({
               value={empresa}
               onChange={(e) => setEmpresa(e.target.value)}
               placeholder="Razão social ou marca"
+              maxLength={50}
             />
           </div>
           <div className="grid gap-2 sm:grid-cols-2 sm:gap-3">
@@ -132,6 +134,7 @@ export function CreateCustomerFlow({
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="contato@empresa.com"
                 autoComplete="email"
+                maxLength={255}
               />
             </div>
             <div className="grid gap-2">
@@ -142,6 +145,7 @@ export function CreateCustomerFlow({
                 onChange={(e) => setTelefone(e.target.value)}
                 placeholder="+55 …"
                 autoComplete="tel"
+                maxLength={15}
               />
             </div>
           </div>

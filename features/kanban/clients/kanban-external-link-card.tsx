@@ -26,7 +26,7 @@ export function KanbanExternalLinkCard({
         setUrl(u);
         toast.success("Link obtido. Você pode copiar abaixo.");
       } else {
-        toast.error("Resposta sem URL de portal. Verifique a API.");
+        toast.error("O acesso externo não está disponível para este cliente.");
       }
     },
     onError: (err) => {

@@ -149,7 +149,7 @@ export function GoalSuggestionFlow({
                 rows={3}
                 value={momentNote}
                 onChange={(e) => setMomentNote(e.target.value)}
-                placeholder="Contexto opcional enviado ao backend (ou vazio)."
+                placeholder="Inclua informações adicionais que ajudem a contextualizar o pedido."
               />
             </div>
           </div>

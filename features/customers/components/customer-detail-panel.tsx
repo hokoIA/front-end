@@ -163,7 +163,7 @@ export function CustomerDetailPanel({
       onOpenChange(false);
     } catch {
       toast.error(
-        "Não foi possível arquivar. Confirme se o backend aceita o campo de status no PUT.",
+        "Não foi possível arquivar este cliente.",
       );
     }
   };
@@ -341,8 +341,8 @@ export function CustomerDetailPanel({
             <DialogTitle>Arquivar cliente?</DialogTitle>
             <DialogDescription>
               O cliente deixará de aparecer como ativo na operação diária.
-              Tentamos arquivar via API; se não houver suporte, removemos o
-              registro.
+              Se o arquivamento não estiver disponível, o registro será removido.
+              Confirme antes de continuar.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2">

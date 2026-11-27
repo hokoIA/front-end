@@ -330,7 +330,7 @@ function KanbanCardFormFields({
             <div className="max-h-36 space-y-2 overflow-y-auto rounded-md border border-hk-border p-3">
               {team.length === 0 ? (
                 <p className="text-xs text-hk-muted">
-                  Nenhum membro na equipe listado pela API.
+                  Nenhum membro da equipe disponível.
                 </p>
               ) : (
                 team.map((m) => (

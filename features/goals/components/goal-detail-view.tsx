@@ -36,6 +36,12 @@ function hydrateCustomerName(
   return { ...model, customerName: hit.name };
 }
 
+function formatDate(value?: string): string {
+  if (!value) return "Não informada";
+  const date = new Date(`${value.slice(0, 10)}T12:00:00`);
+  return Number.isNaN(date.valueOf()) ? value : date.toLocaleDateString("pt-BR");
+}
+
 export function GoalDetailView({
   goal,
   open,
@@ -82,8 +88,8 @@ export function GoalDetailView({
   const analysisContent =
     activeAnalysis?.content ??
     (hasFinal
-      ? "Selecione a análise acima para visualizar o texto completo."
-      : "Ainda não há análise. Gere após o fim do período, conforme o backend.");
+      ? "Selecione a avaliação acima para visualizar o texto completo."
+      : "Ainda não há avaliação registrada para este período.");
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -94,8 +100,7 @@ export function GoalDetailView({
               {merged.title}
             </DialogTitle>
             <DialogDescription className="text-hk-muted">
-              Dados da meta conforme retornados pela API (campos reais do
-              backend).
+              Consulte a definição, a validade, os indicadores e a avaliação desta meta.
             </DialogDescription>
           </DialogHeader>
           <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -107,16 +112,16 @@ export function GoalDetailView({
           </div>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-hk-muted">
             <span>
-              Período: {merged.startDate ?? "—"} → {merged.endDate ?? "—"}
+              Validade: {formatDate(merged.startDate)} → {formatDate(merged.endDate)}
             </span>
             {merged.goalType ? (
-              <span>Tipo de meta: {merged.goalType}</span>
+              <span>Tipo: {merged.goalType}</span>
             ) : null}
             {merged.achieved !== undefined && merged.achieved !== null ? (
-              <span>Resultado (achieved): {merged.achieved ? "Sim" : "Não"}</span>
+              <span>Resultado registrado: {merged.achieved ? "Alcançada" : "Não alcançada"}</span>
             ) : null}
             {merged.achievedScore !== undefined ? (
-              <span>Score: {merged.achievedScore}</span>
+              <span>Pontuação: {merged.achievedScore}</span>
             ) : null}
           </div>
         </div>
@@ -127,7 +132,7 @@ export function GoalDetailView({
               role="status"
               className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950"
             >
-              Esta meta ainda não possui KPIs cadastrados.
+              Esta meta ainda não possui indicadores cadastrados.
             </div>
           ) : null}
 
@@ -136,8 +141,8 @@ export function GoalDetailView({
               role="status"
               className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-sm text-sky-950"
             >
-              Meta encerrada sem análise persistida. Gere a análise do período
-              se o backend permitir (após a data de fim).
+              Meta encerrada sem avaliação registrada. A avaliação fica disponível
+              após a data de fim do período.
             </div>
           ) : null}
 
@@ -156,15 +161,15 @@ export function GoalDetailView({
           <Tabs defaultValue="def">
             <TabsList className="flex w-full flex-wrap justify-start gap-1">
               <TabsTrigger value="def">Definição</TabsTrigger>
-              <TabsTrigger value="kpis">KPIs</TabsTrigger>
-              <TabsTrigger value="hist">Análise</TabsTrigger>
+              <TabsTrigger value="kpis">Indicadores</TabsTrigger>
+              <TabsTrigger value="hist">Avaliação</TabsTrigger>
             </TabsList>
             <TabsContent value="def" className="mt-4 space-y-3 text-sm">
-              <Section label="Descrição (descricao)" text={merged.description} />
+              <Section label="Descrição" text={merged.description} />
             </TabsContent>
             <TabsContent value="kpis" className="mt-4 space-y-3">
               {merged.kpis.length === 0 ? (
-                <p className="text-sm text-hk-muted">Nenhum KPI cadastrado.</p>
+                <p className="text-sm text-hk-muted">Nenhum indicador cadastrado.</p>
               ) : (
                 merged.kpis.map((k) => (
                   <div
@@ -172,9 +177,8 @@ export function GoalDetailView({
                     className="rounded-lg border border-hk-border-subtle bg-hk-canvas/50 p-3 text-sm"
                   >
                     <p className="font-medium text-hk-deep">{k.name}</p>
-                    <p className="text-xs text-hk-muted">Identificador kpi: {k.kpi}</p>
                     <p className="mt-1 text-xs text-hk-muted">
-                      Baseline: {k.baseline ?? "—"} → Alvo: {k.target ?? "—"}{" "}
+                      Referência: {k.baseline ?? "—"} → Alvo: {k.target ?? "—"}{" "}
                       {k.unit ? `(${k.unit})` : ""}
                     </p>
                   </div>
@@ -189,7 +193,7 @@ export function GoalDetailView({
               <Separator />
               <div id="goal-analysis-print-area">
                 <p className="text-xs font-medium uppercase tracking-wide text-hk-muted">
-                  Texto da análise
+                  Avaliação do período
                 </p>
                 <GoalAnalysisViewer
                   title={activeAnalysis?.title}
@@ -202,7 +206,7 @@ export function GoalDetailView({
 
           {inFlight ? (
             <p className="text-xs text-hk-muted">
-              Progresso agregado da meta não está disponível no backend atual.
+              O acompanhamento agregado do progresso ainda não está disponível.
             </p>
           ) : null}
 

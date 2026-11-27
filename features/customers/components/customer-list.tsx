@@ -14,6 +14,7 @@ export function CustomerList({
   onOpenHub,
   onEditQuick,
   onDeleteRequest,
+  onDeleteActivationRequest,
   listLoading,
 }: {
   customers: Customer[];
@@ -23,6 +24,7 @@ export function CustomerList({
   onOpenHub: (c: Customer) => void;
   onEditQuick: (c: Customer) => void;
   onDeleteRequest: (c: Customer) => void;
+  onDeleteActivationRequest: (c: Customer) => void;
   listLoading?: boolean;
 }) {
   if (listLoading) {
@@ -40,7 +42,7 @@ export function CustomerList({
       {activationCustomers.length > 0 ? (
         <>
           <div className="bg-hk-surface-muted px-4 py-2 text-xs font-semibold uppercase tracking-wide text-hk-deep">Em ativação</div>
-          {activationCustomers.map((customer) => <ActivationCustomerListItem key={customer.id_customer} customer={customer} />)}
+          {activationCustomers.map((customer) => <ActivationCustomerListItem key={customer.id_customer} customer={customer} onDeleteRequest={() => onDeleteActivationRequest(customer)} />)}
         </>
       ) : null}
       {customers.length > 0 && activationCustomers.length > 0 ? (

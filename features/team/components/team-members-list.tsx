@@ -41,7 +41,7 @@ export function TeamMembersList({
           </div>
         ) : members.length === 0 ? (
           <p className="mt-6 text-sm text-hk-muted">
-            Nenhum membro retornado pela API.
+            Nenhum membro cadastrado na equipe.
           </p>
         ) : (
           members.map((m) => (

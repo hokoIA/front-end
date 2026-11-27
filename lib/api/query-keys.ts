@@ -24,6 +24,22 @@ export const queryKeys = {
       [...queryKeys.goals.all, "list", scope ?? "all"] as const,
     detail: (id: string) => [...queryKeys.goals.all, "detail", id] as const,
   },
+  strategicExecutions: {
+    all: ["strategic-executions"] as const,
+    list: (idCustomer: string, offset: number) =>
+      ["strategic-executions", idCustomer, "list", offset] as const,
+    detail: (idCustomer: string, idExecution: string) =>
+      ["strategic-executions", idCustomer, "detail", idExecution] as const,
+  },
+  strategicGoals: {
+    all: ["strategic-goals"] as const,
+    list: (idCustomer: string) =>
+      ["strategic-goals", idCustomer, "list"] as const,
+  },
+  agencyAttention: {
+    all: ["agency-attention"] as const,
+    list: (limit: number) => ["agency-attention", "list", limit] as const,
+  },
   team: {
     all: ["team"] as const,
     members: () => [...queryKeys.team.all, "members"] as const,

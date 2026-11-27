@@ -47,8 +47,7 @@ export function GoalKpiBuilder({
         </Button>
       </div>
       <p className="text-xs text-hk-muted">
-        Cada KPI precisa dos campos <strong>kpi</strong> (identificador) e{" "}
-        <strong>label</strong> (nome exibido), conforme validação do backend.
+        Defina um identificador interno e um nome claro para cada indicador.
       </p>
       {kpis.length === 0 ? (
         <p className="text-sm text-hk-muted">
@@ -75,7 +74,7 @@ export function GoalKpiBuilder({
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="grid gap-2">
-                <Label>Identificador (kpi)</Label>
+                <Label>Identificador do indicador</Label>
                 <Input
                   value={k.kpi}
                   onChange={(e) => update(i, { kpi: e.target.value })}
@@ -83,7 +82,7 @@ export function GoalKpiBuilder({
                 />
               </div>
               <div className="grid gap-2">
-                <Label>Nome (label)</Label>
+                <Label>Nome do indicador</Label>
                 <Input
                   value={k.name}
                   onChange={(e) => update(i, { name: e.target.value })}

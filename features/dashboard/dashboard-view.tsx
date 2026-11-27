@@ -48,6 +48,8 @@ import {
 import { isUnauthorized } from "@/lib/api/errors";
 import { useDashboardPrint } from "@/hooks/use-dashboard-print";
 import { useAnalyzeMutation } from "@/hooks/api/use-analyze-mutations";
+import { useRbacMeQuery } from "@/hooks/api/use-rbac-queries";
+import { useAgencyStrategicAttentionQuery } from "@/hooks/api/use-strategic-executions-queries";
 import { useCurrentCustomerContext } from "@/hooks/use-current-customer-context";
 import {
   postGoogleAdsInsights,
@@ -55,7 +57,11 @@ import {
 } from "@/lib/api/dashboard";
 import { queryKeys } from "@/lib/api/query-keys";
 import type { AnalyzeRequestBody } from "@/lib/types/analyze";
+import type { AgencyStrategicAttentionItem } from "@/lib/types/strategic-executions";
+import { rbacAllows } from "@/lib/types/rbac";
 import { useQuery } from "@tanstack/react-query";
+import { AlertTriangle, ArrowRight, Clock3 } from "lucide-react";
+import Link from "next/link";
 import { useMemo, useState, useEffect, useCallback } from "react";
 import { toast } from "sonner";
 
@@ -89,6 +95,27 @@ const PAID_MEDIA_SURFACES = new Set<IntegrationSurface>([
   "google_ads",
 ]);
 
+function attentionCopy(item: AgencyStrategicAttentionItem) {
+  if (item.type === "strategic_decision_pending") {
+    return {
+      eyebrow: "Decisão estratégica pendente",
+      title: item.title || "Decisão aguardando deliberação",
+    };
+  }
+  if (item.type === "strategic_execution_failed") {
+    return {
+      eyebrow: "Execução estratégica",
+      title: "A execução mais recente precisa de atenção",
+    };
+  }
+  return {
+    eyebrow: "Inteligência estratégica",
+    title: item.execution_status === "queued"
+      ? "Execução aguardando processamento"
+      : "Execução em processamento",
+  };
+}
+
 export function DashboardView() {
   const { selected, customerId, isReady: customerReady } =
     useCurrentCustomerContext();
@@ -96,6 +123,18 @@ export function DashboardView() {
   const [draft, setDraft] = useState(defaultRange);
   const [appliedRange, setAppliedRange] = useState<DashboardPeriodRange | null>(
     null,
+  );
+  const rbacQ = useRbacMeQuery();
+  const canReadStrategicAttention = rbacAllows(rbacQ.data, "strategic:read");
+  const strategicAttentionQ = useAgencyStrategicAttentionQuery(
+    rbacQ.isSuccess && canReadStrategicAttention,
+    20,
+  );
+  const customerStrategicAttention = useMemo(
+    () => (strategicAttentionQ.data?.items ?? [])
+      .filter((item) => String(item.id_customer) === customerId)
+      .slice(0, 3),
+    [customerId, strategicAttentionQ.data?.items],
   );
 
   useEffect(() => {
@@ -347,6 +386,55 @@ export function DashboardView() {
         onPrintPeriod={printPeriod}
       />
 
+      {canReadStrategicAttention &&
+      (strategicAttentionQ.isPending || strategicAttentionQ.isError || customerStrategicAttention.length > 0) ? (
+        <DataPanel className="space-y-3">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <h2 className="text-base font-semibold text-hk-deep">Atenção estratégica</h2>
+              <p className="text-sm text-hk-muted">
+                Situações recentes da inteligência deste cliente.
+              </p>
+            </div>
+            <AlertTriangle className="size-5 shrink-0 text-hk-warning" aria-hidden />
+          </div>
+
+          {strategicAttentionQ.isPending ? (
+            <div className="hk-skeleton h-16 rounded-lg" role="status" aria-label="Carregando atenção estratégica" />
+          ) : null}
+          {strategicAttentionQ.isError ? (
+            <p className="rounded-lg border border-hk-border-subtle bg-hk-warning-soft px-3 py-2 text-sm text-hk-ink" role="alert">
+              Não foi possível consultar a atenção estratégica. Os indicadores do cliente continuam disponíveis.
+            </p>
+          ) : null}
+          {!strategicAttentionQ.isPending && !strategicAttentionQ.isError ? (
+            <div className="grid gap-2">
+              {customerStrategicAttention.map((item) => {
+                const copy = attentionCopy(item);
+                return (
+                  <Link
+                    key={`${item.type}-${item.id_decision ?? item.id_execution}`}
+                    href="/analises/execucoes"
+                    className="group flex items-center gap-3 rounded-lg border border-hk-border-subtle bg-hk-surface px-3 py-3 transition-colors hover:bg-hk-surface-muted/70"
+                  >
+                    <Clock3 className="size-4 shrink-0 text-hk-action" aria-hidden />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[11px] font-semibold uppercase tracking-[0.09em] text-hk-muted">
+                        {copy.eyebrow}
+                      </span>
+                      <span className="mt-0.5 block truncate text-sm font-semibold text-hk-deep">
+                        {copy.title}
+                      </span>
+                    </span>
+                    <ArrowRight className="size-4 shrink-0 text-hk-muted transition-colors group-hover:text-hk-action" aria-hidden />
+                  </Link>
+                );
+              })}
+            </div>
+          ) : null}
+        </DataPanel>
+      ) : null}
+
       {!showPendingIntegrationsState &&
         (intLoading || visibleIntegrationCards.length > 0) && (
           <DataPanel className="space-y-3">
@@ -527,7 +615,7 @@ export function DashboardView() {
               unavailablePlatforms={snapshot.reach.unavailablePlatforms}
               total={snapshot.reach.total}
               showConsolidatedTotal={false}
-              totalsHelpText="O alcance representa contas únicas e não deve ser somado entre dias ou plataformas. O gráfico mantém a série diária. Os valores por origem aparecem somente quando a Meta fornece um total único para todo o período; acima do limite aceito pela API, o total fica indisponível."
+              totalsHelpText="O alcance representa contas únicas e não deve ser somado entre dias ou plataformas. O gráfico mantém a série diária. Os valores por origem aparecem somente quando a Meta fornece um total único para todo o período; quando a consulta excede o limite disponível, o total não é exibido."
               queryLoading={queryReach.isPending}
               queryError={queryReach.error}
               onRetry={() => queryReach.refetch()}

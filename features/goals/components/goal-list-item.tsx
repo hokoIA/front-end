@@ -5,7 +5,21 @@ import type { GoalUiModel } from "@/features/goals/types/ui";
 import { platformLabel } from "@/features/goals/utils/platform-labels";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
-import { BarChart3, ChevronRight, Flag } from "lucide-react";
+import { BarChart3, CalendarRange, ChevronRight, Flag } from "lucide-react";
+
+function formatDate(value?: string): string {
+  if (!value) return "Data não informada";
+  const date = new Date(`${value.slice(0, 10)}T12:00:00`);
+  return Number.isNaN(date.valueOf()) ? value : date.toLocaleDateString("pt-BR");
+}
+
+function validityLabel(goal: GoalUiModel): string {
+  if (goal.status === "active") return goal.endDate ? `Vigente até ${formatDate(goal.endDate)}` : "Vigente sem data final informada";
+  if (goal.status === "completed") return goal.endDate ? `Concluída em ${formatDate(goal.endDate)}` : "Meta concluída";
+  if (goal.status === "closed") return goal.endDate ? `Validade encerrada em ${formatDate(goal.endDate)}` : "Validade encerrada";
+  if (goal.status === "archived") return "Meta cancelada";
+  return goal.endDate ? `Período até ${formatDate(goal.endDate)}` : "Validade não informada";
+}
 
 export function GoalListItem({
   goal,
@@ -34,8 +48,9 @@ export function GoalListItem({
           {goal.customerName ?? goal.customerId ?? "Cliente não informado"} ·{" "}
           {platformLabel(goal.platform)}
         </p>
-        <p className="mt-0.5 text-xs text-hk-muted">
-          {goal.startDate ?? "—"} → {goal.endDate ?? "—"}
+        <p className="mt-1 flex items-center gap-1.5 text-xs font-medium text-hk-muted">
+          <CalendarRange aria-hidden className="size-3.5" />
+          {validityLabel(goal)}
         </p>
       </div>
 
@@ -46,19 +61,21 @@ export function GoalListItem({
         <p className="mt-1 text-sm font-medium text-hk-ink">
           {primaryKpi?.name ?? "—"}
         </p>
-        <p className="mt-2 text-xs text-hk-muted">
-          Progresso não disponível no backend atual
-        </p>
+        {primaryKpi ? (
+          <p className="mt-1 text-xs text-hk-muted">
+            {primaryKpi.baseline ?? "Base não informada"} → {primaryKpi.target ?? "Alvo não informado"}{primaryKpi.unit ? ` ${primaryKpi.unit}` : ""}
+          </p>
+        ) : <p className="mt-1 text-xs text-hk-muted">Nenhum indicador cadastrado</p>}
       </div>
 
       <div className="flex flex-wrap gap-2 lg:col-span-2">
         {hasFinal ? (
           <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-900">
             <Flag className="h-3.5 w-3.5" aria-hidden />
-            Análise do período
+            Avaliação do período
           </span>
         ) : (
-          <span className="text-xs text-hk-muted">Sem análise gerada</span>
+          <span className="text-xs text-hk-muted">Sem avaliação registrada</span>
         )}
       </div>
 

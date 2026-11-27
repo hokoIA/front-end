@@ -13,12 +13,7 @@ import { Separator } from "@/components/ui/separator";
 import type { ContextDocumentListItem } from "../types";
 import { contentTypeLabel } from "../utils/labels";
 import { ContextDocumentStatusBadge } from "./context-document-status-badge";
-import {
-  Archive,
-  Copy,
-  Download,
-  Trash2,
-} from "lucide-react";
+import { Copy, Download, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 function fmt(d: string, withTime?: boolean) {
@@ -221,10 +216,6 @@ export function ContextDocumentDetailsDialog({
                 {deleteLoading ? "Excluindo..." : "Excluir documento"}
               </Button>
             )}
-            <Button type="button" variant="secondary" size="sm" className="gap-1" disabled>
-              <Archive className="size-3.5" />
-              Status (futuro)
-            </Button>
           </div>
         </DialogFooter>
       </DialogContent>

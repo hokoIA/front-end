@@ -14,8 +14,8 @@ export function GoalAnalysisHistory({
   if (analyses.length === 0) {
     return (
       <p className="text-sm text-hk-muted">
-        Nenhuma análise disponível. Quando o período terminar, use “Gerar análise
-        do período”; o backend persiste o texto no campo analysis_text da meta.
+        Nenhuma avaliação disponível. Quando o período terminar, use “Gerar avaliação
+        do período”.
       </p>
     );
   }
@@ -33,7 +33,7 @@ export function GoalAnalysisHistory({
         >
           <div>
             <p className="text-sm font-medium text-hk-deep">
-              {a.title ?? "Análise do período"}
+              {a.title ?? "Avaliação do período"}
             </p>
             <p className="text-xs text-hk-muted">
               Gerada em: {a.generatedAt ?? "—"}
@@ -62,7 +62,7 @@ export function GoalAnalysisHistory({
                 const url = URL.createObjectURL(blob);
                 const el = document.createElement("a");
                 el.href = url;
-                el.download = `analise-meta-${a.id}.txt`;
+                el.download = `avaliacao-meta-${a.id}.txt`;
                 el.click();
                 URL.revokeObjectURL(url);
               }}

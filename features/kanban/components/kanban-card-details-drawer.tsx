@@ -20,6 +20,7 @@ import {
   CalendarDays,
   Columns3,
   Pencil,
+  ShieldCheck,
   Tag,
   Trash2,
   Users,
@@ -167,6 +168,43 @@ export function KanbanCardDetailsDrawer({
                 </p>
               </div>
             ) : null}
+
+            <section aria-labelledby="quality-check-heading" className="rounded-xl border border-hk-border-subtle bg-hk-surface-muted/60 p-4">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div className="flex gap-3">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-hk-info-soft text-hk-info">
+                    <ShieldCheck aria-hidden className="size-4" />
+                  </span>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 id="quality-check-heading" className="font-semibold text-hk-deep">Verificação de aderência</h3>
+                      <Badge variant="secondary">Não executada</Badge>
+                    </div>
+                    <p className="mt-1 text-sm text-hk-muted">
+                      Antes de encaminhar a entrega, a verificação poderá consultar documentos, regras e referências vigentes do cliente.
+                    </p>
+                  </div>
+                </div>
+                <Button type="button" size="sm" variant="outline" disabled className="shrink-0">
+                  Verificar entrega
+                </Button>
+              </div>
+              <p className="mt-3 border-t border-hk-border-subtle pt-3 text-xs text-hk-muted">
+                O resultado apontará itens críticos e opcionais. A decisão de prosseguir continuará com a pessoa responsável.
+              </p>
+              <details className="mt-3 rounded-lg border border-hk-border-subtle bg-hk-surface px-3 py-2.5">
+                <summary className="cursor-pointer text-xs font-semibold text-hk-action">Visualizar exemplo de resultado</summary>
+                <div className="mt-3 space-y-2 text-xs">
+                  <div className="rounded-lg bg-hk-danger-soft px-3 py-2 text-hk-ink">
+                    <span className="font-semibold text-hk-danger">Crítico:</span> confirmar aderência às restrições vigentes antes de encaminhar.
+                  </div>
+                  <div className="rounded-lg bg-hk-info-soft px-3 py-2 text-hk-ink">
+                    <span className="font-semibold text-hk-info">Opcional:</span> revisar clareza e consistência com as referências do cliente.
+                  </div>
+                  <p className="text-hk-muted">Exemplo demonstrativo; nenhuma verificação foi executada para este card.</p>
+                </div>
+              </details>
+            </section>
 
             {activity.length > 0 ? (
               <div>

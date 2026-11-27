@@ -1,5 +1,5 @@
-import { AnalisesView } from "@/features/analises";
+import { StrategicIntelligencePreview } from "@/features/strategic-intelligence/strategic-intelligence-preview";
 
 export default function AnalisesPage() {
-  return <AnalisesView />;
+  return <StrategicIntelligencePreview />;
 }

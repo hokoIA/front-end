@@ -20,7 +20,7 @@ O método não deve virar obrigatoriamente cinco telas no menu. **Separar artefa
 
 ### Estratégico (macro, independente do calendário operacional)
 
-Execução OIDEA iniciada depois da Ativação ou quando necessária, sem período estratégico fixo; pode durar horas ou dias. Observação, Interpretação e Decisões geram **saídas independentes consultáveis**. O formato da avaliação integrada será discutido após testes iniciais de produção interna da agência, com saídas reais. Decisões estratégicas sugeridas podem complementar ou revisar objetivos iniciais. A agência pode editar e aceitar/recusar propostas. Objetivos aprovados permanecem vigentes entre vários ciclos operacionais; podem usar SMART + OKRs, até três KRs, responsáveis, prazos e custos quando aplicáveis. Não exigir aceite das propostas novas para preservar objetivos já definidos na Ativação.
+Execução OIDEA disponível depois da Ativação e iniciada manualmente pelo Admin quando necessária, sem período estratégico fixo; pode durar horas ou dias. Na V2.0 não há cron nem disparo automático após Ativação ou encerramento do CO. A execução usa todo o contexto autorizado disponível, sem novo formulário de escopo ou gate documental. Observação, Interpretação e Decisões geram **saídas independentes consultáveis**. O formato da avaliação integrada será discutido após testes iniciais de produção interna da agência, com saídas reais. Decisões estratégicas sugeridas podem complementar ou revisar objetivos iniciais. A agência pode editar e aceitar/recusar propostas. Objetivos aprovados permanecem vigentes entre vários ciclos operacionais; podem usar SMART + OKRs, até três KRs, responsáveis, prazos e custos quando aplicáveis. Não exigir aceite das propostas novas para preservar objetivos já definidos na Ativação.
 
 ### Rotineiro / operacional (limitado ao ciclo)
 
@@ -35,7 +35,7 @@ Pauta, arte, legenda e outras entregas passam por verificação **contextual ant
 ## 4. Jornada de produto da BETA
 
 1. Agência cria/seleciona cliente e conclui **Ativação** (briefing, documentos críticos, governança, responsáveis, objetivos iniciais, integrações), com gate de prontidão.
-2. Ativação concluída disponibiliza o **OIDEA estratégico inicial**, aproveitando tudo o que já foi informado (sem repetir onboarding). Objetivos iniciais continuam válidos; propostas estratégicas são um adicional sujeito a deliberação.
+2. Ativação concluída disponibiliza a ação manual para iniciar o **OIDEA estratégico inicial**, aproveitando tudo o que já foi informado (sem repetir onboarding ou aplicar um segundo gate documental). Objetivos iniciais continuam válidos; propostas estratégicas são um adicional sujeito a deliberação.
 3. Agência **cria e inicia** manualmente o ciclo operacional com período e objetivos vigentes (sem planejar produção nesta etapa).
 4. Agência executa o Kanban, com gate de qualidade nas transições; OIDEA rotineiro acompanha resultados e sinais no período.
 5. Situações relevantes aparecem no **Início transversal da agência**, e o profissional abre a Central de Decisões ou o ciclo do cliente para consultar fundamentos e deliberar. Nenhuma notificação deve bloquear o trabalho normal.
@@ -57,15 +57,17 @@ Pauta, arte, legenda e outras entregas passam por verificação **contextual ant
 
 ## 6. Estratégia de desenvolvimento acordada
 
-**UI primeiro, integração vertical depois:** preservar o Next existente, construir telas visuais V2 com mocks isolados e tipados, documentar contrato em handoff, adaptar o Gateway apenas quando a tela necessitar de API real, integrar os workflows n8n e serviços Python, testar ponta a ponta e retirar mocks da produção. Criar módulos pequenos/entregas verificáveis; não iniciar migração geral de infraestrutura ou reconstrução completa dos três backends.
+**Descoberta visual e integração por fatia:** preservar o Next existente, discutir a experiência, prototipar somente quando necessário e fechar o contrato antes de persistir dados. Cada fatia integra Gateway, banco, n8n/Analyze e frontend conforme sua necessidade, testa ponta a ponta e retira mocks antes de produção. Não iniciar migração geral de infraestrutura nem reconstrução completa dos serviços.
 
 **Padrão visual:** minimalista corporativo, Montserrat, azul-marinho/cobalto/branco/cinza claro, sem estilo Bootstrap. O Figma anterior é referência de exploração, não contrato técnico definitivo; valide com o desenho mais recente da equipe.
 
-## 7. Estado do n8n (histórico informado; exports JSON ainda não recebidos)
+## 7. Estado do n8n
 
 **Construídos/testados com simulações:** `ATV-ENT-ARQUIVO | Entrada de Arquivos`; `ATV-IA-DOCUMENTOS | Definir Documentos Obrigatórios`; `ATV-CTL-ATIVACAO | Controle da Ativação`; `OBS-IA-OBSERVAR | Observação de Fonte` e `TESTE-OBS | Observação`. O workflow OBS normaliza fonte/referências, chama modelo para extrair observações atômicas, organiza/valida referências e emite observações. Cenários testados: fatos de posts, períodos distintos sem comparação indevida, causalidade não inventada e separação de opinião/fato.
 
-**Não confirmado como implementado/testado:** integrações reais de fontes em todos esses workflows, orquestrador OIDEA completo, Interpretação, Decisão, acompanhamento diário, gate de qualidade, aprendizagem de ciclos, contratos de callbacks. Para planejar a integração da Ativação, usar o modelo assumido em `docs/ACTIVATION_N8N_ASSUMED_CONTRACT.md`; conferir nodes e payloads atuais durante a implementação. O n8n é um projeto/serviço externo aos três ZIPs.
+**Ativação integrada localmente:** a entrada autenticada de materiais e os workflows existentes de documentos adicionais/controle foram adaptados e testados com Gateway, Analyze e Pinecone. O limite atual é o transporte não durável para execuções longas; detalhes em `docs/ACTIVATION_N8N_ASSUMED_CONTRACT.md` e no contrato 0D.
+
+**Ainda não implementado como V2 integrada:** orquestrador OIDEA estratégico completo, Interpretação, propostas de Decisão, acompanhamento rotineiro, gate de qualidade e aprendizagem de ciclos. O n8n permanece local durante a construção.
 
 Em 2026-11-16 foi recebido um pacote de documentação, diagrama e testes parciais de Ativação, preservado em `docs/references/activation/2026-11-16-pacote/`. Ele não inclui os exports JSON nativos. A lista vazia do teste bruto de documentos adicionais é uma resposta válida daquela execução; o resumo relata outra saída com cinco itens, cuja execução não consta no arquivo. Não usar o pacote como comprovação de integração ponta a ponta.
 

@@ -1,22 +1,22 @@
-# Plano visual do Frontend — histórico e sequência de áreas
+# Plano de implementação do Frontend — sequência de áreas
 
-**Execução atual:** a Etapa 0 integrada é controlada por `ACTIVATION_CROSS_STACK_PLAN.md`. O mesmo agente implementa as fatias necessárias no Frontend, Gateway, Analyze e n8n; este plano continua como mapa visual, sem atribuir trabalho a outro agente. O pedido atual do responsável dispensa compilar/buildar neste momento; registrar os comandos não executados.
+**Execução atual:** F02 está implementada e aguarda homologação humana. O bloco visual F03–F10 está construído: `/analises` apresenta a experiência estratégica, a V1 permanece em `/analises/legado`, e Planejamento, Ciclos, Decisões, qualidade no Kanban e Aprendizagem possuem as estruturas visuais acordadas. Início manual idempotente, leitura, deliberação, metas aceitas, atenção estratégica transversal e a infraestrutura recuperável de execução/publicação já possuem integração real. O coordenador OID está habilitado somente no ambiente local, sem execução realizada; não há disparo automático pós-Ativação nem cron na V2.0. Primeira execução ponta a ponta, demais integrações e homologação permanecem pendentes. A Etapa 0 é controlada por `ACTIVATION_CROSS_STACK_PLAN.md`; o checklist técnico da Inteligência Estratégica está em `STRATEGIC_INTELLIGENCE_DISCOVERY.md`.
 
-**Estratégia:** visual-first e slices pequenos. O agente Front entrega UI funcional/estados com mocks tipados; pede dados reais ao Gateway por um handoff específico; só remove mocks depois do contrato/teste integrado. Não refazer login/RBAC/Kanban/CSS base por gosto pessoal.
+**Estratégia:** descoberta visual quando necessária e entrega por fatias integradas. O mesmo agente preserva a UI existente, fecha o contrato compartilhado, implementa as camadas necessárias e remove mocks somente após teste integrado. Não refazer login, RBAC, Kanban ou CSS base por preferência estética.
 
-| Ordem | Entrega de Front | Reaproveitar | Handoff necessário | Aceite |
-|---|---|---|---|---|
-| F00 | Baseline, screenshot local e inventário das telas atuais | layouts, components/ui, CSS, Montserrat, providers | Nenhum | `npm run lint` e `npm run build`, anotar baseline real |
-| F01 | Shell da agência: saúde transversal e navegação V2 com estado vazio e simulado | `lib/navigation.ts`, `components/layout/`, `/inicio` | `GET attention` candidato, contrato mínimo | Não exigir seleção de cliente para perceber situação relevante; abrir workspace contextual para deliberar |
-| F02 | UX de Ativação dentro de Clientes: contexto, objetivos iniciais, documentos, integrações, gate | `features/customers`, `features/context-base`, `features/integrations` | ativação/status/documentos | Não repetir dados; gate com estados completos |
-| F03 | Primeira execução estratégica: iniciar após ativação, acompanhar e voltar | `features/analises` + `hooks` | start/status/outputs do OIDEA | UI não assume resposta imediata nem porcentagem fictícia |
-| F04 | Análises estratégicas: saídas independentes e avaliação rica | `AnalysisMarkdownViewer`, export PDF, UI dados | GET saídas e relatório | Observação não tem diagnóstico; relatório legível |
-| F05 | Estratégia: objetivos da Ativação e propostas aceitas/editáveis, KRs | `features/goals`, meta UI | CRUD/propostas/aceite | IA proposta ≠ objetivo aprovado |
-| F06 | Criar ciclo explicitamente (período + objetivos) e ver ciclo vigente | novo feature de ciclos; selected customer existente | CRUD/status ciclos | Não exigir planejamento de peças ao criar |
-| F07 | Central de Decisões contextual + detalhe do ciclo + deliberação textual; percepção transversal no Início | UI de estados/alertas, auth, cliente selecionado | list/deliberate + justificativa | Urgência perceptível entre clientes; fundamento e deliberação no workspace do cliente; não interrompe Kanban |
-| F08 | Gate de qualidade no modal/drawer de card ao transitar | `features/kanban`/drawer/move | quality-check por card | Pontos críticos/opcionais; usuário mantém controle |
-| F09 | Aprendizagem/encerramento: avaliação e histórico, resultado da IA | análises/markdown e componentes de dados | GET report/cycle close | Decisões antigas não aparecem como pendentes no novo ciclo |
-| F10 | Substituir mocks por integrações verificadas; regressão, acessibilidade, estados | hooks/api/React Query | contratos finalizados | Feature sem mock em produção e com testes |
+| Ordem | Estado | Entrega de Front | Aceite principal |
+|---|---|---|---|
+| F00 | Concluída | Baseline e inventário | Código e dependências mapeados |
+| F01 | Concluída | Shell, navegação e separação agência/cliente | Contextos compreensíveis sem quebrar fluxos V1 |
+| F02 | Implementada; homologação pendente | Ativação dentro de Clientes | Dados reais, estados completos, RBAC/tenant e retomada |
+| F03 | Visual, leitura e início manual reais; primeira execução e homologação pendentes | Iniciar, acompanhar e retomar execução estratégica | Não presumir duração, período ou resultado imediato |
+| F04 | Visual concluída; integração pendente | Saídas Observar/Interpretar/Decidir | Etapas independentes, decisões com maior peso e evidências legíveis |
+| F05 | Visual concluída; integração estratégica pendente | Direção vigente, objetivos e KRs | Decisão ainda não deliberada não equivale a meta vigente |
+| F06 | Visual concluída; integração pendente | Criar ciclo mensal com período e metas vigentes | Não exigir planejamento de peças |
+| F07 | Visual contextual concluída; sinal transversal e integração pendentes | Decisões contextuais e percepção transversal | Relevância sem interrupção obrigatória |
+| F08 | Visual concluída; transição e integração pendentes | Gate de qualidade no Kanban | Usuário mantém controle da transição |
+| F09 | Visual concluída; integração pendente | Aprendizagem, encerramento e histórico | Decisões rotineiras não atravessam ciclos |
+| F10 | Visual concluída; integração e homologação pendentes | Consistência, acessibilidade e retirada de mocks | Integrações verificadas antes de produção |
 
 ## Convenções de implementação
 
@@ -27,6 +27,4 @@
 - Em cada tela cobrir: sem clientes, sem integração, sem contexto, carregando, processamento demorado, erro técnico, permissão insuficiente, não há propostas, resultados parciais, ciclo encerrado.
 - Não modificar contratos de análise antiga para fingir suporte a OIDEA. Criar novos tipos de execução e novos hooks quando necessário.
 
-## Primeira missão histórica (F01)
-
-Esta instrução descreve o escopo inicial de F01 e não deve ser reiniciada. Para a missão vigente, seguir o checklist da Etapa 0 e executar cada contrato no repositório responsável antes de integrar a UI.
+Detalhes técnicos, contratos e checklists não devem ser repetidos aqui: pertencem ao plano específico da etapa.

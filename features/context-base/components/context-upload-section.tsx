@@ -29,9 +29,8 @@ export function ContextUploadSection({
           Conteúdo do documento
         </h3>
         <p className="mt-1 text-xs text-hk-muted">
-          Escolha entre texto estruturado ou arquivo. O backend recebe o conteúdo
-          em <span className="font-medium">documentText</span> como texto final
-          legível para IA, inclusive quando vier de PDF, TXT ou CSV.
+          Escolha entre texto estruturado ou arquivo. Formatos PDF, TXT e CSV são
+          preparados para consulta pela inteligência da plataforma.
         </p>
       </div>
 

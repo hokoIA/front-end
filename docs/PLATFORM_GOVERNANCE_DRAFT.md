@@ -1,16 +1,16 @@
-# Governança compartilhada da plataforma — proposta para validação
+# Governança compartilhada da plataforma — minuta controlada
 
-**Estado:** proposta de 2026-11-16. Este texto ainda não é norma aprovada, exceto a regra de comunicação da seção 7, solicitada expressamente pelo responsável do produto em 2026-11-16. Nenhum agente deve alterar o restante ou promovê-lo a fonte de verdade sem aprovação explícita do responsável do produto. A aprovação deve identificar a versão do texto e as eventuais ressalvas.
+**Estado:** minuta iniciada em 2026-11-16. Já estão aprovados: proteção de `PRODUCT_SOURCE_OF_TRUTH.md`, execução pelo mesmo agente entre repositórios durante a V2, uso de `schema.sql` como snapshot estrutural canônico atualizado após migrations e formato de comunicação da seção 7. As demais regras continuam propostas e não devem ser promovidas a norma sem aprovação explícita.
 
 ## 1. Fontes e limites de autoridade
 
 | Artefato | O que comprova | O que não comprova |
 |---|---|---|
 | `docs/PRODUCT_SOURCE_OF_TRUTH.md` do frontend | Decisões de produto e design já aprovadas no escopo declarado | Contrato HTTP implantado ou estrutura física do banco |
-| `D:\hoko\Hoko-Backend\schema.sql` | Estrutura relacional fotografada em 2026-11-09; é a referência canônica **do estado do banco naquele snapshot** | Uso das tabelas, presença de dados, migrações aplicadas depois do snapshot ou fluxos n8n |
+| `D:\hoko\Hoko-Backend\schema.sql` | Estrutura relacional canônica do último catálogo verificado; deve ser regenerada após migration aplicada | Uso das tabelas, presença de dados, comportamento da aplicação ou fluxos n8n |
 | Código, rotas e testes de cada serviço | Comportamento implementado naquele checkout | Decisão de produto aprovada ou ausência de consumidores externos |
 | Migrations aplicadas e registro de execução | Histórico de mudança do banco | Estado atual sem comparação com o catálogo PostgreSQL |
-| `docs/CONTRACTS_HANDOFF.md` | Propostas e contratos ali identificados como existentes | Implementação automática dos endpoints candidatos |
+| `docs/CONTRACTS_HANDOFF.md` | Índice de contratos identificados explicitamente como implantados ou propostos | Implementação dos itens marcados como candidatos |
 | Exportações versionadas do n8n | Nodes, gatilhos e payloads daquele workflow exportado | Integração de produção enquanto não houver teste ponta a ponta |
 
 Se fontes divergirem, parar a alteração dependente, registrar a divergência e pedir decisão. `schema.sql` permanece a referência absoluta da estrutura **atual verificada**, mas deve ser reconciliado com o catálogo real após cada migração aplicada; uma proposta de DDL não pode ser incorporada ao snapshot como se já existisse no banco.
@@ -21,7 +21,7 @@ Se fontes divergirem, parar a alteração dependente, registrar a divergência e
 2. Explicitar intenção do usuário, impacto em frontend, Gateway, PostgreSQL, Python, n8n, Pinecone, OAuth, RBAC, tenant e cobrança quando pertinentes.
 3. Preparar contrato e plano da fatia, com estados de erro, testes, migração de dados e reversão.
 4. Obter aprovação explícita do responsável do produto para alterar regras, jornadas, contratos compartilhados, governança ou estrutura destrutiva. Aprovação de uma tela não autoriza automaticamente DDL ou mudança de cobrança.
-5. Executar por fatias, na ordem: migração aditiva → Gateway → automações/serviços → frontend conectado → teste ponta a ponta → retirada de mock.
+5. Executar por fatias, na ordem adequada à entrega: contrato → migration aditiva quando necessária → Gateway → automações/serviços → frontend conectado → teste ponta a ponta → retirada de mock.
 6. Atualizar as fontes aprovadas **após** validar o resultado. Registrar versão, data, decisão e evidência. Checkboxes de execução podem mudar para refletir trabalho concluído; textos normativos exigem nova aprovação.
 
 ## 3. Responsabilidades propostas
@@ -42,7 +42,7 @@ Se fontes divergirem, parar a alteração dependente, registrar a divergência e
 
 ## 5. Critérios de passagem de etapa
 
-Cada etapa usa `docs/PLATFORM_STAGE_ROADMAP.md` e um plano específico com: objetivo, experiência aprovada, inventário real, contratos, DDL proposto/aprovado, n8n/Python afetados, regras de tenant/RBAC/billing, estados de UI, migração e eventual backfill, testes, rollback e pendências. A etapa só é considerada integrada quando a interface usa o Gateway real, as automações respondem ao contrato e o teste ponta a ponta confirma isolamento e estados de falha. Um mock visual concluído não equivale à etapa concluída.
+Cada etapa usa `docs/PLATFORM_STAGE_ROADMAP.md` e um plano específico com objetivo, experiência aprovada, inventário real, contratos, impacto em dados/serviços, regras de tenant/RBAC/billing, estados de UI, testes, rollback e pendências. Separar sempre três estados: **implementada**, **validada tecnicamente** e **homologada pelo responsável**. Um mock visual ou smoke isolado não equivale à etapa homologada.
 
 ## 6. Versionamento de entregas
 
@@ -52,7 +52,7 @@ Cada etapa usa `docs/PLATFORM_STAGE_ROADMAP.md` e um plano específico com: obje
 - Contratos entre serviços têm revisão explícita no handoff; migrations têm identificador ordenável e registro de aplicação; exportações n8n têm versão ou hash; mudanças do conjunto de informações mínimas da Ativação têm revisão própria. Esses números não são substitutos da versão da aplicação.
 - Para cada release, registrar versão anterior/nova, data, mudanças visíveis, contratos e migrations exigidos, compatibilidade e evidência de validação. O incremento técnico de versão pode acompanhar uma entrega aprovada; não aprova por si só mudanças de produto, jornada ou governança.
 
-**Aprovação pendente:** confirmar este modelo completo de autoridade, o tratamento de `schema.sql` após migrations e a exigência de aprovação separada para remoções. O responsável autorizou em 2026-11-16 o controle profissional de versões e a atualização das configurações quando houver mudança real de versão; esta seção propõe a convenção detalhada. A regra específica de cobrança extra para a Ativação também foi aprovada; isso não aprova uma mudança geral de faturamento. Até validação do texto integral, este documento continua sendo proposta.
+**Aprovação pendente:** confirmar o modelo completo de autoridade e a exigência de aprovação separada para remoções destrutivas. O responsável já aprovou o tratamento de `schema.sql`, o controle profissional de versões e a regra específica de cobrança extra da Ativação; isso não aprova a convenção detalhada inteira nem mudanças gerais de faturamento.
 
 ## 7. Formato de cada entrega — regra aprovada
 

@@ -166,7 +166,7 @@ export function ContextBaseView() {
     const useMock = process.env.NEXT_PUBLIC_CONTEXT_STORE_MOCK === "true";
     if (!useMock && !getAnalyzeBaseUrl()) {
       toast.error(
-        "Serviço não configurado (NEXT_PUBLIC_ANALYZE_API_BASE_URL).",
+        "O serviço de contexto está indisponível. Verifique a configuração da aplicação.",
       );
       return false;
     }

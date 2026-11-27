@@ -1,4 +1,4 @@
-import type { Customer, CustomerActivationDetail } from "@/lib/types/customer";
+import type { ActivationEvaluationOverview, ActivationMaterial, ActivationRequirementsCatalog, Customer, CustomerActivationDetail } from "@/lib/types/customer";
 import { endpoints, withQuery } from "./endpoints";
 import { HttpError, httpJson } from "./http-client";
 
@@ -73,6 +73,79 @@ export async function getCustomerActivation(idCustomer: string): Promise<Custome
     },
     activation: data.activation,
   };
+}
+
+export async function deleteActivationCustomer(idCustomer: string): Promise<void> {
+  await httpJson(endpoints.customer.deleteActivation(idCustomer), { method: "DELETE" });
+}
+
+export async function getActivationMaterials(idCustomer: string): Promise<ActivationMaterial[]> {
+  const data = await httpJson<{ success: boolean; materials: ActivationMaterial[] }>(
+    endpoints.customer.activationMaterials(idCustomer),
+    { method: "GET" },
+  );
+  return Array.isArray(data.materials) ? data.materials : [];
+}
+
+export async function getActivationRequirements(idCustomer: string): Promise<ActivationRequirementsCatalog> {
+  const data = await httpJson<{ success: boolean } & ActivationRequirementsCatalog>(
+    endpoints.customer.activationRequirements(idCustomer),
+    { method: "GET" },
+  );
+  return {
+    revision: data.revision ?? null,
+    created_at: data.created_at ?? null,
+    ready_for_evaluation: data.ready_for_evaluation === true,
+    requirements: Array.isArray(data.requirements) ? data.requirements : [],
+  };
+}
+
+export async function uploadActivationMaterial(
+  idCustomer: string,
+  formData: FormData,
+): Promise<{ id_material: string; status: string }> {
+  const data = await httpJson<{
+    success: boolean;
+    material: { id_material: string; status: string };
+  }>(endpoints.customer.activationMaterials(idCustomer), {
+    method: "POST",
+    body: formData,
+  });
+  return data.material;
+}
+
+export async function addActivationMaterialCoverage(
+  idCustomer: string,
+  idMaterial: string,
+  body: { requirement_code: string; evidence_ref: string },
+): Promise<void> {
+  await httpJson(endpoints.customer.activationMaterialCoverage(idCustomer, idMaterial), {
+    method: "POST",
+    json: body,
+  });
+}
+
+export async function getActivationEvaluation(idCustomer: string): Promise<ActivationEvaluationOverview> {
+  const data = await httpJson<{ success: boolean } & ActivationEvaluationOverview>(
+    endpoints.customer.activationEvaluation(idCustomer),
+    { method: "GET" },
+  );
+  return {
+    revision: data.revision ?? null,
+    total_requirements: Number(data.total_requirements ?? 0),
+    covered_requirements: Number(data.covered_requirements ?? 0),
+    ready_to_request: data.ready_to_request === true,
+    latest: data.latest ?? null,
+    history: Array.isArray(data.history) ? data.history : [],
+  };
+}
+
+export async function requestActivationEvaluation(idCustomer: string): Promise<void> {
+  await httpJson(endpoints.customer.activationEvaluations(idCustomer), { method: "POST" });
+}
+
+export async function authorizeActivationEvaluation(idCustomer: string, idEvaluation: string): Promise<void> {
+  await httpJson(endpoints.customer.activationAuthorize(idCustomer, idEvaluation), { method: "POST" });
 }
 
 export async function addCustomer(

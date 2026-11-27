@@ -31,7 +31,7 @@ export function GoalsErrorState({
           </h2>
           <p className="mt-1 text-sm text-hk-muted">
             {session
-              ? "Entre novamente para acessar metas e análises."
+              ? "Entre novamente para acessar metas e avaliações."
               : (error?.message ??
                 "Tente novamente em instantes ou contate o suporte.")}
           </p>

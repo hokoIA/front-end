@@ -365,7 +365,7 @@ export function TeamHubView() {
             <DialogTitle>Desativar membro?</DialogTitle>
             <DialogDescription>
               {disableTarget
-                ? `${disableTarget.name} perderá acesso à conta até uma eventual reativação pelo backend.`
+                ? `${disableTarget.name} perderá acesso à conta até uma eventual reativação administrativa.`
                 : null}
             </DialogDescription>
           </DialogHeader>

@@ -14,9 +14,8 @@ export function GoalsNoCustomerState() {
       <div>
         <h3 className="font-semibold text-hk-deep">Selecione um cliente</h3>
         <p className="mt-1 text-sm text-hk-muted">
-          Para criar uma meta ou pedir sugestões da IA, escolha explicitamente o
-          cliente no contexto global acima. Isso garante que contexto vetorial,
-          plataforma e histórico fiquem alinhados.
+          Escolha um cliente na Área do cliente, no menu lateral, para consultar
+          e organizar seu Planejamento Estratégico.
         </p>
       </div>
     </div>

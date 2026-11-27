@@ -40,11 +40,11 @@ export function NavLinks({ collapsed, onNavigate }: NavLinksProps) {
       return (
         <div key={section.title}>
           {!collapsed && (
-            <p className="hk-overline mb-2 px-3">
+            <p className="hk-overline mb-1.5 px-3">
               {section.title}
             </p>
           )}
-          <ul className="flex flex-col gap-1">
+          <ul className="flex flex-col gap-0.5">
             {items
               .map((item) => {
               const active =
@@ -55,6 +55,7 @@ export function NavLinks({ collapsed, onNavigate }: NavLinksProps) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    aria-current={active ? "page" : undefined}
                     aria-disabled={disabled}
                     tabIndex={disabled ? -1 : undefined}
                     title={collapsed ? item.label : undefined}
@@ -63,7 +64,7 @@ export function NavLinks({ collapsed, onNavigate }: NavLinksProps) {
                       else onNavigate?.();
                     }}
                     className={cn(
-                      "group relative flex items-center gap-2.5 rounded-lg py-[0.5625rem] text-[0.8125rem] font-medium transition-[background-color,color,border-color] duration-150",
+                      "group relative flex items-center gap-2.5 rounded-lg py-1.5 text-[0.8125rem] font-medium transition-[background-color,color,border-color] duration-150",
                       disabled && "cursor-not-allowed opacity-45",
                       collapsed ? "justify-center px-0" : "border-l-[3px] pl-3 pr-2",
                       collapsed && active && "bg-[var(--hk-sidebar-active)] text-white",
@@ -100,14 +101,14 @@ export function NavLinks({ collapsed, onNavigate }: NavLinksProps) {
     });
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex flex-col gap-5" aria-label="Agência">
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3" aria-label="Agência">
         {collapsed && <p className="sr-only">Agência</p>}
         {renderSections(AGENCY_NAV_SECTIONS)}
       </div>
-      <div className="border-t border-white/10 pt-4" aria-label="Área do cliente">
-        <p className={cn("hk-overline mb-2.5 px-3", collapsed && "sr-only")}>Área do cliente</p>
-        <div className={cn("mb-3.5 px-1", collapsed && "flex justify-center px-0")}>
+      <div className="border-t border-white/10 pt-3" aria-label="Área do cliente">
+        <p className={cn("hk-overline mb-2 px-3", collapsed && "sr-only")}>Área do cliente</p>
+        <div className={cn("mb-2.5 px-1", collapsed && "flex justify-center px-0")}>
           {!isReady || isLoadingCustomers ? (
             <div className={cn("hk-skeleton h-9 rounded-lg", collapsed ? "w-9" : "w-full")} />
           ) : customers.length === 0 ? (
@@ -133,9 +134,9 @@ export function NavLinks({ collapsed, onNavigate }: NavLinksProps) {
           )}
         </div>
         {!selected && !collapsed && (
-          <p className="mb-3.5 px-3 text-xs leading-5 text-white/55">Selecione um cliente para acessar esta área.</p>
+          <p className="mb-2.5 px-3 text-xs leading-5 text-white/55">Selecione um cliente para acessar esta área.</p>
         )}
-        <div className="flex flex-col gap-5">{renderSections(CUSTOMER_NAV_SECTIONS, !selected)}</div>
+        <div className="flex flex-col gap-3">{renderSections(CUSTOMER_NAV_SECTIONS, !selected)}</div>
       </div>
     </div>
   );

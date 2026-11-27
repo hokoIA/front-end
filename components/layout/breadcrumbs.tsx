@@ -8,6 +8,9 @@ const LABELS: Record<string, string> = {
   inicio: "Início",
   dashboard: "Visão Geral",
   analises: "Análises Estratégicas",
+  execucoes: "Execuções estratégicas",
+  experiencia: "Experiência visual",
+  legado: "Análise pontual",
   decisoes: "Central de Decisões",
   ciclos: "Ciclos Operacionais",
   aprendizagem: "Aprendizagem & Histórico",
@@ -36,10 +39,15 @@ export function Breadcrumbs({ className }: { className?: string }) {
 
   if (segments.length === 0) return null;
 
-  const crumbs = segments.map((seg, i) => {
-    const href = "/" + segments.slice(0, i + 1).join("/");
-    return { href, label: segmentLabel(seg), isLast: i === segments.length - 1 };
-  });
+  const crumbs = segments[0] === "clientes" && segments[1] === "ativacao" && segments.length === 3
+    ? [
+        { href: "/clientes", label: "Clientes & Integrações", isLast: false },
+        { href: pathname, label: "Em ativação", isLast: true },
+      ]
+    : segments.map((seg, i) => {
+        const href = "/" + segments.slice(0, i + 1).join("/");
+        return { href, label: segmentLabel(seg), isLast: i === segments.length - 1 };
+      });
 
   return (
     <nav

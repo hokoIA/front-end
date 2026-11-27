@@ -1,10 +1,10 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Customer } from "@/lib/types/customer";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Trash2 } from "lucide-react";
 import Link from "next/link";
 
-export function ActivationCustomerListItem({ customer }: { customer: Customer }) {
+export function ActivationCustomerListItem({ customer, onDeleteRequest }: { customer: Customer; onDeleteRequest: () => void }) {
   const connections = (customer.integrations ?? []).filter((item) =>
     ["connected", "authorized", "needs_renewal"].includes(String(item.status ?? "").toLowerCase()),
   );
@@ -33,6 +33,9 @@ export function ActivationCustomerListItem({ customer }: { customer: Customer })
           <Link href={`/clientes/ativacao/${encodeURIComponent(customer.id_customer)}`}>
             Continuar <ChevronRight className="size-4 opacity-80" aria-hidden />
           </Link>
+        </Button>
+        <Button type="button" variant="outline" size="icon" aria-label={`Excluir ${customer.name} definitivamente`} onClick={onDeleteRequest}>
+          <Trash2 className="size-4" aria-hidden />
         </Button>
       </div>
     </div>

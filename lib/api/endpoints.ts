@@ -29,6 +29,15 @@ export const endpoints = {
     list: () => "/customer/list" as const,
     get: (idCustomer: string) => `/customer/get/${idCustomer}` as const,
     activation: (idCustomer: string) => `/customer/activation/${encodeURIComponent(idCustomer)}` as const,
+    deleteActivation: (idCustomer: string) => `/customer/activation/${encodeURIComponent(idCustomer)}` as const,
+    activationMaterials: (idCustomer: string) => `/customer/activation/${encodeURIComponent(idCustomer)}/materials` as const,
+    activationMaterialCoverage: (idCustomer: string, idMaterial: string) =>
+      `/customer/activation/${encodeURIComponent(idCustomer)}/materials/${encodeURIComponent(idMaterial)}/coverage` as const,
+    activationRequirements: (idCustomer: string) => `/customer/activation/${encodeURIComponent(idCustomer)}/requirements` as const,
+    activationEvaluation: (idCustomer: string) => `/customer/activation/${encodeURIComponent(idCustomer)}/evaluation` as const,
+    activationEvaluations: (idCustomer: string) => `/customer/activation/${encodeURIComponent(idCustomer)}/evaluations` as const,
+    activationAuthorize: (idCustomer: string, idEvaluation: string) =>
+      `/customer/activation/${encodeURIComponent(idCustomer)}/evaluations/${encodeURIComponent(idEvaluation)}/authorize` as const,
     add: () => "/customer/add" as const,
     edit: (idCustomer: string) => `/customer/edit/${idCustomer}` as const,
     delete: (idCustomer: string) => `/customer/delete/${idCustomer}` as const,
@@ -78,6 +87,27 @@ export const endpoints = {
   },
   analyze: {
     analyze: () => "/api/analyze" as const,
+  },
+  strategicExecutions: {
+    start: (idCustomer: string) =>
+      `/api/v2/customers/${encodeURIComponent(idCustomer)}/strategic-executions` as const,
+    list: (idCustomer: string) =>
+      `/api/v2/customers/${encodeURIComponent(idCustomer)}/strategic-executions` as const,
+    detail: (idCustomer: string, idExecution: string) =>
+      `/api/v2/customers/${encodeURIComponent(idCustomer)}/strategic-executions/${encodeURIComponent(idExecution)}` as const,
+    decisionAccept: (idCustomer: string, idExecution: string, idDecision: string) =>
+      `/api/v2/customers/${encodeURIComponent(idCustomer)}/strategic-executions/${encodeURIComponent(idExecution)}/decisions/${encodeURIComponent(idDecision)}/accept` as const,
+    decisionReject: (idCustomer: string, idExecution: string, idDecision: string) =>
+      `/api/v2/customers/${encodeURIComponent(idCustomer)}/strategic-executions/${encodeURIComponent(idExecution)}/decisions/${encodeURIComponent(idDecision)}/reject` as const,
+  },
+  strategicGoals: {
+    list: (idCustomer: string) =>
+      `/api/v2/customers/${encodeURIComponent(idCustomer)}/strategic-goals` as const,
+    extend: (idCustomer: string, idGoal: string) =>
+      `/api/v2/customers/${encodeURIComponent(idCustomer)}/strategic-goals/${encodeURIComponent(idGoal)}/extend` as const,
+  },
+  agency: {
+    attention: () => "/api/v2/agency/attention" as const,
   },
   documents: {
     store: () => "/documents/store" as const,

@@ -5,9 +5,8 @@ import { PageHeader } from "@/components/data-display/page-header";
 export function ContextBasePageHeader() {
   return (
     <PageHeader
-      eyebrow=""
-      title=""
-      description="Organize, classifique e envie documentos que sustentam análises melhores."
+      title="Base de Contexto"
+      description="Organize, classifique e envie os documentos que orientam a inteligência e a operação do cliente."
     />
   );
 }

@@ -1,12 +1,29 @@
-# front-end-main — entrada técnica da V2
+# front-end-main — índice documental da V2
 
-Este repo foi inspecionado em 2026-11-04. Leia `../AGENTS.md` antes de qualquer alteração.
+Leia primeiro `../AGENTS.md`. Este arquivo é o ponto de entrada; ele organiza os documentos existentes, mas não substitui suas fontes.
 
-- Estado real do código: [`CODEBASE_MAP.md`](CODEBASE_MAP.md)
-- Contexto de produto: [`V2_CONTEXT.md`](V2_CONTEXT.md)
-- Execução ordenada: [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md)
-- Contratos entre projetos: [`CONTRACTS_HANDOFF.md`](CONTRACTS_HANDOFF.md)
-- Pendências: [`DECISIONS_OPEN.md`](DECISIONS_OPEN.md)
-- Prompt do agente: [`AGENT_START_PROMPT.md`](AGENT_START_PROMPT.md)
+## Ordem de autoridade
 
-**Regra:** artefatos de documentação não mudam o runtime nem tornam APIs propostas existentes. Primeiro validar com código/testes.
+1. [`PRODUCT_SOURCE_OF_TRUTH.md`](PRODUCT_SOURCE_OF_TRUTH.md) — decisões de produto e design aprovadas. Só muda com aprovação explícita do responsável.
+2. [`V2_CONTEXT.md`](V2_CONTEXT.md) — contexto, limites e linguagem compartilhada da V2.
+3. Código executável, contratos implantados e `D:\hoko\Hoko-Backend\schema.sql` — comportamento e estrutura técnica reais.
+4. Planos, descobertas e decisões abertas — intenção e trabalho futuro; não provam implementação.
+5. [`references/`](references/) e documentos marcados como históricos — evidência de origem, não regra vigente.
+
+## Leitura por necessidade
+
+| Necessidade | Documento |
+|---|---|
+| Entender o código atual | [`CODEBASE_MAP.md`](CODEBASE_MAP.md) |
+| Ver a sequência de construção | [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md) e [`PLATFORM_STAGE_ROADMAP.md`](PLATFORM_STAGE_ROADMAP.md) |
+| Conferir contratos implantados e propostas | [`CONTRACTS_HANDOFF.md`](CONTRACTS_HANDOFF.md) |
+| Consultar decisões ainda não aprovadas | [`DECISIONS_OPEN.md`](DECISIONS_OPEN.md) |
+| Operar segundo as regras compartilhadas | [`PLATFORM_GOVERNANCE_DRAFT.md`](PLATFORM_GOVERNANCE_DRAFT.md), respeitando o status de proposta de cada seção |
+
+## Estado atual
+
+- **Etapa 0 — Ativação:** implementada no código e validada por smokes locais; aguarda homologação humana em produção. Estado consolidado em [`ACTIVATION_CROSS_STACK_PLAN.md`](ACTIVATION_CROSS_STACK_PLAN.md).
+- **Etapa em andamento:** Inteligência Estratégica. Início manual idempotente, leitura, deliberação, metas aceitas, atenção estratégica no Início/Visão Geral e publicação recuperável da direção estão implantados. O coordenador OID está habilitado somente no ambiente local, com fila vazia e sem execução realizada. Não existe disparo automático pós-Ativação nem cron na V2.0. Primeira execução integrada e homologação continuam pendentes em [`STRATEGIC_INTELLIGENCE_DISCOVERY.md`](STRATEGIC_INTELLIGENCE_DISCOVERY.md).
+- **Banco:** migrations 0B–0E da Ativação e 1A–1D da Inteligência Estratégica foram aplicadas; o snapshot canônico é `D:\hoko\Hoko-Backend\schema.sql`.
+
+**Regra:** documentação não muda runtime, não transforma proposta em API e não substitui verificação em código, banco ou teste.

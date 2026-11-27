@@ -123,7 +123,7 @@ function KanbanClientConfigForm({
         <p className="text-xs text-amber-800">
           Nenhum membro disponível em{" "}
           <code className="rounded bg-hk-canvas px-1">GET /api/kanban/team</code>
-          . Ajuste a API ou cadastre usuários na equipe.
+          . Cadastre os usuários necessários na Equipe.
         </p>
       ) : null}
 

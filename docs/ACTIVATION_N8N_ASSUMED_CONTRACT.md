@@ -1,6 +1,6 @@
 # Ativação — contrato técnico assumido para planejamento
 
-**Revisão:** 0.1.0 · **Data:** 2026-11-16 · **Estado:** hipótese operacional elaborada por orientação do responsável do produto. Este documento fecha A05 **para desenhar as fatias da V2.0**. Ele não afirma que os gatilhos, callbacks ou payloads abaixo já estão implantados no n8n, nem aprova seus nomes como contrato final. A validação durante a integração poderá ajustar campos e transporte sem reabrir a jornada de produto.
+**Revisão:** 0.2.0 · **Data:** 2026-11-20 · **Estado:** hipótese original preservada e confrontada com a implementação local das fatias 0C/0D. O contrato público implantado da avaliação está em `ACTIVATION_0D_EVALUATION_CONTRACT.md`. Os trechos abaixo continuam úteis como modelo de evolução para callback/fila durável e produção externa.
 
 **Fontes:** `references/activation/2026-11-16-pacote/README.md`, arquivos originais do pacote, `PRODUCT_SOURCE_OF_TRUTH.md`, `ACTIVATION_INITIAL_MODEL_DRAFT.md` e código atual dos projetos. Os três workflows BETA documentados são `ATV-ENT-ARQUIVO`, `ATV-IA-DOCUMENTOS` e `ATV-CTL-ATIVACAO`; exports nativos não foram fornecidos.
 
@@ -56,4 +56,12 @@ Os nomes abaixo são **proposta de handoff**, não campos observados no n8n. O G
 - [ ] Admin pode autorizar após parecer com limitações; Equipe sem permissão não autoriza.
 - [ ] Estado do frontend sobrevive a sair e voltar dias depois; cliente legado mantém status e informações.
 
-**Limite:** A05 está resolvida como **hipótese operacional suficiente para planejamento**. A verificação dos nodes atuais e o teste ponta a ponta continuam tarefas de implementação, não uma nova decisão de produto. Este documento não autoriza criar endpoints fictícios no frontend nem mudar banco/n8n antes da fatia aprovada.
+**Limite histórico:** A05 foi usada como hipótese operacional para planejar a implementação. A verificação dos nodes e o primeiro teste ponta a ponta ocorreram em 2026-11-20; as diferenças e limitações observadas estão registradas abaixo e no contrato 0D. Este documento não substitui o contrato público implantado nem autoriza endpoints fictícios no frontend.
+
+## Evidência incorporada em 2026-11-20
+
+- `ATV-ENT-GATEWAY` foi publicado como adaptação autenticada do fluxo legado de entrada e validado com processamento RAG/cobertura automática.
+- Os workflows existentes `ATV-IA-DOCUMENTOS` e `ATV-CTL-ATIVACAO` foram adaptados e reutilizados; não foram criados fluxos de produto paralelos para a avaliação.
+- O Gateway persiste a execução antes de chamar o n8n, envia `execution_id`/`event_id`, valida os mesmos identificadores na resposta e mantém a autorização humana separada do parecer.
+- A implementação interna atual usa chamadas webhook com resposta dentro do processo de fundo. Ela não implementa ainda o callback assíncrono descrito como arquitetura-alvo para execuções longas; interrupções antigas são conciliadas para `failed` e podem ser refeitas.
+- O smoke integrado confirmou que uma lista adicional contextual pode ser persistida, que o parecer não ativa o cliente e que a autorização humana funciona com limitações.

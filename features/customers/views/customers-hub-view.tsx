@@ -27,6 +27,7 @@ import { CUSTOMER_LIST_INTEGRATION_SUMMARY_LIMIT } from "@/features/integrations
 import { useCustomersIntegrationSummaries } from "@/features/integrations/hooks/use-customers-integration-summaries";
 import {
   useCustomersQuery,
+  useDeleteActivationCustomerMutation,
   useDeleteCustomerMutation,
 } from "@/hooks/api/use-customers-queries";
 import { useRbacMeQuery } from "@/hooks/api/use-rbac-queries";
@@ -55,7 +56,9 @@ export function CustomersHubView() {
   const [detailMode, setDetailMode] =
     useState<CustomerPanelMode>("connections");
   const [deleteTarget, setDeleteTarget] = useState<Customer | null>(null);
+  const [activationDeleteTarget, setActivationDeleteTarget] = useState<Customer | null>(null);
   const deleteCustomer = useDeleteCustomerMutation();
+  const deleteActivation = useDeleteActivationCustomerMutation();
 
   const operationalCustomers = useMemo(
     () => customers.filter((c) => getCustomerLifecycleStatus(c) !== "activation"),
@@ -130,6 +133,17 @@ export function CustomersHubView() {
     })();
   };
 
+  const confirmActivationDelete = async () => {
+    if (!activationDeleteTarget) return;
+    try {
+      await deleteActivation.mutateAsync(activationDeleteTarget.id_customer);
+      toast.success("Cliente em ativação excluído definitivamente.");
+      setActivationDeleteTarget(null);
+    } catch {
+      toast.error("Não foi possível excluir o cliente. Verifique se há processamento em andamento.");
+    }
+  };
+
   if (isError) {
     return (
       <div className="hk-page hk-page--mid flex flex-col gap-6 py-7">
@@ -144,7 +158,7 @@ export function CustomersHubView() {
   return (
     <div className="hk-page space-y-7 pb-16 pt-3 lg:space-y-8 lg:pt-4">
       <PageHeader
-        title=""
+        title="Clientes & Integrações"
         description="Conecte seus clientes com suas plataformas e páginas."
         actions={
           canManageActivation ? <Button
@@ -191,6 +205,7 @@ export function CustomersHubView() {
               onOpenHub={(c) => openPanel(c, "connections")}
               onEditQuick={(c) => openPanel(c, "details")}
               onDeleteRequest={setDeleteTarget}
+              onDeleteActivationRequest={setActivationDeleteTarget}
             />
           )}
         </>
@@ -251,6 +266,30 @@ export function CustomersHubView() {
               ) : (
                 "Confirmar desativação"
               )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={Boolean(activationDeleteTarget)}
+        onOpenChange={(open) => {
+          if (!open && !deleteActivation.isPending) setActivationDeleteTarget(null);
+        }}
+      >
+        <DialogContent className="border-hk-border">
+          <DialogHeader>
+            <DialogTitle>Excluir cliente em ativação?</DialogTitle>
+            <DialogDescription>
+              {activationDeleteTarget ? <>
+                O cliente <strong>{activationDeleteTarget.name}</strong>, seus materiais, conexões e contexto RAG serão removidos definitivamente. Esta ação não pode ser desfeita.
+              </> : null}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2">
+            <Button type="button" variant="outline" onClick={() => setActivationDeleteTarget(null)} disabled={deleteActivation.isPending}>Cancelar</Button>
+            <Button type="button" className="bg-rose-600 text-white hover:bg-rose-700" onClick={() => void confirmActivationDelete()} disabled={deleteActivation.isPending}>
+              {deleteActivation.isPending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : "Excluir definitivamente"}
             </Button>
           </DialogFooter>
         </DialogContent>

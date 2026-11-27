@@ -1,6 +1,6 @@
 # Fonte de verdade do produto — ho.ko AI.nalytics V2
 
-**Status:** baseline aprovada em 2026-11-09; decisões adicionais aprovadas em 2026-11-16
+**Status:** baseline aprovada em 2026-11-09; decisões adicionais aprovadas em 2026-11-16 e 2026-11-27
 **Escopo:** produto, arquitetura de informação, design e responsabilidades de interface do frontend  
 **Autoridade:** decisões validadas pelo responsável do produto prevalecem sobre atas automáticas, explorações de Figma, mocks e implementações legadas.
 
@@ -111,7 +111,7 @@ A IA pode organizar entradas, classificar conteúdo e sinalizar lacunas, mas a a
 
 Papéis funcionais do cliente e do contrato — como decisor, ponto focal, aprovador e responsável — não equivalem automaticamente aos papéis de acesso `Admin` e `Equipe` do SaaS. Permissões da plataforma continuam determinadas pelo RBAC do backend.
 
-A Ativação completa não se repete a cada ciclo operacional. Sua conclusão preserva objetivos iniciais vigentes e encaminha à primeira execução estratégica, reaproveitando o contexto informado. Propostas estratégicas posteriores são complementares e dependem de deliberação humana; a conclusão da Ativação não cria automaticamente um ciclo operacional.
+A Ativação completa não se repete a cada ciclo operacional. Sua conclusão preserva objetivos iniciais vigentes e torna o cliente apto à inteligência estratégica, reaproveitando o contexto informado. Na V2.0, ativar o cliente **não dispara automaticamente** uma execução estratégica: o Admin inicia a primeira execução quando considerar o cliente pronto. Propostas estratégicas posteriores são complementares e dependem de deliberação humana; a conclusão da Ativação não cria automaticamente um ciclo operacional.
 
 ### Equipe
 
@@ -133,7 +133,7 @@ Mostra dados, sinais e andamento pertinentes ao cliente selecionado. Não repres
 
 ### Análises Estratégicas
 
-Inicia e consulta inteligência estratégica de horizonte macro, independente do calendário de ciclos operacionais. O fluxo futuro é assíncrono e deve preservar saídas consultáveis e suas evidências.
+Inicia e consulta inteligência estratégica de horizonte macro, independente do calendário de ciclos operacionais. Na V2.0, o Admin inicia ou atualiza manualmente a inteligência, sem formulário de escopo: a execução usa todo o contexto autorizado disponível naquele momento. O fluxo é assíncrono, idempotente, não permite duas execuções simultâneas para o mesmo cliente e preserva saídas consultáveis e suas evidências. Não existe cron ou disparo automático ao ativar o cliente ou encerrar o ciclo operacional nesta versão.
 
 ### Planejamento Estratégico
 
@@ -165,6 +165,7 @@ Consolida avaliações de ciclos encerrados, evidências, resultados, deliberaç
 - Não há produção autônoma por agentes, criação automática de tarefas no Kanban a partir de OKRs ou escopo avançado de produção criativa por agentes.
 - Sinais de relevância e urgência devem ser perceptíveis sem modal obrigatório nem bloqueio do trabalho. A cadência será ajustada em testes de usabilidade.
 - A inteligência estratégica não recebe período ou frequência fixa obrigatória.
+- Na V2.0, toda execução estratégica é iniciada manualmente pelo Admin. Automação por cron, conclusão da Ativação ou encerramento do ciclo operacional fica para evolução posterior.
 - Integrações Trello e Google Workspace ficam fora da V2.0.
 - Para propostas rotineiras, os estados conceituais são **pendente**, **aceita** e **expirada**; descartar remove a proposta sem armazenar um estado/histórico de descarte. O contrato de persistência e os nomes técnicos serão definidos com o Gateway antes da integração.
 

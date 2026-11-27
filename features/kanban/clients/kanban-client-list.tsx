@@ -31,7 +31,7 @@ export function KanbanClientList({
   if (clients.length === 0) {
     return (
       <div className="p-4 text-center text-sm text-hk-muted">
-        Nenhum cliente retornado pela API do Kanban.
+        Nenhum cliente disponível para configuração.
       </div>
     );
   }

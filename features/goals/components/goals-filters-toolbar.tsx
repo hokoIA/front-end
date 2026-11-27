@@ -2,7 +2,6 @@
 
 import type { PlanningFiltersState } from "@/features/goals/types/filters";
 import type { GoalLifecycleStatus } from "@/features/goals/types/ui";
-import type { Customer } from "@/lib/types/customer";
 import { PLANNING_PLATFORM_OPTIONS } from "@/features/goals/utils/platform-labels";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -18,30 +17,24 @@ import { Search } from "lucide-react";
 
 const STATUSES: { value: GoalLifecycleStatus | "all"; label: string }[] = [
   { value: "all", label: "Todos os status" },
-  { value: "active", label: "Ativa (ativo)" },
-  { value: "completed", label: "Concluída (concluido)" },
-  { value: "closed", label: "Expirada (expirado)" },
-  { value: "archived", label: "Cancelada (cancelado)" },
+  { value: "active", label: "Ativa" },
+  { value: "completed", label: "Concluída" },
+  { value: "closed", label: "Expirada" },
+  { value: "archived", label: "Cancelada" },
   { value: "unknown", label: "Indefinido" },
 ];
 
 export function GoalsFiltersToolbar({
   value,
   onChange,
-  customers,
-  customerScope,
-  onCustomerScopeChange,
 }: {
   value: PlanningFiltersState;
   onChange: (next: PlanningFiltersState) => void;
-  customers: Customer[];
-  customerScope: "all" | string;
-  onCustomerScopeChange: (next: "all" | string) => void;
 }) {
   return (
     <div className="rounded-xl border border-hk-border bg-hk-surface p-4 shadow-hk-sm">
       <div className="grid gap-4 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-3">
+        <div className="lg:col-span-4">
           <Label htmlFor="hk-goals-search" className="text-xs text-hk-muted">
             Buscar
           </Label>
@@ -52,40 +45,21 @@ export function GoalsFiltersToolbar({
             />
             <Input
               id="hk-goals-search"
-              placeholder="Título, cliente ou descrição"
+              placeholder="Título ou descrição"
               className="pl-9"
               value={value.search}
               onChange={(e) => onChange({ ...value, search: e.target.value })}
             />
           </div>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-4">
-          <div>
-            <Label className="text-xs text-hk-muted">Cliente</Label>
-            <Select
-              value={customerScope}
-              onValueChange={(v) => onCustomerScopeChange(v as "all" | string)}
-            >
-              <SelectTrigger className="mt-1">
-                <SelectValue placeholder="Todos os clientes" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">Todos os clientes</SelectItem>
-                {customers.map((c) => (
-                  <SelectItem key={c.id_customer} value={c.id_customer}>
-                    {c.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3">
           <div>
             <Label className="text-xs text-hk-muted">Plataforma</Label>
             <Select
               value={value.platform}
               onValueChange={(v) => onChange({ ...value, platform: v })}
             >
-              <SelectTrigger className="mt-1">
+              <SelectTrigger className="mt-1" aria-label="Filtrar por plataforma">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -108,7 +82,7 @@ export function GoalsFiltersToolbar({
                 })
               }
             >
-              <SelectTrigger className="mt-1">
+              <SelectTrigger className="mt-1" aria-label="Filtrar por status">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -132,7 +106,7 @@ export function GoalsFiltersToolbar({
                 onChange({ ...value, sort, sortDir });
               }}
             >
-              <SelectTrigger className="mt-1">
+              <SelectTrigger className="mt-1" aria-label="Ordenar metas">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -200,7 +174,7 @@ export function GoalsFiltersToolbar({
               onChange({ ...value, onlyWithAnalysis: c === true })
             }
           />
-          Com análise gerada
+          Com avaliação registrada
         </label>
       </div>
     </div>

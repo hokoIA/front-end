@@ -63,7 +63,7 @@ function parseFinalAnalysisFromGoal(r: Record<string, unknown>): GoalAnalysisUi[
       generatedAt: at,
       periodLabel: undefined,
       type: "final",
-      title: "Análise do período",
+      title: "Avaliação do período",
       content: text,
       raw: { analysis_text: text, analysis_generated_at: at },
     },

@@ -10,6 +10,7 @@ import { GoalsList } from "@/features/goals/components/goals-list";
 import { GoalsNoCustomerState } from "@/features/goals/components/goals-no-customer-state";
 import { GoalsOverviewBar } from "@/features/goals/components/goals-overview-bar";
 import { GoalsPageHeader } from "@/features/goals/components/goals-page-header";
+import { StrategicGoalsSection } from "@/features/goals/components/strategic-goals-section";
 import { defaultPlanningFilters } from "@/features/goals/types/filters";
 import type { GoalSuggestion } from "@/features/goals/types/suggestions";
 import type { GoalUiModel } from "@/features/goals/types/ui";
@@ -17,36 +18,26 @@ import { computePlanningOverview } from "@/features/goals/utils/compute-planning
 import { filterPlanningGoals } from "@/features/goals/utils/filter-goals";
 import { normalizeGoal } from "@/features/goals/utils/normalize-goal";
 import { useAuthStatusQuery } from "@/hooks/api/use-auth-queries";
-import { useCustomersQuery } from "@/hooks/api/use-customers-queries";
 import { useGoalsQuery } from "@/hooks/api/use-goals-queries";
+import { useRbacMeQuery } from "@/hooks/api/use-rbac-queries";
+import { useStrategicGoalsQuery } from "@/hooks/api/use-strategic-executions-queries";
+import { rbacAllows } from "@/lib/types/rbac";
+import { useSelectedCustomer } from "@/components/providers/selected-customer-provider";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Lightbulb, Target } from "lucide-react";
 import { useMemo, useState } from "react";
-
-const STORAGE_KEY = "hk.planningCustomerScope";
-
-function readScope(): "all" | string {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw && raw !== "all") return raw;
-  } catch {
-    /* ignore */
-  }
-  return "all";
-}
 
 export function PlanningHubView() {
   const { data: auth } = useAuthStatusQuery();
   const authed = auth?.authenticated === true;
-
-  const { data: customers = [] } = useCustomersQuery(authed);
-
-  const [contextCustomer, setContextCustomer] = useState<"all" | string>(
-    readScope,
-  );
-
-  const listParams =
-    contextCustomer === "all" ? null : { id_customer: contextCustomer };
+  const { customers, selected, isReady, isLoadingCustomers } = useSelectedCustomer();
+  const contextCustomer = selected?.id_customer ?? "all";
+  const listParams = selected ? { id_customer: selected.id_customer } : null;
+  const { data: rbac } = useRbacMeQuery();
+  const canReadStrategicGoals = rbacAllows(rbac, "strategic:read");
+  const canManageStrategicGoals = rbacAllows(rbac, "strategic:manage");
 
   const {
     data: goalsRaw = [],
@@ -54,17 +45,11 @@ export function PlanningHubView() {
     isError: goalsError,
     error: goalsErr,
     refetch,
-  } = useGoalsQuery(authed, listParams);
-
-  const persistScope = (v: "all" | string) => {
-    setContextCustomer(v);
-    try {
-      if (v === "all") localStorage.removeItem(STORAGE_KEY);
-      else localStorage.setItem(STORAGE_KEY, v);
-    } catch {
-      /* ignore */
-    }
-  };
+  } = useGoalsQuery(authed && isReady && Boolean(selected), listParams);
+  const strategicGoals = useStrategicGoalsQuery(
+    selected?.id_customer ?? null,
+    authed && isReady && canReadStrategicGoals,
+  );
 
   const [filters, setFilters] = useState(defaultPlanningFilters);
   const [createOpen, setCreateOpen] = useState(false);
@@ -103,14 +88,33 @@ export function PlanningHubView() {
     () => computePlanningOverview(normalized, contextCustomer),
     [normalized, contextCustomer],
   );
+  const strategicActive = strategicGoals.data?.items.filter((goal) => goal.status === "active").length ?? 0;
+  const currentDirectionCount = overview.active + strategicActive;
 
-  const requireCustomerId =
-    contextCustomer === "all" ? null : contextCustomer;
+  const requireCustomerId = selected?.id_customer ?? null;
 
   const openDetail = (g: GoalUiModel) => {
     setDetailGoal(g);
     setDetailOpen(true);
   };
+
+  if (!isReady || isLoadingCustomers) {
+    return (
+      <div className="hk-page flex flex-col gap-6 py-7">
+        <GoalsPageHeader />
+        <div className="hk-skeleton h-28 rounded-xl" role="status" aria-label="Carregando cliente" />
+      </div>
+    );
+  }
+
+  if (!selected) {
+    return (
+      <div className="hk-page flex flex-col gap-6 py-7">
+        <GoalsPageHeader />
+        <GoalsNoCustomerState />
+      </div>
+    );
+  }
 
   if (goalsError) {
     return (
@@ -127,6 +131,36 @@ export function PlanningHubView() {
   return (
     <div className="hk-page space-y-7 pb-16 pt-3 lg:space-y-8 lg:pt-4">
       <GoalsPageHeader />
+
+      <section aria-labelledby="current-direction-heading">
+        <Card className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-hk-info-soft text-hk-action">
+              <Target aria-hidden className="size-5" />
+            </span>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 id="current-direction-heading" className="font-semibold text-hk-deep">Direção vigente</h2>
+                {!goalsLoading && (!canReadStrategicGoals || !strategicGoals.isPending) ? <Badge variant={currentDirectionCount > 0 ? "success" : "secondary"}>{currentDirectionCount} {currentDirectionCount === 1 ? "meta vigente" : "metas vigentes"}</Badge> : null}
+              </div>
+              <p className="mt-1 text-sm text-hk-muted">
+                Metas dentro do período de validade orientam o planejamento e permanecem separadas das decisões ainda não deliberadas.
+              </p>
+            </div>
+          </div>
+        </Card>
+      </section>
+
+      {canReadStrategicGoals ? (
+        <StrategicGoalsSection
+          idCustomer={selected.id_customer}
+          goals={strategicGoals.data?.items ?? []}
+          loading={strategicGoals.isPending}
+          error={strategicGoals.isError}
+          canManage={canManageStrategicGoals}
+          onRetry={() => void strategicGoals.refetch()}
+        />
+      ) : null}
 
       <GoalsOverviewBar
         active={overview.active}
@@ -179,14 +213,9 @@ export function PlanningHubView() {
         </div>
       </section>
 
-      {contextCustomer === "all" ? <GoalsNoCustomerState /> : null}
-
       <GoalsFiltersToolbar
         value={filters}
         onChange={setFilters}
-        customers={customers}
-        customerScope={contextCustomer}
-        onCustomerScopeChange={persistScope}
       />
 
       {filtered.length === 0 && !goalsLoading ? (

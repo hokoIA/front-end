@@ -1,10 +1,10 @@
-# Auditoria inicial do schema e de uso — 2026-11-16
+# Auditoria inicial do schema e de uso — 2026-11-16 (histórico)
 
-**Escopo:** leitura estática do frontend, `D:\hoko\Hoko-Backend`, `D:\hoko\Hoko-Analize` e do `schema.sql` existente. Foi tentada uma conexão com sessão configurada como somente leitura em 2026-11-16, mas ela falhou com `OperationalError` antes de qualquer consulta; portanto, não houve leitura de linhas nem comparação com o catálogo vivo. Nenhuma migration foi executada e não houve exportação de n8n. Este inventário **não autoriza `DROP`**.
+**Escopo histórico:** fotografia anterior às migrations da Ativação. Ela explica as decisões iniciais, mas não descreve mais a estrutura atual. Para qualquer trabalho novo, usar `D:\hoko\Hoko-Backend\schema.sql`, regenerado do catálogo após 0B–0E. Este inventário **não autoriza `DROP`**.
 
 ## Referência estrutural
 
-`D:\hoko\Hoko-Backend\schema.sql` tem 571 linhas, foi gerado do catálogo PostgreSQL em 2026-11-09 e descreve **33 tabelas**: 24 em `public`, 9 em `kanban`. O arquivo está **não rastreado no Git** do Backend no momento desta leitura. Não há comando de migrations no `package.json` do Gateway nem registro de execução identificado nesta inspeção. Os scripts em `scripts/migration*.sql` são históricos avulsos; `migration_kanban_novo.sql` inclui remoções com `CASCADE`.
+Na data da auditoria, o snapshot tinha 33 tabelas e ainda não continha a estrutura de Ativação. Números, estado de rastreamento e ausência de tabelas abaixo são evidência daquele momento, não afirmações atuais.
 
 | Domínio | Tabelas atuais |
 |---|---|
@@ -34,7 +34,7 @@
 
 As demais tabelas têm referências textuais ou relações evidentes com funcionalidades ativas. Referência textual também não prova que todo campo ainda é necessário. A revisão de colunas vem depois da revisão de tabelas e contratos.
 
-## Próxima verificação, sob responsabilidade do Gateway/DB
+## Verificações que permanecem úteis
 
 - Comparar `schema.sql` com `pg_catalog` atual e confirmar migrations já aplicadas; registrar deriva antes de propor DDL.
 - Levantar contagens por tabela, tamanho, datas de última escrita quando verificáveis, FKs, views, funções, jobs, permissões e backups **sem extrair dados privados**.
