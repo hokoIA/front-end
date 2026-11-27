@@ -36,7 +36,7 @@ export function PlanningHubView() {
   const contextCustomer = selected?.id_customer ?? "all";
   const listParams = selected ? { id_customer: selected.id_customer } : null;
   const { data: rbac } = useRbacMeQuery();
-  const canReadStrategicGoals = rbacAllows(rbac, "strategic:read");
+  const canReadStrategicGoals = rbacAllows(rbac, "strategic:direction:read");
   const canManageStrategicGoals = rbacAllows(rbac, "strategic:manage");
 
   const {

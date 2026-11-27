@@ -9,7 +9,6 @@ O percurso discutido e o checklist de execução estão em `STRATEGIC_INTELLIGEN
 | ID | Decisão necessária | Direção em discussão |
 |---|---|---|
 | S04 | Como preservar a execução pontual da V1 na transição? | Tela e endpoint antigos permanecem funcionais até homologação da nova experiência. |
-| S05 | Qual permissão do Gateway autoriza ver saídas e deliberar, e qual autoriza a equipe a ler metas aprovadas? | Não usar apenas ocultação visual nem assumir que `page:analyses:view` é Admin exclusivo. |
 
 ## Assuntos deliberadamente adiados
 
@@ -22,6 +21,7 @@ O percurso discutido e o checklist de execução estão em `STRATEGIC_INTELLIGEN
 
 - Decisões D01–D12 e regras de Ativação aprovadas: `PRODUCT_SOURCE_OF_TRUTH.md`.
 - Decisões S01–S03: execução estratégica somente manual pelo Admin na V2.0, sem novo gate documental, cron ou disparo automático; contrato em `CONTRACTS_HANDOFF.md`.
+- Decisão S05: `strategic:read/manage` permanecem exclusivos do Admin; `strategic:direction:read` permite à Equipe consultar somente a direção aprovada no Planejamento.
 - Implementação e pendências de homologação da Ativação: `ACTIVATION_CROSS_STACK_PLAN.md`.
 - Contratos implantados da Ativação: `ACTIVATION_0B_GATEWAY_HANDOFF.md`, `ACTIVATION_0C_MATERIAL_CONTRACT.md`, `ACTIVATION_0D_EVALUATION_CONTRACT.md` e `ACTIVATION_0E_CLEANUP_CONTRACT.md`.
 - Evidência de origem: `references/`; não usar como especificação vigente.
