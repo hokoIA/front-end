@@ -1,6 +1,6 @@
 # Plano de implementação do Frontend — sequência de áreas
 
-**Execução atual:** F02 está implementada e aguarda homologação humana. O bloco visual F03–F10 está construído: `/analises` apresenta a experiência estratégica, a V1 permanece em `/analises/legado`, e Planejamento, Ciclos, Decisões, qualidade no Kanban e Aprendizagem possuem as estruturas visuais acordadas. Início manual idempotente, leitura, deliberação, metas aceitas, atenção estratégica transversal e a infraestrutura recuperável de execução/publicação já possuem integração real. O coordenador OID está habilitado somente no ambiente local, sem execução realizada; não há disparo automático pós-Ativação nem cron na V2.0. Primeira execução ponta a ponta, demais integrações e homologação permanecem pendentes. A Etapa 0 é controlada por `ACTIVATION_CROSS_STACK_PLAN.md`; o checklist técnico da Inteligência Estratégica está em `STRATEGIC_INTELLIGENCE_DISCOVERY.md`.
+**Execução atual:** F02 está implementada e aguarda homologação humana. O bloco visual F03–F10 está construído: `/analises` apresenta a experiência estratégica, a V1 permanece em `/analises/legado`, e Planejamento, Ciclos, Decisões, qualidade no Kanban e Aprendizagem possuem as estruturas visuais acordadas. Início manual idempotente, leitura, deliberação, metas aceitas, atenção estratégica transversal e a infraestrutura recuperável de execução/publicação já possuem integração real e aprovação do responsável. O coletor estratégico inclui materiais da Ativação, documentos legados da Base de Contexto e métricas persistidas de Facebook, Instagram, Google Analytics e LinkedIn como fontes independentes e rastreáveis. O coordenador OID está ligado somente ao ambiente local; a implantação do n8n/Analyze e a primeira execução em produção foram adiadas para o fechamento da Inteligência Estratégica. Não há disparo automático pós-Ativação nem cron na V2.0. A Etapa 0 é controlada por `ACTIVATION_CROSS_STACK_PLAN.md`; o checklist técnico da Inteligência Estratégica está em `STRATEGIC_INTELLIGENCE_DISCOVERY.md`.
 
 **Estratégia:** descoberta visual quando necessária e entrega por fatias integradas. O mesmo agente preserva a UI existente, fecha o contrato compartilhado, implementa as camadas necessárias e remove mocks somente após teste integrado. Não refazer login, RBAC, Kanban ou CSS base por preferência estética.
 
@@ -9,9 +9,9 @@
 | F00 | Concluída | Baseline e inventário | Código e dependências mapeados |
 | F01 | Concluída | Shell, navegação e separação agência/cliente | Contextos compreensíveis sem quebrar fluxos V1 |
 | F02 | Implementada; homologação pendente | Ativação dentro de Clientes | Dados reais, estados completos, RBAC/tenant e retomada |
-| F03 | Visual, leitura e início manual reais; primeira execução e homologação pendentes | Iniciar, acompanhar e retomar execução estratégica | Não presumir duração, período ou resultado imediato |
-| F04 | Visual concluída; integração pendente | Saídas Observar/Interpretar/Decidir | Etapas independentes, decisões com maior peso e evidências legíveis |
-| F05 | Visual concluída; integração estratégica pendente | Direção vigente, objetivos e KRs | Decisão ainda não deliberada não equivale a meta vigente |
+| F03 | Implementada e aprovada; operação em produção aguarda hospedagem do motor | Iniciar, acompanhar e retomar execução estratégica | Não presumir duração, período ou resultado imediato |
+| F04 | Integrada ao contrato real; primeira execução em produção adiada | Saídas Observar/Interpretar/Decidir | Etapas independentes, decisões com maior peso e evidências legíveis |
+| F05 | Implementada e aprovada | Direção vigente, objetivos e KRs | Decisão ainda não deliberada não equivale a meta vigente |
 | F06 | Visual concluída; integração pendente | Criar ciclo mensal com período e metas vigentes | Não exigir planejamento de peças |
 | F07 | Visual contextual concluída; sinal transversal e integração pendentes | Decisões contextuais e percepção transversal | Relevância sem interrupção obrigatória |
 | F08 | Visual concluída; transição e integração pendentes | Gate de qualidade no Kanban | Usuário mantém controle da transição |

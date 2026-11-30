@@ -1,0 +1,136 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Infraestrutura minima do n8n da ho.ko AI.nalytics (beta interna)
+
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: VPC onde o n8n sera executado
+  SubnetId:
+    Type: AWS::EC2::Subnet::Id
+    Description: Sub-rede publica da instancia
+  InstanceType:
+    Type: String
+    Default: t3a.small
+    AllowedValues:
+      - t3a.small
+      - t3.small
+      - t3a.medium
+      - t3.medium
+  RootVolumeSize:
+    Type: Number
+    Default: 30
+    MinValue: 20
+    MaxValue: 100
+  LatestAmiId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+
+Resources:
+  N8nInstanceRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service:
+                - ec2.amazonaws.com
+            Action:
+              - sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+      Tags:
+        - Key: Project
+          Value: hoko-n8n
+
+  N8nInstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+        - !Ref N8nInstanceRole
+
+  N8nSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: HTTPS publico do n8n; administracao somente via SSM
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+          Description: HTTP para emissao e renovacao TLS
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+          Description: HTTPS do n8n
+      SecurityGroupEgress:
+        - IpProtocol: "-1"
+          CidrIp: 0.0.0.0/0
+      Tags:
+        - Key: Name
+          Value: hoko-n8n
+        - Key: Project
+          Value: hoko-n8n
+
+  N8nInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref LatestAmiId
+      InstanceType: !Ref InstanceType
+      IamInstanceProfile: !Ref N8nInstanceProfile
+      SubnetId: !Ref SubnetId
+      SecurityGroupIds:
+        - !Ref N8nSecurityGroup
+      MetadataOptions:
+        HttpEndpoint: enabled
+        HttpTokens: required
+        HttpPutResponseHopLimit: 2
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            DeleteOnTermination: true
+            Encrypted: true
+            VolumeSize: !Ref RootVolumeSize
+            VolumeType: gp3
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -euo pipefail
+          dnf install -y docker
+          systemctl enable --now docker
+          mkdir -p /opt/hoko-n8n/data /opt/hoko-n8n/caddy-data /opt/hoko-n8n/caddy-config
+          chown -R 1000:1000 /opt/hoko-n8n/data
+      Tags:
+        - Key: Name
+          Value: hoko-n8n
+        - Key: Project
+          Value: hoko-n8n
+        - Key: Environment
+          Value: internal-beta
+
+  N8nElasticIp:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      InstanceId: !Ref N8nInstance
+      Tags:
+        - Key: Name
+          Value: hoko-n8n
+        - Key: Project
+          Value: hoko-n8n
+
+Outputs:
+  InstanceId:
+    Description: Instancia do n8n
+    Value: !Ref N8nInstance
+  PublicIp:
+    Description: IP fixo para o apontamento DNS
+    Value: !GetAtt N8nElasticIp.PublicIp
+  SecurityGroupId:
+    Value: !Ref N8nSecurityGroup
+  InstanceRoleName:
+    Value: !Ref N8nInstanceRole
+

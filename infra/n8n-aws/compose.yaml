@@ -1,0 +1,42 @@
+services:
+  n8n:
+    image: n8nio/n8n:2.40.5
+    container_name: hoko-n8n
+    restart: unless-stopped
+    env_file:
+      - .env.secret
+    environment:
+      N8N_HOST: n8n.hokoainalytics.com
+      N8N_PORT: "5678"
+      N8N_PROTOCOL: https
+      N8N_PROXY_HOPS: "1"
+      N8N_EDITOR_BASE_URL: https://n8n.hokoainalytics.com/
+      WEBHOOK_URL: https://n8n.hokoainalytics.com/
+      GENERIC_TIMEZONE: America/Sao_Paulo
+      TZ: America/Sao_Paulo
+    volumes:
+      - ./data:/home/node/.n8n
+    networks:
+      - hoko-n8n
+
+  caddy:
+    image: caddy:2.10.2-alpine
+    container_name: hoko-n8n-caddy
+    restart: unless-stopped
+    depends_on:
+      - n8n
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy-data:/data
+      - ./caddy-config:/config
+    networks:
+      - hoko-n8n
+
+networks:
+  hoko-n8n:
+    name: hoko-n8n
+

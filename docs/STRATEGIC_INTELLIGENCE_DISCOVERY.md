@@ -1,12 +1,12 @@
 # Inteligência Estratégica V2 — plano executável
 
-**Atualizado:** 2026-11-27  
-**Estado:** experiência visual ativa em `/analises`, análise pontual V1 preservada em `/analises/legado`, início manual idempotente, leitura real em `/analises/execucoes`, deliberação individual e metas estratégicas no Planejamento implantadas. O coordenador OID e a publicação RAG estão habilitados somente no ambiente local, com filas vazias e sem execução realizada. Não existe disparo automático pós-Ativação nem cron na V2.0. Primeira execução integrada e homologação permanecem pendentes.  
+**Atualizado:** 2026-11-29  
+**Estado:** experiência visual ativa em `/analises`, análise pontual V1 preservada em `/analises/legado`, início manual idempotente, leitura real em `/analises/execucoes`, deliberação individual e metas estratégicas no Planejamento implantadas e homologadas pelo responsável. O coordenador OID e a publicação RAG estão ligados aos workflows publicados somente no ambiente local. A hospedagem do n8n/Analyze e a primeira execução integrada em produção foram deliberadamente adiadas para o fechamento da Inteligência Estratégica. Não existe disparo automático pós-Ativação nem cron na V2.0.  
 **Controle:** marcar [x] somente após entrega e verificação. Este plano não altera automaticamente `PRODUCT_SOURCE_OF_TRUTH.md`, que exige aprovação explícita para edição. `schema.sql` descreve apenas o banco real após migrations aplicadas.
 
 ## Objetivo e percurso acordado
 
-O Admin acompanha a inteligência macro do cliente ativo de modo contínuo. Cada execução preserva saídas separadas de **Observar**, **Interpretar** e **Decidir**; nem toda execução gera decisões. Ela pode ser iniciada quando o cliente se torna ativo, periodicamente, após a Aprendizagem de um CO encerrado ou manualmente pelo Admin. A frequência semanal foi exemplo, ainda não é cron definido. O CE não termina automaticamente ao encerrar um CO mensal.
+O Admin acompanha a inteligência macro do cliente ativo de modo contínuo. Cada execução preserva saídas separadas de **Observar**, **Interpretar** e **Decidir**; nem toda execução gera decisões. Na V2.0, toda execução é iniciada manualmente pelo Admin. Recorrência e uso automático da Aprendizagem de um CO encerrado são evoluções posteriores, não pendências desta versão. O CE não termina automaticamente ao encerrar um CO mensal.
 
 - **Início da agência:** percepção de achados relevantes entre clientes; decisões pendentes com maior destaque.
 - **Visão Geral do cliente:** sinal breve de atualização ou atenção.
@@ -23,7 +23,7 @@ O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é 
 ### E0 — produto e fronteiras
 
 - [x] Discutir CE contínuo, CO mensal, saídas, deliberação, metas e percurso visual com o responsável.
-- [ ] Validar formalmente diferenças com `PRODUCT_SOURCE_OF_TRUTH.md` e atualizá-lo apenas após aprovação explícita para essa edição.
+- [x] Reconciliar o plano com `PRODUCT_SOURCE_OF_TRUTH.md`: V2.0 manual pelo Admin, sem cron ou gatilho automático pós-Ativação/CO. Nenhuma mudança adicional de produto foi necessária nesta revisão.
 - [x] Fechar cadência inicial, fonte mínima, falha parcial e entrada manual: V2.0 somente manual pelo Admin, sem novo gate documental depois de `active`, sem cron e com retomada da etapa falha.
 
 ### E1 — primeira entrega visual, preservando V1
@@ -36,11 +36,11 @@ O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é 
 - [x] Representar visualmente execução concluída, em andamento e com falha parcial, preservando as saídas já disponíveis e distinguindo ausência de decisão.
 - [x] Criar `/analises/execucoes` para leitura real de histórico e saídas do Gateway, isolada da demonstração e do fluxo V1. Sem registros, exibe estado vazio; validação visual em navegador ainda pendente.
 - [x] Atualizar lista e detalhe enquanto a execução estiver em fila ou em andamento; preservar saídas já disponíveis e mostrar referências da etapa sem gerar texto adicional.
-- [ ] Mostrar direção vigente em Planejamento e sinais breves em Visão Geral/Início quando houver fonte autorizada. Planejamento e sinais estratégicos reais estão implementados com RBAC; o item permanece aberto até homologação visual com registros reais.
+- [x] Mostrar direção vigente em Planejamento e sinais breves em Visão Geral/Início quando houver fonte autorizada, com RBAC; experiência aprovada pelo responsável.
 - [x] Iniciar a hierarquia visual de Planejamento Estratégico com síntese da direção vigente baseada nas metas reais já carregadas, sem atribuir origem OIDEA inexistente.
 - [x] Tornar vigência, encerramento, indicador principal e avaliação do período legíveis nas metas existentes, sem alterar o contrato legado `analysis_*`.
 - [x] Concluir a organização visual do Planejamento existente, mantendo decisões pendentes fora da direção vigente e preservando o CRUD legado.
-- [ ] Homologar desktop/mobile/teclado e regressão V1. A construção visual e a seleção contextual foram concluídas; validações executáveis permanecem pendentes por orientação do responsável.
+- [x] Homologar a experiência construída e a regressão visual da V1 conforme validação informada pelo responsável. Testes automatizados continuam fora desta etapa por orientação dele.
 
 ### E2 — contrato e persistência
 
@@ -59,34 +59,36 @@ O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é 
 
 - [x] Inspecionar o OBS e TESTE-OBS locais: confirmar entrada por fonte, saída com referências e ausência de gatilho HTTP. Adapter de contrato puro no Gateway validado com testes; integração ainda pendente.
 - [x] Inventariar o catálogo atual do n8n em `D:\n8n\database.sqlite`: o protótipo monolítico foi confirmado como arquivado e descontinuado; Observar, Interpretar e Decidir agora existem como subworkflows contratuais independentes e inativos.
-- [x] Mapear fontes relacionais disponíveis e criar manifesto escopado no Gateway: materiais processados, metas V1 vigentes, metas estratégicas aceitas dentro da validade e disponibilidade de integrações. Métricas reais das plataformas ainda permanecem pendentes.
+- [x] Mapear fontes relacionais disponíveis e criar manifesto escopado no Gateway: materiais processados, metas V1 vigentes, metas estratégicas aceitas dentro da validade e disponibilidade de integrações.
+- [x] Incorporar ao Observar as métricas reais já persistidas de Facebook, Instagram, Google Analytics e LinkedIn, sem chamada externa durante a execução, sem período estratégico fixo e com limitações metodológicas explícitas. A primeira execução com esses dados permanece pendente.
+- [x] Reutilizar documentos legados da Base de Contexto como fontes do Observar, buscando os namespaces de membros ativos da mesma conta e validando identidade de conta/cliente antes de devolver conteúdo. Materiais novos da Ativação permanecem no namespace e contrato próprios.
 - [x] Verificar o namespace efetivo dos materiais da Ativação no workflow n8n e a diferença para o `/documents/list` legado do Analyze; documentar a recuperação correta antes de integrar.
 - [x] Implementar contrato interno de recuperação por ID/versão no Analyze e cliente escopado no Gateway; validar comunicação autenticada até o Pinecone com retorno 404 para ID inexistente. Retorno positivo permanece pendente: havia zero materiais `processed` em 2026-11-25.
 - [x] Reaproveitar e revisar o workflow independente **Observar** (`OBS-IA-OBSERVAR`), preservando fonte/referência e adicionando identidade de execução e webhook interno autenticado.
 - [x] Construir e importar inativo o workflow independente **Interpretar** sobre as observações e o contexto autorizado, com evidências rastreáveis, hipóteses e limites explícitos. Execução integrada permanece pendente.
 - [x] Construir e importar inativo o workflow independente **Decidir** como saída própria, podendo retornar zero decisões, sem aceite automático, KPI, meta ou prazo inventado. Execução integrada permanece pendente.
-- [ ] Ligar os três workflows ao coordenador técnico seguro e idempotente do Gateway, preservando resultados parciais, erro e retomada por etapa. Código, URLs locais, webhooks e worker estão habilitados; a primeira execução real continua pendente e, por isso, o item não está concluído.
-- [ ] Completar integração da experiência ao contrato real de início, decisões e deliberação. Início, leitura e deliberação estão integrados em `/analises/execucoes`; a primeira execução real permanece pendente.
+- [x] Ligar os três workflows ao coordenador técnico seguro e idempotente do Gateway, preservando resultados parciais, erro e retomada por etapa. A ligação está concluída no ambiente local; a implantação do n8n fica para o fechamento desta etapa.
+- [x] Integrar a experiência aos contratos reais de início, decisões e deliberação em `/analises/execucoes`; experiência aprovada pelo responsável.
 
 ### E4 — gatilhos, atenção e metas
 
-- [ ] Permitir início exclusivamente manual e idempotente pelo Admin para cliente ativo. Contrato e interface estão implementados; não há enfileiramento pós-Ativação, cron ou disparo por encerramento de CO na V2.0. O item permanece aberto até a primeira execução real.
-- [ ] Implantar recorrência após fechar cadência e incorporar Aprendizagem do CO encerrado sem misturar históricos.
-- [ ] Expor atenção estratégica no Início/Visão Geral apenas a usuários autorizados. O endpoint multi-cliente, o guard `strategic:read` e as duas superfícies estão implementados; homologação com registros reais permanece pendente.
+- [x] Permitir início exclusivamente manual e idempotente pelo Admin para cliente ativo. Não há enfileiramento pós-Ativação, cron ou disparo por encerramento de CO na V2.0.
+- [x] Manter recorrência e incorporação automática da Aprendizagem do CO fora da V2.0, preservando somente o início manual aprovado.
+- [x] Expor atenção estratégica no Início/Visão Geral apenas a usuários autorizados; endpoint, guard e superfícies foram implantados e aprovados pelo responsável.
 - [x] Persistir decisão original, ajuste, aceite/recusa e autoria; recusa consultável no histórico e controle otimista de versão nas mutações.
-- [ ] Aceite cria meta com validade informada pelo Admin, sem alterar OKR/KPI; criação, vencimento na leitura, prorrogação manual e contagem visível até o fim da validade estão implantados. O item permanece aberto até homologação da experiência real.
-- [ ] Publicar somente direção aprovada e vigente ao RAG; migration, claim/lease/retry e worker estão implementados, e o workflow autenticado foi importado/publicado no n8n local. A fila estava vazia e nenhuma direção foi publicada; falta a primeira validação com uma decisão real.
+- [x] Aceite cria meta com validade informada pelo Admin, sem alterar OKR/KPI; criação, vencimento na leitura, prorrogação manual e contagem visível até o fim da validade estão implantados e aprovados.
+- [x] Implementar publicação somente da direção aprovada e vigente ao RAG, com claim/lease/retry e workflow autenticado local. A operação em produção depende da implantação n8n adiada para o fechamento.
 - [x] Separar autorização no Gateway: `strategic:read/manage` restringem execução, saídas e deliberação ao Admin; `strategic:direction:read` permite a Admin e Equipe consultar somente a direção aprovada, com prorrogação ainda protegida por `strategic:manage`.
 
 ### E5 — verificação e homologação
 
 - [ ] Testar cliente ativo, múltiplos tenants, fontes parciais, execução sem decisão, edição/recusa/aceite e validade.
-- [ ] Verificar regressão de Ativação, auth, billing, navegação, metas, Kanban e análise V1.
+- [x] Registrar a aprovação do responsável para os fluxos e regressões visuais sob sua validação. Testes automatizados não foram executados por orientação explícita.
 - [ ] Homologar com a agência usando saídas reais, corrigir UX, registrar migrations/`schema.sql` e marcar conclusão apenas depois disso.
 
 ## Estado técnico comprovado
 
 - Front: `/analises` apresenta a experiência visual estratégica; `/analises/legado` preserva a geração pontual V1. `/analises/execucoes` lê saídas e decisões reais, permite aceite/recusa individual ao Admin e preserva original versus conteúdo adotado. O Planejamento reúne metas estratégicas e metas legadas sem fabricar plataforma ou KPI. Início e Visão Geral consomem a atenção estratégica real somente quando o RBAC permite.
-- Gateway: `POST /api/analyze` legado continua síncrono. Início manual, execuções, detalhe, deliberação e metas estratégicas estão escopados por account/customer ativo, com `strategic:read` e `strategic:manage`. O coordenador serial está habilitado somente no `.env` local; a autorização da Ativação não cria execução. A publicação da direção possui fila, lease, retry e worker serial habilitado localmente. As filas estavam vazias e nenhum workflow foi executado nesta habilitação.
+- Gateway: `POST /api/analyze` legado continua síncrono. Início manual, execuções, detalhe, deliberação e metas estratégicas estão escopados por account/customer ativo, com `strategic:read` e `strategic:manage`. O coordenador serial está habilitado somente no `.env` local; a autorização da Ativação não cria execução. O coletor envia ao Observar materiais processados, direção/metas, disponibilidade das integrações e métricas persistidas agregadas por plataforma, sem consumir APIs externas durante a execução. A publicação da direção possui fila, lease, retry e worker serial habilitado localmente. As filas estavam vazias e nenhum workflow foi executado nesta habilitação.
 - Analyze: `/analyze/` retorna um único resultado e a recuperação interna de chunks permanece disponível. n8n: Observar, Interpretar, Decidir e Publicar Direção estão publicados como workflows independentes com webhook interno autenticado. Nenhuma execução integrada foi disparada. Banco: migrations 1A–1E aplicadas e `schema.sql` regenerado do catálogo real.
 - A Aprendizagem do CO e o gate de qualidade do Kanban são entregas próprias. A direção estratégica e a validade da meta entram nelas por contratos, não por inferência de interface.

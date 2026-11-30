@@ -23,7 +23,7 @@ Leia primeiro `../AGENTS.md`. Este arquivo é o ponto de entrada; ele organiza o
 ## Estado atual
 
 - **Etapa 0 — Ativação:** implementada no código e validada por smokes locais; aguarda homologação humana em produção. Estado consolidado em [`ACTIVATION_CROSS_STACK_PLAN.md`](ACTIVATION_CROSS_STACK_PLAN.md).
-- **Etapa em andamento:** Inteligência Estratégica. Início manual idempotente, leitura, deliberação, metas aceitas, atenção estratégica no Início/Visão Geral e publicação recuperável da direção estão implantados. O coordenador OID está habilitado somente no ambiente local, com fila vazia e sem execução realizada. Não existe disparo automático pós-Ativação nem cron na V2.0. Primeira execução integrada e homologação continuam pendentes em [`STRATEGIC_INTELLIGENCE_DISCOVERY.md`](STRATEGIC_INTELLIGENCE_DISCOVERY.md).
+- **Etapa em andamento:** Inteligência Estratégica. Início manual idempotente, leitura, deliberação, metas aceitas, atenção estratégica no Início/Visão Geral, materiais da Ativação, Base de Contexto legada, fontes métricas persistidas e publicação recuperável da direção estão implantados. A experiência foi aprovada pelo responsável. O coordenador OID está ligado somente ao ambiente local; hospedagem do n8n/Analyze e primeira execução em produção foram adiadas para o fechamento desta etapa. Não existe disparo automático pós-Ativação nem cron na V2.0. Estado detalhado em [`STRATEGIC_INTELLIGENCE_DISCOVERY.md`](STRATEGIC_INTELLIGENCE_DISCOVERY.md).
 - **Banco:** migrations 0B–0E da Ativação e 1A–1E da Inteligência Estratégica foram aplicadas; o snapshot canônico é `D:\hoko\Hoko-Backend\schema.sql`.
 
 **Regra:** documentação não muda runtime, não transforma proposta em API e não substitui verificação em código, banco ou teste.
