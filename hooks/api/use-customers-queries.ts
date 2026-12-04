@@ -47,6 +47,12 @@ export function useActivationMaterialsQuery(idCustomer: string | null, enabled =
     queryKey: [...queryKeys.customers.detail(idCustomer ?? ""), "activation", "materials"],
     queryFn: () => getActivationMaterials(idCustomer!),
     enabled: Boolean(idCustomer) && enabled,
+    refetchInterval: (query) => {
+      const hasPendingMaterial = query.state.data?.some(
+        (material) => material.status === "received" || material.status === "processing",
+      );
+      return hasPendingMaterial ? 5000 : false;
+    },
   });
 }
 

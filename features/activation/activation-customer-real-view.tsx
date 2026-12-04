@@ -18,7 +18,7 @@ import { rbacAllows } from "@/lib/types/rbac";
 import { ArrowLeft, BookOpen, Cable, ClipboardCheck, Pencil } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 function Surface({ id, title, children }: { id?: string; title: string; children: React.ReactNode }) {
@@ -195,8 +195,45 @@ function ActivationMaterials({ customerId }: { customerId: string }) {
   const [manualRequirement, setManualRequirement] = useState<string | null>(null);
   const [manualMaterialId, setManualMaterialId] = useState("");
   const [manualEvidence, setManualEvidence] = useState("");
+  const submittedMaterialIds = useRef(new Set<string>());
+  const previousMaterialStatuses = useRef<Map<string, string> | null>(null);
+  const rows = materials.data ?? [];
   const isPending = materials.isPending || catalog.isPending;
   const isError = materials.isError || catalog.isError;
+
+  useEffect(() => {
+    if (!materials.data) return;
+
+    const currentStatuses = new Map(
+      materials.data.map((material) => [material.id_material, material.status]),
+    );
+    const previousStatuses = previousMaterialStatuses.current;
+    let shouldRefreshRequirements = false;
+
+    for (const material of materials.data) {
+      const previousStatus = previousStatuses?.get(material.id_material);
+      const wasBeingProcessed = previousStatus === "received" || previousStatus === "processing";
+      const wasSubmittedHere = submittedMaterialIds.current.has(material.id_material);
+
+      if ((wasBeingProcessed || wasSubmittedHere) && material.status === "processed") {
+        submittedMaterialIds.current.delete(material.id_material);
+        shouldRefreshRequirements = true;
+        toast.success("Material processado com sucesso.", {
+          description: material.title,
+        });
+      }
+
+      if ((wasBeingProcessed || wasSubmittedHere) && material.status === "failed") {
+        submittedMaterialIds.current.delete(material.id_material);
+        toast.error("Falha no processamento do material.", {
+          description: material.title,
+        });
+      }
+    }
+
+    previousMaterialStatuses.current = currentStatuses;
+    if (shouldRefreshRequirements) void catalog.refetch();
+  }, [catalog.refetch, materials.data]);
 
   async function submitMaterial(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -207,7 +244,8 @@ function ActivationMaterials({ customerId }: { customerId: string }) {
     if (sourceType !== "file") form.set("text", text.trim());
 
     try {
-      await upload.mutateAsync(form);
+      const submittedMaterial = await upload.mutateAsync(form);
+      submittedMaterialIds.current.add(submittedMaterial.id_material);
       setTitle("");
       setText("");
       setFile(null);
@@ -229,7 +267,6 @@ function ActivationMaterials({ customerId }: { customerId: string }) {
   }
 
   const requirements = catalog.data?.requirements ?? [];
-  const rows = materials.data ?? [];
   const processedMaterials = rows.filter((item) => item.status === "processed");
   const currentRevision = catalog.data?.revision;
   const coveredRequirements = new Map(

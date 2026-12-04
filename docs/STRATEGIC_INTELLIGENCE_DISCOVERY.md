@@ -1,7 +1,8 @@
 # Inteligência Estratégica V2 — plano executável
 
-**Atualizado:** 2026-11-29  
-**Estado:** experiência visual ativa em `/analises`, análise pontual V1 preservada em `/analises/legado`, início manual idempotente, leitura real em `/analises/execucoes`, deliberação individual e metas estratégicas no Planejamento implantadas e homologadas pelo responsável. O coordenador OID e a publicação RAG estão ligados aos workflows publicados somente no ambiente local. A hospedagem do n8n/Analyze e a primeira execução integrada em produção foram deliberadamente adiadas para o fechamento da Inteligência Estratégica. Não existe disparo automático pós-Ativação nem cron na V2.0.  
+**Atualizado:** 2026-11-30
+
+**Estado:** experiência visual ativa em `/analises`, análise pontual V1 preservada em `/analises/legado`, início manual idempotente, leitura real em `/analises/execucoes`, deliberação individual e metas estratégicas no Planejamento implantadas e homologadas pelo responsável. O n8n 2.40.5 está hospedado na AWS e disponível por HTTPS, com dados e credenciais migrados do ambiente local; o responsável informou ter configurado no Render as URLs, o segredo rotacionado e os workers do Gateway. A primeira execução integrada em produção e a homologação funcional permanecem pendentes. Não existe disparo automático pós-Ativação nem cron na V2.0.
 **Controle:** marcar [x] somente após entrega e verificação. Este plano não altera automaticamente `PRODUCT_SOURCE_OF_TRUTH.md`, que exige aprovação explícita para edição. `schema.sql` descreve apenas o banco real após migrations aplicadas.
 
 ## Objetivo e percurso acordado
@@ -67,7 +68,7 @@ O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é 
 - [x] Reaproveitar e revisar o workflow independente **Observar** (`OBS-IA-OBSERVAR`), preservando fonte/referência e adicionando identidade de execução e webhook interno autenticado.
 - [x] Construir e importar inativo o workflow independente **Interpretar** sobre as observações e o contexto autorizado, com evidências rastreáveis, hipóteses e limites explícitos. Execução integrada permanece pendente.
 - [x] Construir e importar inativo o workflow independente **Decidir** como saída própria, podendo retornar zero decisões, sem aceite automático, KPI, meta ou prazo inventado. Execução integrada permanece pendente.
-- [x] Ligar os três workflows ao coordenador técnico seguro e idempotente do Gateway, preservando resultados parciais, erro e retomada por etapa. A ligação está concluída no ambiente local; a implantação do n8n fica para o fechamento desta etapa.
+- [x] Ligar os três workflows ao coordenador técnico seguro e idempotente do Gateway, preservando resultados parciais, erro e retomada por etapa. O n8n foi implantado na AWS em instância única, com HTTPS e dados persistentes; a primeira execução integrada permanece pendente.
 - [x] Integrar a experiência aos contratos reais de início, decisões e deliberação em `/analises/execucoes`; experiência aprovada pelo responsável.
 
 ### E4 — gatilhos, atenção e metas
@@ -77,7 +78,7 @@ O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é 
 - [x] Expor atenção estratégica no Início/Visão Geral apenas a usuários autorizados; endpoint, guard e superfícies foram implantados e aprovados pelo responsável.
 - [x] Persistir decisão original, ajuste, aceite/recusa e autoria; recusa consultável no histórico e controle otimista de versão nas mutações.
 - [x] Aceite cria meta com validade informada pelo Admin, sem alterar OKR/KPI; criação, vencimento na leitura, prorrogação manual e contagem visível até o fim da validade estão implantados e aprovados.
-- [x] Implementar publicação somente da direção aprovada e vigente ao RAG, com claim/lease/retry e workflow autenticado local. A operação em produção depende da implantação n8n adiada para o fechamento.
+- [x] Implementar publicação somente da direção aprovada e vigente ao RAG, com claim/lease/retry e workflow autenticado. O endpoint está hospedado no n8n da AWS; a primeira publicação real permanece pendente.
 - [x] Separar autorização no Gateway: `strategic:read/manage` restringem execução, saídas e deliberação ao Admin; `strategic:direction:read` permite a Admin e Equipe consultar somente a direção aprovada, com prorrogação ainda protegida por `strategic:manage`.
 
 ### E5 — verificação e homologação
@@ -89,6 +90,6 @@ O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é 
 ## Estado técnico comprovado
 
 - Front: `/analises` apresenta a experiência visual estratégica; `/analises/legado` preserva a geração pontual V1. `/analises/execucoes` lê saídas e decisões reais, permite aceite/recusa individual ao Admin e preserva original versus conteúdo adotado. O Planejamento reúne metas estratégicas e metas legadas sem fabricar plataforma ou KPI. Início e Visão Geral consomem a atenção estratégica real somente quando o RBAC permite.
-- Gateway: `POST /api/analyze` legado continua síncrono. Início manual, execuções, detalhe, deliberação e metas estratégicas estão escopados por account/customer ativo, com `strategic:read` e `strategic:manage`. O coordenador serial está habilitado somente no `.env` local; a autorização da Ativação não cria execução. O coletor envia ao Observar materiais processados, direção/metas, disponibilidade das integrações e métricas persistidas agregadas por plataforma, sem consumir APIs externas durante a execução. A publicação da direção possui fila, lease, retry e worker serial habilitado localmente. As filas estavam vazias e nenhum workflow foi executado nesta habilitação.
-- Analyze: `/analyze/` retorna um único resultado e a recuperação interna de chunks permanece disponível. n8n: Observar, Interpretar, Decidir e Publicar Direção estão publicados como workflows independentes com webhook interno autenticado. Nenhuma execução integrada foi disparada. Banco: migrations 1A–1E aplicadas e `schema.sql` regenerado do catálogo real.
+- Gateway: `POST /api/analyze` legado continua síncrono. Início manual, execuções, detalhe, deliberação e metas estratégicas estão escopados por account/customer ativo, com `strategic:read` e `strategic:manage`. A autorização da Ativação não cria execução. O coletor envia ao Observar materiais processados, direção/metas, disponibilidade das integrações e métricas persistidas agregadas por plataforma, sem consumir APIs externas durante a execução. A publicação da direção possui fila, lease, retry e worker serial. Em 2026-11-30, o responsável informou ter replicado no Render as URLs HTTPS, o segredo rotacionado e os dois flags de worker; essa configuração ainda não foi comprovada por execução funcional.
+- Analyze: `/analyze/` retorna um único resultado e a recuperação interna de chunks permanece disponível. n8n: Observar, Interpretar, Decidir e Publicar Direção estão publicados como workflows independentes com webhook interno autenticado. O motor foi migrado para uma EC2 em `us-east-1`, usa n8n 2.40.5 e Caddy 2.10.2, responde `200` em `https://n8n.hokoainalytics.com/healthz` e possui snapshot final criptografado. O n8n local está parado. Nenhuma execução integrada foi disparada. Banco: migrations 1A–1E aplicadas e `schema.sql` regenerado do catálogo real.
 - A Aprendizagem do CO e o gate de qualidade do Kanban são entregas próprias. A direção estratégica e a validade da meta entram nelas por contratos, não por inferência de interface.

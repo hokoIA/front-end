@@ -1,6 +1,6 @@
 # Etapa 0 — Ativação: estado integrado e plano de fechamento
 
-**Estado em 2026-11-20:** implementação concluída no código e validada por smokes locais; homologação humana em produção ainda pendente. O responsável assumiu os callbacks OAuth reais, uma geração legada deliberada e a revisão visual final. Falhas observadas nessa validação retornam para correção antes da liberação da Etapa 0.
+**Estado em 2026-12-04:** implementação concluída no código; homologação humana em produção ainda pendente. O pipeline documental foi corrigido e exercitado em produção: Docling não bloqueia mais o event loop do Analyze, Gateway e n8n possuem timeouts coordenados e o workflow publicado usa 600.000 ms no preparo para indexação. A execução n8n `142` processou um PDF em 11 chunks, persistiu o material como processado e atualizou três requisitos mínimos coerentes com evidências explícitas do arquivo. Permanecem os callbacks OAuth reais, uma geração legada deliberada e a revisão visual final. Falhas observadas nessa validação retornam para correção antes da liberação da Etapa 0.
 
 Este é o painel consolidado da etapa. Regras aprovadas permanecem em `PRODUCT_SOURCE_OF_TRUTH.md`; contratos detalhados ficam nos documentos 0B–0E; o catálogo estrutural atual é `D:\hoko\Hoko-Backend\schema.sql`.
 
@@ -61,9 +61,10 @@ Após cada aplicação, `D:\hoko\Hoko-Backend\schema.sql` foi regenerado do cat�
 - **Smoke 229:** complementação com material novo e reavaliação até resultado sem exigência adicional.
 - **Smoke 230:** jornada pública completa de cadastro, upload, cobertura, avaliação e exclusão.
 - **Smoke 231:** iniciação OAuth com host esperado e `state` para Meta, Google Ads, Google Analytics, YouTube e LinkedIn; consentimento/callback não executados.
+- **Execução real 142:** o workflow hospedado na AWS concluiu em 73,222 s, produziu 11 chunks e recebeu `upsertedCount: 11` do Pinecone. Consulta posterior confirmou os 11 vetores no namespace `cliente_232`, todos com metadata `text` não vazia, entre 208 e 513 caracteres.
 - Regressão legada: leitura de cliente/documentos, bloqueios de análise e testes isolados do proxy foram preservados.
 
-Os registros sintéticos usados nos smokes foram limpos. O n8n continua local.
+Os registros sintéticos usados nos smokes foram limpos. O n8n contratual está hospedado na AWS; o ambiente local permanece apenas para desenvolvimento e manutenção.
 
 ## Limites conhecidos
 
@@ -74,6 +75,8 @@ Os registros sintéticos usados nos smokes foram limpos. O n8n continua local.
 
 ## Checklist de fechamento
 
+- [x] Reenviar um material após a correção operacional de 2026-12-04 e confirmar `processed` no Gateway e vetores com texto no namespace do cliente.
+- [ ] Validar em produção o aviso de conclusão e a atualização automática do checklist enquanto houver material em processamento.
 - [ ] Validar no navegador cadastro, retomada, edição, upload, indicação manual, avaliação, retry, autorização e exclusão.
 - [ ] Completar consentimento e callback real das integrações escolhidas para homologação.
 - [ ] Executar uma análise legada intencional pela interface.
