@@ -16,7 +16,7 @@
 |---|---|---|
 | Clientes | `features/customers/views/customers-hub-view.tsx`, `components/create-customer-flow.tsx`, `features/activation/` | Lista clientes ativos e Em Ativação; cadastro curto inicia o fluxo real de Ativação. |
 | Conexões | `features/integrations/`, `lib/api/customers.ts` | Reaproveitar status e conexão por recurso/cliente; validar UX de gestão global. |
-| Análises Estratégicas | `features/strategic-intelligence/`, `/analises`, `/analises/execucoes`; V1 em `/analises/legado` | Leitura real de execuções/saídas e deliberação individual integradas ao Gateway. Início e primeira execução integrada ainda não estão disponíveis. A geração V1 síncrona via `POST /api/analyze` foi preservada. |
+| Análises Estratégicas | `features/strategic-intelligence/strategic-executions-view.tsx` e `/analises` | Entrada única da experiência real: início manual, histórico, saídas por etapa e deliberação individual integrados ao Gateway. As antigas URLs `/analises/execucoes`, `/analises/experiencia` e `/analises/legado` redirecionam para `/analises`; a UI mock e a tela pontual legada foram removidas. |
 | Base de contexto | `features/context-base/`, `lib/api/context-base.ts` | Chamadas ao FastAPI via base `analyze`; reutilizar UI mas rever auth/tenancy de acessos V2. |
 | Planejamento | `features/goals/` e `/metas` | CRUD legado preservado e metas estratégicas aceitas reunidas na mesma área, sem plataforma/KPI artificiais. Validade e prorrogação estratégica usam contrato próprio do Gateway. |
 | Ciclos Operacionais | `features/cycles/cycles-preview.tsx` e `/ciclos` | Experiência visual mensal com período e metas vigentes; sem persistência ou contrato de ciclo. |
@@ -40,7 +40,7 @@
 
 ## Contratos e configuração detectados
 
-- `NEXT_PUBLIC_API_BASE_URL` (Gateway), `NEXT_PUBLIC_ANALYZE_API_BASE_URL` (FastAPI), `BACKEND_PROXY_TARGET` (rewrites Next `/api/*` e `/customer/*`), `NEXT_PUBLIC_ANALYZE_USE_MOCK` (análise V1 simulada). Não documentar valores nem versionar `.env`.
+- `NEXT_PUBLIC_API_BASE_URL` (Gateway), `NEXT_PUBLIC_ANALYZE_API_BASE_URL` (FastAPI) e `BACKEND_PROXY_TARGET` (rewrites Next `/api/*` e `/customer/*`). Não documentar valores nem versionar `.env`.
 - Os serviços em `lib/api/` usam `endpoints` com caminhos já existentes; manter compatibilidade; novos endpoints V2 em seção separada/cliente tipado.
 - O repo contém componentes e mocks reais em `features/**/mocks`; **não presumir que mock é dado de produção**.
 

@@ -98,6 +98,9 @@ export function useAddActivationMaterialCoverageMutation(idCustomer: string) {
       qc.invalidateQueries({
         queryKey: [...queryKeys.customers.detail(idCustomer), "activation", "requirements"],
       });
+      qc.invalidateQueries({
+        queryKey: [...queryKeys.customers.detail(idCustomer), "activation", "evaluation"],
+      });
     },
   });
 }

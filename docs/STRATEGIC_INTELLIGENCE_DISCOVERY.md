@@ -2,7 +2,7 @@
 
 **Atualizado:** 2026-11-30
 
-**Estado:** experiência visual ativa em `/analises`, análise pontual V1 preservada em `/analises/legado`, início manual idempotente, leitura real em `/analises/execucoes`, deliberação individual e metas estratégicas no Planejamento implantadas e homologadas pelo responsável. O n8n 2.40.5 está hospedado na AWS e disponível por HTTPS, com dados e credenciais migrados do ambiente local; o responsável informou ter configurado no Render as URLs, o segredo rotacionado e os workers do Gateway. A primeira execução integrada em produção e a homologação funcional permanecem pendentes. Não existe disparo automático pós-Ativação nem cron na V2.0.
+**Estado:** experiência real consolidada em `/analises`, sem demonstração ou tela pontual legada, com início manual idempotente, histórico, saídas por etapa, deliberação individual e metas estratégicas no Planejamento. O n8n 2.40.5 está hospedado na AWS e disponível por HTTPS, com dados e credenciais migrados do ambiente local; o responsável informou ter configurado no Render as URLs, o segredo rotacionado e os workers do Gateway. A primeira execução integrada em produção e a homologação funcional permanecem pendentes. Não existe disparo automático pós-Ativação nem cron na V2.0.
 **Controle:** marcar [x] somente após entrega e verificação. Este plano não altera automaticamente `PRODUCT_SOURCE_OF_TRUTH.md`, que exige aprovação explícita para edição. `schema.sql` descreve apenas o banco real após migrations aplicadas.
 
 ## Objetivo e percurso acordado
@@ -17,7 +17,7 @@ O Admin acompanha a inteligência macro do cliente ativo de modo contínuo. Cada
 - **Planejamento Estratégico:** metas vigentes juntas independentemente da origem, OKRs e KPIs preservados. Aceite cria uma meta vigente imediatamente, com validade definida pelo Admin, sem prazo sugerido por IA. Vencimento a torna inativa; aviso antes do prazo e prorrogação manual. A equipe vê a direção aprovada, não as saídas estratégicas.
 - **CO:** mensal, com Aprendizagem durável ao final para alimentar o CE. Não criar lista de todas as saídas rotineiras diárias nesta etapa. Nova direção estratégica orienta trabalho criado depois do aceite; não altera nem sinaliza pautas ou artes já criadas.
 
-O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é o nome de trabalho discutido. A tela V1 em `/analises` e `POST /api/analyze` são síncronos, exigem integração/período e não persistem execução. Não tratá-los como OIDEA V2. A Central de Decisões contextual permanece ligada ao CO.
+O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é o nome de trabalho discutido. A jornada real está em `/analises`. O endpoint síncrono `POST /api/analyze` não representa o OIDEA V2 e não possui mais uma tela própria nesta jornada. A Central de Decisões contextual permanece ligada ao CO.
 
 ## Checklist de execução
 
@@ -30,18 +30,19 @@ O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é 
 ### E1 — primeira entrega visual, preservando V1
 
 - [x] Criar rota visual isolada `/analises/experiencia` com seleção do cliente, dados demonstrativos identificados, histórico e detalhe navegáveis.
-- [x] Ativar a experiência contextual em `/analises` e preservar a análise pontual V1 em `/analises/legado`, sem alterar seu componente ou contrato.
+- [x] Ativar inicialmente a experiência contextual em `/analises`; a preservação transitória da tela pontual V1 foi encerrada na consolidação posterior.
 - [x] Estruturar visualmente sem cliente, carregamento, sem execuções, processamento, execução sem decisão, atenção, falha e falta de permissão; validar em navegador ainda pendente.
 - [x] Construir no exemplo histórico e detalhe com saídas separadas, prévias retiradas das próprias saídas de demonstração e ações de deliberação desabilitadas; dados reais permanecem pendentes em E3.
 - [x] Organizar o detalhe demonstrativo com Decidir primeiro e acesso separado a Interpretar e Observar, sem presumir que toda execução gera decisão.
 - [x] Representar visualmente execução concluída, em andamento e com falha parcial, preservando as saídas já disponíveis e distinguindo ausência de decisão.
-- [x] Criar `/analises/execucoes` para leitura real de histórico e saídas do Gateway, isolada da demonstração e do fluxo V1. Sem registros, exibe estado vazio; validação visual em navegador ainda pendente.
+- [x] Criar inicialmente a leitura real em rota isolada e, após validação do percurso, consolidá-la em `/analises`; sem registros, a experiência real exibe estado vazio.
 - [x] Atualizar lista e detalhe enquanto a execução estiver em fila ou em andamento; preservar saídas já disponíveis e mostrar referências da etapa sem gerar texto adicional.
 - [x] Mostrar direção vigente em Planejamento e sinais breves em Visão Geral/Início quando houver fonte autorizada, com RBAC; experiência aprovada pelo responsável.
 - [x] Iniciar a hierarquia visual de Planejamento Estratégico com síntese da direção vigente baseada nas metas reais já carregadas, sem atribuir origem OIDEA inexistente.
 - [x] Tornar vigência, encerramento, indicador principal e avaliação do período legíveis nas metas existentes, sem alterar o contrato legado `analysis_*`.
 - [x] Concluir a organização visual do Planejamento existente, mantendo decisões pendentes fora da direção vigente e preservando o CRUD legado.
 - [x] Homologar a experiência construída e a regressão visual da V1 conforme validação informada pelo responsável. Testes automatizados continuam fora desta etapa por orientação dele.
+- [x] Consolidar a experiência real em `/analises`, remover a UI demonstrativa e a tela pontual legada e redirecionar as URLs antigas para a entrada vigente.
 
 ### E2 — contrato e persistência
 
@@ -69,7 +70,7 @@ O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é 
 - [x] Construir e importar inativo o workflow independente **Interpretar** sobre as observações e o contexto autorizado, com evidências rastreáveis, hipóteses e limites explícitos. Execução integrada permanece pendente.
 - [x] Construir e importar inativo o workflow independente **Decidir** como saída própria, podendo retornar zero decisões, sem aceite automático, KPI, meta ou prazo inventado. Execução integrada permanece pendente.
 - [x] Ligar os três workflows ao coordenador técnico seguro e idempotente do Gateway, preservando resultados parciais, erro e retomada por etapa. O n8n foi implantado na AWS em instância única, com HTTPS e dados persistentes; a primeira execução integrada permanece pendente.
-- [x] Integrar a experiência aos contratos reais de início, decisões e deliberação em `/analises/execucoes`; experiência aprovada pelo responsável.
+- [x] Integrar a experiência aos contratos reais de início, decisões e deliberação em `/analises`; experiência aprovada pelo responsável.
 
 ### E4 — gatilhos, atenção e metas
 
@@ -89,7 +90,7 @@ O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é 
 
 ## Estado técnico comprovado
 
-- Front: `/analises` apresenta a experiência visual estratégica; `/analises/legado` preserva a geração pontual V1. `/analises/execucoes` lê saídas e decisões reais, permite aceite/recusa individual ao Admin e preserva original versus conteúdo adotado. O Planejamento reúne metas estratégicas e metas legadas sem fabricar plataforma ou KPI. Início e Visão Geral consomem a atenção estratégica real somente quando o RBAC permite.
+- Front: `/analises` inicia e consulta execuções reais, lê saídas e decisões, permite aceite/recusa individual ao Admin e preserva original versus conteúdo adotado. As URLs estratégicas antigas apenas redirecionam para essa entrada. O Planejamento reúne metas estratégicas e metas legadas sem fabricar plataforma ou KPI. Início e Visão Geral consomem a atenção estratégica real somente quando o RBAC permite.
 - Gateway: `POST /api/analyze` legado continua síncrono. Início manual, execuções, detalhe, deliberação e metas estratégicas estão escopados por account/customer ativo, com `strategic:read` e `strategic:manage`. A autorização da Ativação não cria execução. O coletor envia ao Observar materiais processados, direção/metas, disponibilidade das integrações e métricas persistidas agregadas por plataforma, sem consumir APIs externas durante a execução. A publicação da direção possui fila, lease, retry e worker serial. Em 2026-11-30, o responsável informou ter replicado no Render as URLs HTTPS, o segredo rotacionado e os dois flags de worker; essa configuração ainda não foi comprovada por execução funcional.
 - Analyze: `/analyze/` retorna um único resultado e a recuperação interna de chunks permanece disponível. n8n: Observar, Interpretar, Decidir e Publicar Direção estão publicados como workflows independentes com webhook interno autenticado. O motor foi migrado para uma EC2 em `us-east-1`, usa n8n 2.40.5 e Caddy 2.10.2, responde `200` em `https://n8n.hokoainalytics.com/healthz` e possui snapshot final criptografado. O n8n local está parado. Nenhuma execução integrada foi disparada. Banco: migrations 1A–1E aplicadas e `schema.sql` regenerado do catálogo real.
 - A Aprendizagem do CO e o gate de qualidade do Kanban são entregas próprias. A direção estratégica e a validade da meta entram nelas por contratos, não por inferência de interface.

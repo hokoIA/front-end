@@ -1,5 +1,5 @@
-import { StrategicIntelligencePreview } from "@/features/strategic-intelligence/strategic-intelligence-preview";
+import { StrategicExecutionsView } from "@/features/strategic-intelligence/strategic-executions-view";
 
 export default function AnalisesPage() {
-  return <StrategicIntelligencePreview />;
+  return <StrategicExecutionsView />;
 }

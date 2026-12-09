@@ -135,6 +135,8 @@ Mostra dados, sinais e andamento pertinentes ao cliente selecionado. Não repres
 
 Inicia e consulta inteligência estratégica de horizonte macro, independente do calendário de ciclos operacionais. Na V2.0, somente o Admin inicia ou atualiza manualmente a inteligência, consulta as saídas de Observar/Interpretar/Decidir e delibera decisões. A ação não possui formulário de escopo: a execução usa todo o contexto autorizado disponível naquele momento. O fluxo é assíncrono, idempotente, não permite duas execuções simultâneas para o mesmo cliente e preserva saídas consultáveis e suas evidências. Não existe cron ou disparo automático ao ativar o cliente ou encerrar o ciclo operacional nesta versão.
 
+A rota contextual `/analises`, acessível pelo menu, é a única entrada da experiência estratégica real. Demonstrações, cenários simulados e a tela pontual legada não fazem parte dessa jornada; URLs antigas apenas encaminham para a experiência vigente.
+
 ### Planejamento Estratégico
 
 Mantém objetivos vigentes, OKRs/KRs e direcionamentos estratégicos aprovados. Admin e Equipe podem consultar a direção já aprovada necessária à operação; somente o Admin acessa as saídas estratégicas privadas, delibera decisões, prorroga ou gerencia essa direção. Propostas ainda não deliberadas não se tornam objetivos automaticamente.

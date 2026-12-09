@@ -1,5 +1,5 @@
-import { StrategicIntelligencePreview } from "@/features/strategic-intelligence/strategic-intelligence-preview";
+import { redirect } from "next/navigation";
 
 export default function StrategicIntelligenceExperiencePage() {
-  return <StrategicIntelligencePreview />;
+  redirect("/analises");
 }

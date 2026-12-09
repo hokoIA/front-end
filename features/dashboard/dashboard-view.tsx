@@ -414,7 +414,7 @@ export function DashboardView() {
                 return (
                   <Link
                     key={`${item.type}-${item.id_decision ?? item.id_execution}`}
-                    href="/analises/execucoes"
+                    href="/analises"
                     className="group flex items-center gap-3 rounded-lg border border-hk-border-subtle bg-hk-surface px-3 py-3 transition-colors hover:bg-hk-surface-muted/70"
                   >
                     <Clock3 className="size-4 shrink-0 text-hk-action" aria-hidden />

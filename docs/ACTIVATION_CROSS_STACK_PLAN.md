@@ -1,6 +1,6 @@
 # Etapa 0 — Ativação: estado integrado e plano de fechamento
 
-**Estado em 2026-12-04:** implementação concluída no código; homologação humana em produção ainda pendente. O pipeline documental foi corrigido e exercitado em produção: Docling não bloqueia mais o event loop do Analyze, Gateway e n8n possuem timeouts coordenados e o workflow publicado usa 600.000 ms no preparo para indexação. A execução n8n `142` processou um PDF em 11 chunks, persistiu o material como processado e atualizou três requisitos mínimos coerentes com evidências explícitas do arquivo. Permanecem os callbacks OAuth reais, uma geração legada deliberada e a revisão visual final. Falhas observadas nessa validação retornam para correção antes da liberação da Etapa 0.
+**Estado em 2026-12-09:** implementação concluída no código e jornada principal homologada em produção com o cliente `Teste 1` (`id_customer = 232`). Foram validados retomada, edição dos dados básicos, cobertura manual, prontidão `6/6`, processamento assíncrono do quality gate, parecer com limitações, complementos recomendados e autorização humana. O cliente passou de `activating` para `active`; a conferência no banco confirmou a autorização com limitações e zero execuções estratégicas automáticas. OAuth foi deliberadamente excluído desta homologação por orientação do responsável. Permanecem as matrizes específicas de falha/retry, exclusão, permissão de Equipe e revisão responsiva/acessível.
 
 Este é o painel consolidado da etapa. Regras aprovadas permanecem em `PRODUCT_SOURCE_OF_TRUTH.md`; contratos detalhados ficam nos documentos 0B–0E; o catálogo estrutural atual é `D:\hoko\Hoko-Backend\schema.sql`.
 
@@ -62,6 +62,7 @@ Após cada aplicação, `D:\hoko\Hoko-Backend\schema.sql` foi regenerado do cat�
 - **Smoke 230:** jornada pública completa de cadastro, upload, cobertura, avaliação e exclusão.
 - **Smoke 231:** iniciação OAuth com host esperado e `state` para Meta, Google Ads, Google Analytics, YouTube e LinkedIn; consentimento/callback não executados.
 - **Execução real 142:** o workflow hospedado na AWS concluiu em 73,222 s, produziu 11 chunks e recebeu `upsertedCount: 11` do Pinecone. Consulta posterior confirmou os 11 vetores no namespace `cliente_232`, todos com metadata `text` não vazia, entre 208 e 513 caracteres.
+- **Homologação real do cliente 232 em 2026-12-09:** telefone editado e persistido; três mínimos vinculados manualmente a um material processado; gate liberado em `6/6`; rodada 1 concluída como `ready_with_limitations`; parecer recomendou manual de identidade visual atualizado e calendário comercial do próximo trimestre; autorização humana persistida com `authorized_with_limitations = true`; cliente promovido para `active`; nenhuma `strategic_execution` foi criada automaticamente.
 - Regressão legada: leitura de cliente/documentos, bloqueios de análise e testes isolados do proxy foram preservados.
 
 Os registros sintéticos usados nos smokes foram limpos. O n8n contratual está hospedado na AWS; o ambiente local permanece apenas para desenvolvimento e manutenção.
@@ -77,8 +78,9 @@ Os registros sintéticos usados nos smokes foram limpos. O n8n contratual está 
 
 - [x] Reenviar um material após a correção operacional de 2026-12-04 e confirmar `processed` no Gateway e vetores com texto no namespace do cliente.
 - [ ] Validar em produção o aviso de conclusão e a atualização automática do checklist enquanto houver material em processamento.
-- [ ] Validar no navegador cadastro, retomada, edição, upload, indicação manual, avaliação, retry, autorização e exclusão.
-- [ ] Completar consentimento e callback real das integrações escolhidas para homologação.
+- [x] Validar no navegador retomada, edição, indicação manual, avaliação assíncrona, parecer e autorização.
+- [ ] Validar separadamente no navegador cadastro, falha/retry e exclusão definitiva.
+- [ ] Completar consentimento e callback real das integrações escolhidas para homologação quando OAuth entrar no escopo de teste; foi excluído da rodada de 2026-12-09.
 - [ ] Executar uma análise legada intencional pela interface.
 - [ ] Conferir desktop/mobile, foco, mensagens de erro e ausência de ações indevidas para Equipe.
 - [ ] Corrigir regressões encontradas e registrar a evidência final.

@@ -1,5 +1,5 @@
-import { AnalisesView } from "@/features/analises";
+import { redirect } from "next/navigation";
 
 export default function LegacyAnalysesPage() {
-  return <AnalisesView />;
+  redirect("/analises");
 }

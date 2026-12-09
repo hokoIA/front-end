@@ -1,5 +1,5 @@
-import { StrategicExecutionsView } from "@/features/strategic-intelligence/strategic-executions-view";
+import { redirect } from "next/navigation";
 
 export default function StrategicExecutionsPage() {
-  return <StrategicExecutionsView />;
+  redirect("/analises");
 }

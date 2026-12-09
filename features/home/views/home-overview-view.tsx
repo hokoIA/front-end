@@ -411,7 +411,7 @@ export function HomeOverviewView() {
           title: item.title || "Decisão estratégica pendente",
           eyebrow: "Decisão estratégica pendente",
           detail: item.customer_name,
-          href: "/analises/execucoes",
+          href: "/analises",
           tone: "danger" as const,
           customerId: String(item.id_customer),
         };
@@ -422,7 +422,7 @@ export function HomeOverviewView() {
           title: item.customer_name,
           eyebrow: "Inteligência estratégica",
           detail: "A execução mais recente precisa de atenção",
-          href: "/analises/execucoes",
+          href: "/analises",
           tone: "warning" as const,
           customerId: String(item.id_customer),
         };
@@ -432,7 +432,7 @@ export function HomeOverviewView() {
         title: item.customer_name,
         eyebrow: "Inteligência estratégica",
         detail: item.execution_status === "queued" ? "Execução aguardando processamento" : "Execução em processamento",
-        href: "/analises/execucoes",
+        href: "/analises",
         tone: "info" as const,
         customerId: String(item.id_customer),
       };

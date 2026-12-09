@@ -13,8 +13,10 @@ import { PlatformConnectFlow } from "@/features/integrations/components/platform
 import { parseCustomerIntegrationRecord } from "@/features/integrations/utils/parse-integration-apis";
 import { useActivationEvaluationQuery, useActivationMaterialsQuery, useActivationRequirementsQuery, useAddActivationMaterialCoverageMutation, useAuthorizeActivationEvaluationMutation, useCustomerActivationQuery, useCustomersQuery, useEditCustomerMutation, useRequestActivationEvaluationMutation, useUploadActivationMaterialMutation } from "@/hooks/api/use-customers-queries";
 import { useRbacMeQuery } from "@/hooks/api/use-rbac-queries";
+import { queryKeys } from "@/lib/api/query-keys";
 import type { Customer, CustomerIntegration } from "@/lib/types/customer";
 import { rbacAllows } from "@/lib/types/rbac";
+import { useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, BookOpen, Cable, ClipboardCheck, Pencil } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -183,6 +185,7 @@ const materialStatusLabel = {
 } as const;
 
 function ActivationMaterials({ customerId }: { customerId: string }) {
+  const queryClient = useQueryClient();
   const materials = useActivationMaterialsQuery(customerId);
   const catalog = useActivationRequirementsQuery(customerId);
   const upload = useUploadActivationMaterialMutation(customerId);
@@ -232,8 +235,15 @@ function ActivationMaterials({ customerId }: { customerId: string }) {
     }
 
     previousMaterialStatuses.current = currentStatuses;
-    if (shouldRefreshRequirements) void catalog.refetch();
-  }, [catalog.refetch, materials.data]);
+    if (shouldRefreshRequirements) {
+      void Promise.all([
+        catalog.refetch(),
+        queryClient.invalidateQueries({
+          queryKey: [...queryKeys.customers.detail(customerId), "activation", "evaluation"],
+        }),
+      ]);
+    }
+  }, [catalog.refetch, customerId, materials.data, queryClient]);
 
   async function submitMaterial(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
