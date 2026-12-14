@@ -3,7 +3,7 @@
 **Iniciado:** 2026-12-12  
 **Atualizado:** 2026-12-14
 
-**Estado:** persistência de CO e Aprendizagem aplicada; Gateway e frontend integrados; workflows OID e Aprendizagem publicados no n8n hospedado. O despachante AWS permanece deliberadamente desativado. Homologação integrada com um ciclo real permanece pendente.
+**Estado:** persistência de CO e Aprendizagem aplicada; Gateway e frontend confirmados `Live` no Render em 14/12/2026; workflows OID e Aprendizagem publicados no n8n hospedado. O runtime possui um cliente ativo, nenhum ciclo iniciado e nenhuma fila/falha operacional. O despachante AWS permanece deliberadamente desativado até o Admin criar o primeiro CO real.
 
 **Controle:** marcar `[x]` somente após entrega e verificação. `schema.sql` deve refletir apenas o catálogo real após migrations executadas.
 
