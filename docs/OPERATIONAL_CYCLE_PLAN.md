@@ -3,7 +3,7 @@
 **Iniciado:** 2026-12-12  
 **Atualizado:** 2026-12-14
 
-**Estado:** persistência aplicada; Gateway e frontend publicados; workflows operacionais publicados no n8n hospedado; despachante AWS implantado com agendamento deliberadamente desativado. A Central de Decisões real está em publicação. Homologação integrada do processamento diário permanece pendente.
+**Estado:** persistência de CO e Aprendizagem aplicada; Gateway e frontend integrados; workflows OID publicados no n8n hospedado; workflow de Aprendizagem preparado localmente e aguardando renovação da sessão AWS para publicação. O despachante AWS permanece deliberadamente desativado. Homologação integrada permanece pendente.
 
 **Controle:** marcar `[x]` somente após entrega e verificação. `schema.sql` deve refletir apenas o catálogo real após migrations executadas.
 
@@ -148,6 +148,7 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 ### CO6 — encerramento e Aprendizagem
 
 - [x] Fechar e implementar o encerramento técnico após a última execução diária da competência, expirando decisões rotineiras sem bloquear o novo ciclo.
-- [ ] Produzir e persistir a Aprendizagem durável do ciclo.
-- [ ] Disponibilizar histórico em `/aprendizagem`.
+- [x] Criar persistência, fila recuperável e contrato de geração/publicação da Aprendizagem.
+- [x] Integrar histórico e detalhe reais em `/aprendizagem`, removendo o mock.
+- [ ] Publicar `CO-APR-IA-APRENDER` no n8n hospedado e validar uma geração real.
 - [ ] Homologar o percurso completo em produção.

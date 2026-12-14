@@ -22,7 +22,7 @@
 | Ciclos Operacionais | `features/cycles/operational-cycles-view.tsx`, `lib/api/operational-cycles.ts`, `hooks/api/use-operational-cycles-queries.ts` e `/ciclos` | Cliente real preparado para competência vigente, métricas mensais, decisões, execuções e histórico; depende da migration e publicação do Gateway para operar. |
 | Central de Decisões | `features/decisions/decisions-preview.tsx` e `/decisoes` | Experiência visual contextual do CO; deliberação e vigência ainda não integradas. |
 | Kanban | `features/kanban/views/kanban-hub-view.tsx`, `board/`, `components/`, `lib/api/kanban.ts` | Quadro, colunas, cards, atribuição e movimento preservados; verificação de aderência possui apenas estrutura visual no detalhe do card. |
-| Aprendizagem | `features/learning/learning-preview.tsx` e `/aprendizagem` | Experiência visual orientada primeiro ao ciclo e depois à Aprendizagem; sem persistência ou integração. |
+| Aprendizagem | `features/learning/learning-preview.tsx` e `/aprendizagem` | Histórico e detalhe reais por cliente, consumindo a fila/documento durável do Gateway. |
 | Dashboard | `features/dashboard/` e `/dashboard` | Reaproveitar gráficos/métricas/formatadores; não misturar avaliação OIDEA com gráficos de dashboard sem design. |
 | Home | `features/home/` e `/inicio` | Local indicado para hub transversal; inspecionar detalhes antes de substituir UI. |
 | Integração HTTP | `lib/api/http-client.ts`, `lib/api/endpoints.ts`, `hooks/api/*` | Cookies HttpOnly `jwt`, `credentials:'include'`, HTTP base `api`/`analyze`; não chamar n8n do browser. |

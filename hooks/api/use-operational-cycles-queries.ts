@@ -3,7 +3,9 @@ import {
   discardOperationalDecision,
   getCurrentOperationalCycle,
   getOperationalCycle,
+  getOperationalLearning,
   listOperationalDecisions,
+  listOperationalLearnings,
   listOperationalCycles,
   retryOperationalExecution,
   startOperationalCycle,
@@ -76,4 +78,12 @@ export function useAcceptOperationalDecisionMutation(idCustomer: string) {
 export function useDiscardOperationalDecisionMutation(idCustomer: string) {
   const queryClient = useQueryClient();
   return useMutation({ mutationFn: (idDecision: string) => discardOperationalDecision(idCustomer, idDecision), onSuccess: () => { void queryClient.invalidateQueries({ queryKey: queryKeys.operationalCycles.all }); void queryClient.invalidateQueries({ queryKey: queryKeys.agencyAttention.all }); } });
+}
+
+export function useOperationalLearningsQuery(idCustomer: string | null) {
+  return useQuery({ queryKey: queryKeys.operationalCycles.learnings(idCustomer ?? ""), queryFn: () => listOperationalLearnings(idCustomer!), enabled: Boolean(idCustomer) });
+}
+
+export function useOperationalLearningQuery(idCustomer: string | null, idLearning: string | null) {
+  return useQuery({ queryKey: queryKeys.operationalCycles.learning(idCustomer ?? "", idLearning ?? ""), queryFn: () => getOperationalLearning(idCustomer!, idLearning!), enabled: Boolean(idCustomer && idLearning), refetchInterval: (query) => ["queued", "generating"].includes(query.state.data?.learning.status ?? "") ? 5000 : false });
 }

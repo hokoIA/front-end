@@ -48,6 +48,12 @@ export type OperationalDecisionsResponse = { success: true; items: OperationalDe
 export type OperationalDecisionResponse = { success: true; decision: OperationalDecision };
 export type DiscardOperationalDecisionResponse = { success: true; id_decision: string };
 
+export type OperationalLearningStatus = "queued" | "generating" | "completed" | "failed";
+export type OperationalLearningSummary = { id_learning: string; id_cycle: string; status: OperationalLearningStatus; title: string | null; error_code: string | null; competence_month: string; created_at: string; completed_at: string | null };
+export type OperationalLearning = OperationalLearningSummary & { document_id: string | null; document_version: number; content: { panorama?: string; resultados_observados?: Array<{ resultado?: string; evidencias?: string[] }>; decisoes_adotadas?: Array<{ decisao?: string; avaliacao?: string }>; aprendizagens?: string[]; limites?: string[] } | null; evidence: unknown[] };
+export type OperationalLearningListResponse = { success: true; items: OperationalLearningSummary[] };
+export type OperationalLearningDetailResponse = { success: true; learning: OperationalLearning };
+
 export type OperationalCycleSummary = {
   id_cycle: string;
   id_customer: number;

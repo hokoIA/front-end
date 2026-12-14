@@ -67,12 +67,15 @@ Nomes/paths provisórios; podem mudar depois da revisão conjunta.
 - `GET /api/v2/customers/:id_customer/operational-cycles/decisions` — lista decisões pendentes e aceitas somente do ciclo ativo.
 - `POST .../operational-cycles/decisions/:id_decision/accept` e `DELETE .../operational-cycles/decisions/:id_decision` — aceitam ou descartam individualmente uma decisão pendente do ciclo ativo; mutações exigem `operational:manage`.
 - `POST /internal/v2/operational-cycles/dispatch-daily` — rota interna autenticada para o despachante AWS; recebe `operational_date` e `current_competence` e não fica disponível ao browser.
+- `GET /api/v2/customers/:id_customer/operational-cycles/learnings` e `GET .../learnings/:id_learning` — histórico e documento estruturado da Aprendizagem, escopados por tenant e protegidos por `operational:read`.
 
 ### Ciclo Operacional — estado em 13/12/2026
 
 A migration `migration_operational_2a_cycles.sql` foi aplicada no RDS e o `schema.sql` foi regenerado do catálogo real. O catálogo contém `operational_cycle`, `operational_execution`, `operational_stage_output` e `operational_decision`, além das permissões `operational:read` e `operational:manage`. Nenhum ciclo ou execução artificial foi criado durante a migration.
 
 O Gateway possui coordenador durável separado do estratégico, com lease, retry, retomada e persistência por etapa. O n8n hospedado possui três workflows publicados e independentes nos caminhos `operational/observe`, `operational/interpret` e `operational/decide`. A stack AWS do despachante foi implantada, porém seu Scheduler permanece desativado até a homologação integrada do processamento diário.
+
+A migration 2B criou `operational_learning`, uma Aprendizagem única por ciclo, com fila, lease, retry, documento estruturado, evidências e confirmação de publicação. O fechamento apenas enfileira a geração e não bloqueia o novo ciclo. O artefato `CO-APR-IA-APRENDER` usa ID vetorial determinístico `operational_learning_<id_cycle>` no namespace do cliente; sua publicação no n8n hospedado ainda depende de renovar a sessão AWS CLI.
 - `GET /api/v2/cycles/:id/decisions`; mutações de aceite e descarte a definir — propostas rotineiras limitadas ao ciclo. Na V2.0, o descarte remove a proposta sem histórico persistido; o contrato final não está definido.
 - `POST /api/v2/kanban/cards/:id/quality-check` — avaliação por entrega antes da mudança de estágio.
 - `GET /api/v2/cycles/:id/evaluation` — aprendizagem/diagnóstico final.

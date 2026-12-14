@@ -123,6 +123,10 @@ export const endpoints = {
       `/api/v2/customers/${encodeURIComponent(idCustomer)}/operational-cycles/decisions/${encodeURIComponent(idDecision)}/accept` as const,
     decisionDiscard: (idCustomer: string, idDecision: string) =>
       `/api/v2/customers/${encodeURIComponent(idCustomer)}/operational-cycles/decisions/${encodeURIComponent(idDecision)}` as const,
+    learnings: (idCustomer: string) =>
+      `/api/v2/customers/${encodeURIComponent(idCustomer)}/operational-cycles/learnings` as const,
+    learning: (idCustomer: string, idLearning: string) =>
+      `/api/v2/customers/${encodeURIComponent(idCustomer)}/operational-cycles/learnings/${encodeURIComponent(idLearning)}` as const,
   },
   agency: {
     attention: () => "/api/v2/agency/attention" as const,

@@ -5,6 +5,8 @@ import type {
   DiscardOperationalDecisionResponse,
   OperationalDecisionResponse,
   OperationalDecisionsResponse,
+  OperationalLearningDetailResponse,
+  OperationalLearningListResponse,
   OperationalCycleDetailResponse,
   OperationalCyclesListResponse,
   RetryOperationalExecutionResponse,
@@ -58,4 +60,12 @@ export function discardOperationalDecision(idCustomer: string, idDecision: strin
     endpoints.operationalCycles.decisionDiscard(idCustomer, idDecision),
     { method: "DELETE" },
   );
+}
+
+export function listOperationalLearnings(idCustomer: string) {
+  return httpJson<OperationalLearningListResponse>(endpoints.operationalCycles.learnings(idCustomer));
+}
+
+export function getOperationalLearning(idCustomer: string, idLearning: string) {
+  return httpJson<OperationalLearningDetailResponse>(endpoints.operationalCycles.learning(idCustomer, idLearning));
 }
