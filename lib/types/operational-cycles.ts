@@ -39,7 +39,14 @@ export type OperationalDecision = {
   status: "pending" | "accepted" | "expired";
   created_at: string;
   decided_at: string | null;
+  id_cycle?: string;
+  competence_month?: string;
+  operational_date?: string;
 };
+
+export type OperationalDecisionsResponse = { success: true; items: OperationalDecision[] };
+export type OperationalDecisionResponse = { success: true; decision: OperationalDecision };
+export type DiscardOperationalDecisionResponse = { success: true; id_decision: string };
 
 export type OperationalCycleSummary = {
   id_cycle: string;

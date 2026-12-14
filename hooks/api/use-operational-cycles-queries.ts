@@ -1,6 +1,9 @@
 import {
+  acceptOperationalDecision,
+  discardOperationalDecision,
   getCurrentOperationalCycle,
   getOperationalCycle,
+  listOperationalDecisions,
   listOperationalCycles,
   retryOperationalExecution,
   startOperationalCycle,
@@ -55,4 +58,22 @@ export function useRetryOperationalExecutionMutation(idCustomer: string) {
     mutationFn: (idExecution: string) => retryOperationalExecution(idCustomer, idExecution),
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: queryKeys.operationalCycles.all }),
   });
+}
+
+export function useOperationalDecisionsQuery(idCustomer: string | null) {
+  return useQuery({
+    queryKey: queryKeys.operationalCycles.decisions(idCustomer ?? ""),
+    queryFn: () => listOperationalDecisions(idCustomer!),
+    enabled: Boolean(idCustomer),
+  });
+}
+
+export function useAcceptOperationalDecisionMutation(idCustomer: string) {
+  const queryClient = useQueryClient();
+  return useMutation({ mutationFn: (idDecision: string) => acceptOperationalDecision(idCustomer, idDecision), onSuccess: () => void queryClient.invalidateQueries({ queryKey: queryKeys.operationalCycles.all }) });
+}
+
+export function useDiscardOperationalDecisionMutation(idCustomer: string) {
+  const queryClient = useQueryClient();
+  return useMutation({ mutationFn: (idDecision: string) => discardOperationalDecision(idCustomer, idDecision), onSuccess: () => void queryClient.invalidateQueries({ queryKey: queryKeys.operationalCycles.all }) });
 }

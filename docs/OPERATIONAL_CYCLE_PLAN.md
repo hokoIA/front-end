@@ -1,9 +1,9 @@
 # Ciclo Operacional V2 — plano executável
 
 **Iniciado:** 2026-12-12  
-**Atualizado:** 2026-12-13
+**Atualizado:** 2026-12-14
 
-**Estado:** modelo e contratos aprovados; persistência aplicada, primeira fatia de Gateway/frontend implementada e workflows operacionais publicados no n8n local. Publicação dos serviços, implantação AWS e homologação integrada permanecem pendentes.
+**Estado:** persistência aplicada; Gateway e frontend publicados; workflows operacionais publicados no n8n hospedado; despachante AWS implantado com agendamento deliberadamente desativado. A Central de Decisões real está em publicação. Homologação integrada do processamento diário permanece pendente.
 
 **Controle:** marcar `[x]` somente após entrega e verificação. `schema.sql` deve refletir apenas o catálogo real após migrations executadas.
 
@@ -19,7 +19,7 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 
 - Frontend: `/ciclos` usa a experiência real e o cliente tipado do CO; os dados demonstrativos foram removidos. A tela depende da publicação do Gateway e da migration.
 - Gateway e banco: migration aditiva aplicada em 13/12/2026; repositório, rotas públicas, despacho interno e worker durável estão implementados em código.
-- n8n local: `CO-OBS-IA-OBSERVAR`, `CO-INT-IA-INTERPRETAR` e `CO-DEC-IA-DECIDIR` foram criados e publicados com webhooks próprios. O ambiente publicado em AWS ainda não recebeu esta versão.
+- n8n hospedado: `CO-OBS-IA-OBSERVAR`, `CO-INT-IA-INTERPRETAR` e `CO-DEC-IA-DECIDIR` foram importados e publicados com webhooks próprios, protegidos pelo segredo interno compartilhado.
 - Planejamento: já reúne metas vigentes, mas ainda não existe contrato de vínculo ou fotografia dessas metas no CO.
 - Frontend analítico reutilizável: `useDashboardPeriodQueries`, `buildPeriodPayload`, normalizadores, gráficos e endpoints de alcance, impressões, seguidores, tráfego, busca e conteúdos já trabalham por cliente e intervalo.
 - Coleta local encontrada: `platformSyncScheduler` não é cron diário nem fila persistente; ele apenas evita duas sincronizações simultâneas do mesmo cliente/plataforma em memória e hoje é disparado ao conectar recursos.
@@ -35,7 +35,7 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 - `limpeza-mensal-customer` pertence a cobrança/limpeza e não será reutilizada pelo CO.
 - As Lambdas de coleta são legado técnico: acessam o RDS diretamente, não usam VPC, DLQ ou tracing e contêm configuração sensível dentro dos pacotes. A função do LinkedIn também contém configuração OAuth sensível incorporada. Nenhum valor foi copiado para a documentação.
 - O novo despachante do CO não copiará esse modelo. Será uma Lambda On-Demand mínima, sem acesso direto ao RDS ou n8n, autenticada contra uma rota interna do Gateway; segredos ficarão fora do código e as execuções individuais serão persistidas e retomadas pelo Gateway.
-- A infraestrutura SAM foi preparada em `Hoko-Backend/infra/operational-dispatcher`: Scheduler com timezone de São Paulo, Lambda arm64 de 128 MB, Secrets Manager, duas tentativas e DLQ. O agendamento nasce `DISABLED` e ainda não foi implantado.
+- A infraestrutura SAM de `Hoko-Backend/infra/operational-dispatcher` foi implantada na stack `hoko-operational-dispatcher`: Scheduler com timezone de São Paulo, Lambda arm64 de 128 MB, segredo no Secrets Manager, duas tentativas e DLQ. O agendamento permanece `DISABLED` até a homologação integrada.
 
 ## Decisões aprovadas
 
@@ -135,14 +135,14 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 - [x] Confirmar os recursos reais de coleta e agendamento existentes na AWS.
 - [ ] Fechar fontes e critério de frescor/indisponibilidade por plataforma.
 - [x] Definir e implementar rota interna autenticada do despachante e idempotência por cliente, ciclo e data operacional.
-- [x] Construir e publicar localmente workflows separados de Observar, Interpretar e Decidir rotineiros.
+- [x] Construir e publicar no n8n hospedado workflows separados de Observar, Interpretar e Decidir rotineiros.
 - [ ] Persistir saídas e decisões de curto prazo vinculadas ao ciclo.
 - [ ] Impedir que decisões rotineiras atravessem o encerramento do CO.
 
 ### CO5 — central de decisões
 
-- [ ] Integrar decisões rotineiras reais em `/decisoes`.
-- [ ] Implementar deliberação compatível com o peso e a validade do CO.
+- [x] Integrar decisões rotineiras reais em `/decisoes` no código de Gateway e frontend.
+- [x] Implementar aceite e descarte limitados ao ciclo ativo, com RBAC e tenant guard.
 - [ ] Integrar percepção entre clientes na Home sem misturar CE e CO.
 
 ### CO6 — encerramento e Aprendizagem

@@ -44,6 +44,8 @@ export const queryKeys = {
       ["operational-cycles", idCustomer, "list", offset] as const,
     detail: (idCustomer: string, idCycle: string) =>
       ["operational-cycles", idCustomer, "detail", idCycle] as const,
+    decisions: (idCustomer: string) =>
+      ["operational-cycles", idCustomer, "decisions"] as const,
   },
   agencyAttention: {
     all: ["agency-attention"] as const,

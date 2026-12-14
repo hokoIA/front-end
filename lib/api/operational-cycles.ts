@@ -2,6 +2,9 @@ import { endpoints } from "@/lib/api/endpoints";
 import { httpJson } from "@/lib/api/http-client";
 import type {
   CurrentOperationalCycleResponse,
+  DiscardOperationalDecisionResponse,
+  OperationalDecisionResponse,
+  OperationalDecisionsResponse,
   OperationalCycleDetailResponse,
   OperationalCyclesListResponse,
   RetryOperationalExecutionResponse,
@@ -36,5 +39,23 @@ export function retryOperationalExecution(idCustomer: string, idExecution: strin
   return httpJson<RetryOperationalExecutionResponse>(
     endpoints.operationalCycles.retry(idCustomer, idExecution),
     { method: "POST" },
+  );
+}
+
+export function listOperationalDecisions(idCustomer: string) {
+  return httpJson<OperationalDecisionsResponse>(endpoints.operationalCycles.decisions(idCustomer));
+}
+
+export function acceptOperationalDecision(idCustomer: string, idDecision: string) {
+  return httpJson<OperationalDecisionResponse>(
+    endpoints.operationalCycles.decisionAccept(idCustomer, idDecision),
+    { method: "POST" },
+  );
+}
+
+export function discardOperationalDecision(idCustomer: string, idDecision: string) {
+  return httpJson<DiscardOperationalDecisionResponse>(
+    endpoints.operationalCycles.decisionDiscard(idCustomer, idDecision),
+    { method: "DELETE" },
   );
 }
