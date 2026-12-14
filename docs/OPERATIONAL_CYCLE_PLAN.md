@@ -147,7 +147,7 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 
 ### CO6 — encerramento e Aprendizagem
 
-- [ ] Fechar o contrato de encerramento.
+- [x] Fechar e implementar o encerramento técnico após a última execução diária da competência, expirando decisões rotineiras sem bloquear o novo ciclo.
 - [ ] Produzir e persistir a Aprendizagem durável do ciclo.
 - [ ] Disponibilizar histórico em `/aprendizagem`.
 - [ ] Homologar o percurso completo em produção.
