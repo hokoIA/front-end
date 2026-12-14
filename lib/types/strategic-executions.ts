@@ -130,6 +130,7 @@ export type StrategicGoalsListResponse = {
 export type AgencyStrategicAttentionItem = {
   type:
     | "strategic_decision_pending"
+    | "operational_decision_pending"
     | "strategic_execution_failed"
     | "strategic_execution_in_progress";
   priority: "high" | "medium" | "info";

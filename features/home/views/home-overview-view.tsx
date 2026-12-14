@@ -405,6 +405,17 @@ export function HomeOverviewView() {
 
   const priorityItems = useMemo<PriorityItem[]>(() => {
     const strategicItems = (strategicAttentionQ.data?.items ?? []).map((item) => {
+      if (item.type === "operational_decision_pending") {
+        return {
+          id: `operational-decision-${item.id_decision}`,
+          title: item.title || "Decisão operacional pendente",
+          eyebrow: "Decisão do ciclo pede atenção",
+          detail: item.customer_name,
+          href: "/decisoes",
+          tone: "danger" as const,
+          customerId: String(item.id_customer),
+        };
+      }
       if (item.type === "strategic_decision_pending") {
         return {
           id: `strategic-decision-${item.id_decision}`,

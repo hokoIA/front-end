@@ -70,10 +70,10 @@ export function useOperationalDecisionsQuery(idCustomer: string | null) {
 
 export function useAcceptOperationalDecisionMutation(idCustomer: string) {
   const queryClient = useQueryClient();
-  return useMutation({ mutationFn: (idDecision: string) => acceptOperationalDecision(idCustomer, idDecision), onSuccess: () => void queryClient.invalidateQueries({ queryKey: queryKeys.operationalCycles.all }) });
+  return useMutation({ mutationFn: (idDecision: string) => acceptOperationalDecision(idCustomer, idDecision), onSuccess: () => { void queryClient.invalidateQueries({ queryKey: queryKeys.operationalCycles.all }); void queryClient.invalidateQueries({ queryKey: queryKeys.agencyAttention.all }); } });
 }
 
 export function useDiscardOperationalDecisionMutation(idCustomer: string) {
   const queryClient = useQueryClient();
-  return useMutation({ mutationFn: (idDecision: string) => discardOperationalDecision(idCustomer, idDecision), onSuccess: () => void queryClient.invalidateQueries({ queryKey: queryKeys.operationalCycles.all }) });
+  return useMutation({ mutationFn: (idDecision: string) => discardOperationalDecision(idCustomer, idDecision), onSuccess: () => { void queryClient.invalidateQueries({ queryKey: queryKeys.operationalCycles.all }); void queryClient.invalidateQueries({ queryKey: queryKeys.agencyAttention.all }); } });
 }

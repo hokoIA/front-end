@@ -96,16 +96,25 @@ const PAID_MEDIA_SURFACES = new Set<IntegrationSurface>([
 ]);
 
 function attentionCopy(item: AgencyStrategicAttentionItem) {
+  if (item.type === "operational_decision_pending") {
+    return {
+      eyebrow: "Decisão operacional pendente",
+      title: item.title || "Decisão do ciclo aguardando deliberação",
+      href: "/decisoes",
+    };
+  }
   if (item.type === "strategic_decision_pending") {
     return {
       eyebrow: "Decisão estratégica pendente",
       title: item.title || "Decisão aguardando deliberação",
+      href: "/analises",
     };
   }
   if (item.type === "strategic_execution_failed") {
     return {
       eyebrow: "Execução estratégica",
       title: "A execução mais recente precisa de atenção",
+      href: "/analises",
     };
   }
   return {
@@ -113,6 +122,7 @@ function attentionCopy(item: AgencyStrategicAttentionItem) {
     title: item.execution_status === "queued"
       ? "Execução aguardando processamento"
       : "Execução em processamento",
+    href: "/analises",
   };
 }
 
@@ -414,7 +424,7 @@ export function DashboardView() {
                 return (
                   <Link
                     key={`${item.type}-${item.id_decision ?? item.id_execution}`}
-                    href="/analises"
+                    href={copy.href}
                     className="group flex items-center gap-3 rounded-lg border border-hk-border-subtle bg-hk-surface px-3 py-3 transition-colors hover:bg-hk-surface-muted/70"
                   >
                     <Clock3 className="size-4 shrink-0 text-hk-action" aria-hidden />

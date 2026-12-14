@@ -143,7 +143,7 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 
 - [x] Integrar decisões rotineiras reais em `/decisoes` no código de Gateway e frontend.
 - [x] Implementar aceite e descarte limitados ao ciclo ativo, com RBAC e tenant guard.
-- [ ] Integrar percepção entre clientes na Home sem misturar CE e CO.
+- [x] Integrar decisões operacionais pendentes na percepção entre clientes da Home, com encaminhamento contextual separado do CE.
 
 ### CO6 — encerramento e Aprendizagem
 
