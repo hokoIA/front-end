@@ -1,6 +1,6 @@
 # Plano de implementação do Frontend — sequência de áreas
 
-**Execução atual:** F02 está implementada e aguarda homologação humana. O bloco visual F03–F10 está construído: `/analises` é a entrada única da experiência estratégica real, sem demonstração ou tela pontual legada, e Planejamento, Ciclos, Decisões, qualidade no Kanban e Aprendizagem possuem as estruturas visuais acordadas. Início manual idempotente, leitura, deliberação, metas aceitas, atenção estratégica transversal e a infraestrutura recuperável de execução/publicação já possuem integração real e aprovação do responsável. O coletor estratégico inclui materiais da Ativação, documentos legados da Base de Contexto e métricas persistidas de Facebook, Instagram, Google Analytics e LinkedIn como fontes independentes e rastreáveis. O n8n está hospedado na AWS e o responsável informou ter configurado o Gateway no Render; a primeira execução integrada em produção e a homologação funcional permanecem pendentes. Não há disparo automático pós-Ativação nem cron na V2.0. A Etapa 0 é controlada por `ACTIVATION_CROSS_STACK_PLAN.md`; o checklist técnico da Inteligência Estratégica está em `STRATEGIC_INTELLIGENCE_DISCOVERY.md`.
+**Execução atual:** Ativação e Inteligência Estratégica foram homologadas em produção pelo responsável. `/analises` é a entrada única da experiência estratégica real, com execução manual de Observar, Interpretar e Decidir, persistência das saídas, deliberação e metas aceitas no Planejamento. Não há disparo automático pós-Ativação nem cron na V2.0. O foco atual é F06, Ciclo Operacional mensal; seu contrato e checklist são controlados por `OPERATIONAL_CYCLE_PLAN.md`. A Etapa 0 permanece registrada em `ACTIVATION_CROSS_STACK_PLAN.md` e a Inteligência Estratégica em `STRATEGIC_INTELLIGENCE_DISCOVERY.md`.
 
 **Estratégia:** descoberta visual quando necessária e entrega por fatias integradas. O mesmo agente preserva a UI existente, fecha o contrato compartilhado, implementa as camadas necessárias e remove mocks somente após teste integrado. Não refazer login, RBAC, Kanban ou CSS base por preferência estética.
 
@@ -8,11 +8,11 @@
 |---|---|---|---|
 | F00 | Concluída | Baseline e inventário | Código e dependências mapeados |
 | F01 | Concluída | Shell, navegação e separação agência/cliente | Contextos compreensíveis sem quebrar fluxos V1 |
-| F02 | Implementada; homologação pendente | Ativação dentro de Clientes | Dados reais, estados completos, RBAC/tenant e retomada |
-| F03 | Implementada e aprovada; motor hospedado, primeira execução pendente | Iniciar, acompanhar e retomar execução estratégica | Não presumir duração, período ou resultado imediato |
-| F04 | Integrada ao contrato real; primeira execução em produção adiada | Saídas Observar/Interpretar/Decidir | Etapas independentes, decisões com maior peso e evidências legíveis |
-| F05 | Implementada e aprovada | Direção vigente, objetivos e KRs | Decisão ainda não deliberada não equivale a meta vigente |
-| F06 | Visual concluída; integração pendente | Criar ciclo mensal com período e metas vigentes | Não exigir planejamento de peças |
+| F02 | Homologada em produção | Ativação dentro de Clientes | Dados reais, estados completos, RBAC/tenant e retomada |
+| F03 | Homologada em produção | Iniciar, acompanhar e retomar execução estratégica | Não presumir duração, período ou resultado imediato |
+| F04 | Homologada em produção | Saídas Observar/Interpretar/Decidir | Etapas independentes, decisões com maior peso e evidências legíveis |
+| F05 | Homologada em produção | Direção vigente, objetivos e KRs | Decisão ainda não deliberada não equivale a meta vigente |
+| F06 | Modelo aprovado; contrato técnico e revisão visual em andamento | Monitorar competências mensais com OID rotineiro automático | Produção no Kanban; metas estratégicas como contexto; focos mensais opcionais |
 | F07 | Visual contextual concluída; sinal transversal e integração pendentes | Decisões contextuais e percepção transversal | Relevância sem interrupção obrigatória |
 | F08 | Visual concluída; transição e integração pendentes | Gate de qualidade no Kanban | Usuário mantém controle da transição |
 | F09 | Visual concluída; integração pendente | Aprendizagem, encerramento e histórico | Decisões rotineiras não atravessam ciclos |

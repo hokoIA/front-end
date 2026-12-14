@@ -11,8 +11,8 @@ Use este arquivo apenas como orientação de entrada. A missão atual sempre é 
 
 ## Estado de trabalho
 
-- Etapa 0 — Ativação: código implementado; homologação humana pendente em `ACTIVATION_CROSS_STACK_PLAN.md`.
-- Inteligência Estratégica: bloco visual F03–F10 construído e experiência real consolidada em `/analises`, sem UI demonstrativa ou tela pontual legada; leitura/deliberação reais e metas aceitas no Planejamento. O início manual idempotente pelo Admin e o coordenador OID estão implementados; não existe disparo automático pós-Ativação nem cron na V2.0. Primeira execução integrada e homologação permanecem pendentes. Seguir `STRATEGIC_INTELLIGENCE_DISCOVERY.md` sem reabrir o desenho visual concluído por padrão.
+- Etapa 0 — Ativação: homologada em produção pelo responsável.
+- Inteligência Estratégica: homologada em produção pelo responsável em 12/12/2026, com execução real de Observar, Interpretar e Decidir, persistência das saídas, leitura/deliberação e metas aceitas no Planejamento. Não existe disparo automático pós-Ativação nem cron na V2.0. O foco atual é o Ciclo Operacional mensal, controlado por `OPERATIONAL_CYCLE_PLAN.md`; não reabrir o desenho estratégico concluído por padrão.
 - O mesmo agente pode atuar em Frontend, Gateway, Analyze e n8n durante a construção da V2, respeitando as instruções de cada repositório.
 
 ## Regras essenciais

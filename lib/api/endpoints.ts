@@ -106,6 +106,18 @@ export const endpoints = {
     extend: (idCustomer: string, idGoal: string) =>
       `/api/v2/customers/${encodeURIComponent(idCustomer)}/strategic-goals/${encodeURIComponent(idGoal)}/extend` as const,
   },
+  operationalCycles: {
+    start: (idCustomer: string) =>
+      `/api/v2/customers/${encodeURIComponent(idCustomer)}/operational-cycles/start` as const,
+    current: (idCustomer: string) =>
+      `/api/v2/customers/${encodeURIComponent(idCustomer)}/operational-cycles/current` as const,
+    list: (idCustomer: string) =>
+      `/api/v2/customers/${encodeURIComponent(idCustomer)}/operational-cycles` as const,
+    detail: (idCustomer: string, idCycle: string) =>
+      `/api/v2/customers/${encodeURIComponent(idCustomer)}/operational-cycles/${encodeURIComponent(idCycle)}` as const,
+    retry: (idCustomer: string, idExecution: string) =>
+      `/api/v2/customers/${encodeURIComponent(idCustomer)}/operational-executions/${encodeURIComponent(idExecution)}/retry` as const,
+  },
   agency: {
     attention: () => "/api/v2/agency/attention" as const,
   },

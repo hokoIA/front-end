@@ -24,9 +24,9 @@ Execução OIDEA disponível depois da Ativação e iniciada manualmente pelo Ad
 
 ### Rotineiro / operacional (limitado ao ciclo)
 
-A agência **inicia manualmente** cada ciclo: cliente, nome/período (referência de quatro semanas) e visualização dos **objetivos vigentes**. **Não obrigar quantidade de posts/pautas/campanhas na criação do ciclo.** O planejamento de entregas ocorre no Kanban. O ciclo considera os objetivos e regras do cliente, dados de plataformas, contexto estratégico pertinente e a avaliação do ciclo anterior quando disponível.
+O Admin configura e inicia manualmente o primeiro CO do cliente; depois disso, competências mensais avançam automaticamente e sem sobreposição. **Não obrigar metas, quantidade de posts, pautas ou campanhas.** O planejamento de entregas ocorre no Kanban. O ciclo considera fontes autorizadas, dados das plataformas, regras e contexto pertinente quando disponíveis.
 
-Observação e interpretação rotineiras podem ser diárias sem gerar uma decisão todo dia. Apenas quando necessário a inteligência propõe ação **pontual/rápida dentro do próprio ciclo**, classificando relevância e urgência sem interromper ou bloquear o usuário. A agência percebe situações relevantes **entre clientes** no Início, abre o workspace do cliente e delibera na Central de Decisões contextual ou no detalhe do ciclo. **Não exigir vínculo técnico a card/campanha/publicação.** Decisões rotineiras não atravessam ciclos; direcionamentos estratégicos aprovados, como OKR/KPI, podem permanecer vigentes. Na V2.0, descartar uma proposta a remove sem persistir histórico de descarte. Evidências e deliberações aceitas pertinentes ao ciclo podem fundamentar a aprendizagem.
+Observação e interpretação rotineiras podem ser diárias sem gerar uma decisão todo dia. Apenas quando necessário, Decidir produz uma ação **pontual/rápida dentro do próprio ciclo**. Na V2.0 não existe entidade de alerta, camada de urgência ou classificação adicional entre Interpretação e Decisão: toda decisão pendente já recebe atenção visual e é deliberada na Central de Decisões contextual. **Não exigir vínculo técnico a card, campanha ou publicação.** Decisões rotineiras não atravessam ciclos. Na V2.0, descartar uma decisão a remove sem persistir histórico de descarte. Evidências e deliberações aceitas pertinentes ao ciclo podem fundamentar a Aprendizagem.
 
 ### Verificação de qualidade da entrega (dentro do Kanban)
 
@@ -36,11 +36,11 @@ Pauta, arte, legenda e outras entregas passam por verificação **contextual ant
 
 1. Agência cria/seleciona cliente e conclui **Ativação** (briefing, documentos críticos, governança, responsáveis, objetivos iniciais, integrações), com gate de prontidão.
 2. Ativação concluída disponibiliza a ação manual para iniciar o **OIDEA estratégico inicial**, aproveitando tudo o que já foi informado (sem repetir onboarding ou aplicar um segundo gate documental). Objetivos iniciais continuam válidos; propostas estratégicas são um adicional sujeito a deliberação.
-3. Agência **cria e inicia** manualmente o ciclo operacional com período e objetivos vigentes (sem planejar produção nesta etapa).
-4. Agência executa o Kanban, com gate de qualidade nas transições; OIDEA rotineiro acompanha resultados e sinais no período.
+3. Admin configura/inicia o primeiro ciclo operacional; depois disso, competências mensais sem sobreposição avançam automaticamente para manter o monitoramento contínuo.
+4. Agência executa o Kanban, com gate de qualidade nas transições; o OID rotineiro executa automaticamente durante o mês e acompanha acontecimentos, resultados e sinais do período. Produção futura permanece no Kanban e entra no CO conforme o momento do acontecimento observado.
 5. Situações relevantes aparecem no **Início transversal da agência**, e o profissional abre a Central de Decisões ou o ciclo do cliente para consultar fundamentos e deliberar. Nenhuma notificação deve bloquear o trabalho normal.
-6. Encerramento do ciclo produz **avaliação/aprendizagem** com evidências, entregas, métricas, deliberações aceitas pertinentes, alcance dos objetivos e limites de evidência. O formato definitivo será decidido após testes internos; propostas descartadas não são retidas na V2.0.
-7. A avaliação alimenta o próximo ciclo e pode ser insumo de futura análise estratégica, **sem obrigar rodar uma análise macro em todo encerramento**.
+6. O encerramento mensal dispara a **Aprendizagem** como módulo posterior, consolidando evidências, entregas, métricas, deliberações pertinentes e limites de evidência. Falha nessa geração não bloqueia o início do mês seguinte e preserva os dados para retomada.
+7. A Aprendizagem concluída é armazenada como documento durável no RAG e pode alimentar o próximo CE, **sem obrigar rodar automaticamente uma execução estratégica em todo encerramento**.
 
 ## 5. Distribuição de responsabilidades de interface
 
@@ -50,7 +50,7 @@ Pauta, arte, legenda e outras entregas passam por verificação **contextual ant
 - **Base de contexto / cliente:** documentos, regras, referências, validade e governança do cliente selecionado.
 - **Análises estratégicas:** executar/acompanhar OIDEA assíncrono e consultar saídas independentes e relatório integrado.
 - **Planejamento estratégico:** objetivos de Ativação e diretrizes aceitas da IA, metas/KRs editáveis e histórico de decisões.
-- **Ciclos operacionais:** iniciar e acompanhar período, objetivos e OIDEA rotineiro.
+- **Ciclos operacionais:** configurar e acompanhar competências mensais e seu OID rotineiro automático; metas estratégicas são contexto e focos mensais opcionais expiram no encerramento.
 - **Central de decisões / cliente:** propostas pontuais do ciclo, fundamentos, vigência e deliberação contextual.
 - **Kanban:** produção, responsáveis, movimentação, revisão de qualidade no próprio card.
 - **Aprendizagem / cliente:** avaliação consolidada e histórico de ciclos encerrados.

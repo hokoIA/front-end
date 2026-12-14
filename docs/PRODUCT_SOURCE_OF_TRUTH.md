@@ -143,13 +143,19 @@ Mantém objetivos vigentes, OKRs/KRs e direcionamentos estratégicos aprovados. 
 
 ### Ciclos Operacionais
 
-Organiza o período operacional do cliente e seus objetivos vigentes. A agência inicia o ciclo manualmente. A criação não exige cadastro de posts, peças ou campanhas; a produção pertence ao Kanban.
+É o monitor contínuo da saúde operacional do cliente, organizado em competências mensais. Após a configuração inicial, cada cliente ativo possui um ciclo mensal vigente e a sucessão dos meses é automática, sem sobreposição. O ciclo executa seu próprio OID rotineiro — Observar, Interpretar e Decidir — automaticamente uma vez ao dia, podendo produzir zero ou mais decisões pontuais de curto prazo. Admin cria/configura, inicia e encerra; Equipe apenas consulta. A interface permite retomar uma execução que falhou, mas não oferece disparos adicionais arbitrários durante o dia.
+
+Observações e interpretações completas ficam disponíveis de forma secundária em `Acompanhamento do ciclo`, agrupadas por execução e data, com suas fontes e evidências. Não existem páginas independentes para cada etapa. Se uma execução produzir decisão, o detalhe encaminha para a Central de Decisões.
+
+O CO observa acontecimentos no momento em que ocorrem. Uma pauta produzida em dezembro para publicação em fevereiro pode ser contexto de dezembro como produção realizada, enquanto seus resultados entram no ciclo de fevereiro. Produção, pautas, artes, publicações e campanhas continuam pertencendo ao Kanban; a futura assistência de construção consumirá o contexto do CO e do CE, mas está fora desta entrega.
+
+Direção estratégica, OKRs e KPIs vigentes alimentam o CO como contexto e preservam sua própria validade. Focos operacionais mensais são opcionais, pertencem somente à competência corrente e expiram com ela. A ausência de meta ou foco não bloqueia o ciclo.
 
 ### Central de Decisões
 
 Responde, dentro do cliente selecionado: **“O que precisa de atenção e deliberação neste cliente?”**
 
-Reúne propostas pontuais do ciclo, sua relevância, fundamentos, vigência e deliberação humana. Propostas rotineiras pedem correções rápidas e **não atravessam ciclos**; direcionamentos estratégicos aprovados, como OKRs/KPIs, podem permanecer vigentes por mais de um ciclo. Não é lista genérica de tarefas administrativas, não substitui o Kanban e não se confunde com a verificação de qualidade de um card. O Início mantém a percepção transversal e encaminha para esta central contextual.
+Reúne decisões pontuais do ciclo, seus fundamentos, vigência e deliberação humana. Na V2.0 não existe entidade de alerta nem classificação separada de urgência: se o OID produz uma decisão, ela já recebe atenção visual. Decisões rotineiras pedem correções rápidas e **não atravessam ciclos**; direcionamentos estratégicos aprovados, como OKRs/KPIs, podem permanecer vigentes por mais de um ciclo. Não é lista genérica de tarefas administrativas, não substitui o Kanban e não se confunde com a verificação de qualidade de um card. O CO apresenta uma prévia das decisões pendentes e encaminha para esta central contextual, onde ocorre a deliberação.
 
 ### Kanban
 
@@ -157,7 +163,9 @@ Reúne propostas pontuais do ciclo, sua relevância, fundamentos, vigência e de
 
 ### Aprendizagem & Histórico
 
-Consolida avaliações de ciclos encerrados, evidências, resultados, deliberações aceitas pertinentes e limites de inferência. Não afirma causalidade apenas por correlação temporal e não mantém decisões rotineiras antigas como pendências vigentes. Na V2.0, propostas descartadas são removidas sem histórico persistido de descarte; o formato final da avaliação será decidido após testes internos de produção da agência.
+É um módulo posterior ao encerramento do CO. Consolida cada competência encerrada, suas evidências, resultados, deliberações aceitas pertinentes e limites de inferência em um documento durável armazenado no RAG. Não afirma causalidade apenas por correlação temporal e não mantém decisões rotineiras antigas como pendências vigentes.
+
+O encerramento mensal não depende do sucesso imediato da Aprendizagem: o próximo CO pode começar enquanto a competência anterior está com Aprendizagem `processando` ou `falhou`. Em caso de falha, os dados intermediários permanecem disponíveis para retomada. Somente após a Aprendizagem ser concluída e persistida com sucesso as saídas intermediárias descartáveis podem ser limpas; permanecem o registro resumido do ciclo, a Aprendizagem e as decisões que exigem rastreabilidade. A Aprendizagem alimenta futuras execuções estratégicas, que continuam manuais na V2.0.
 
 ## 6. Limites de produto aprovados para a V2.0
 
@@ -165,9 +173,10 @@ Consolida avaliações de ciclos encerrados, evidências, resultados, deliberaç
 - Não há links externos ou públicos de compartilhamento.
 - A organização atual de Clientes & Integrações e Equipe permanece nesta versão. Uma reorganização estrutural dessas áreas será discutida como UX/UI da V2.1.
 - Não há produção autônoma por agentes, criação automática de tarefas no Kanban a partir de OKRs ou escopo avançado de produção criativa por agentes.
-- Sinais de relevância e urgência devem ser perceptíveis sem modal obrigatório nem bloqueio do trabalho. A cadência será ajustada em testes de usabilidade.
+- Decisões pendentes devem ser perceptíveis sem modal obrigatório nem bloqueio do trabalho. Observações e interpretações não criam alertas por conta própria.
 - A inteligência estratégica não recebe período ou frequência fixa obrigatória.
 - Na V2.0, toda execução estratégica é iniciada manualmente pelo Admin. Automação por cron, conclusão da Ativação ou encerramento do ciclo operacional fica para evolução posterior.
+- O OID rotineiro do CO e a transição mensal são automáticos. Essa automação operacional não inicia automaticamente o CE, que permanece sob ação manual do Admin.
 - Integrações Trello e Google Workspace ficam fora da V2.0.
 - Para propostas rotineiras, os estados conceituais são **pendente**, **aceita** e **expirada**; descartar remove a proposta sem armazenar um estado/histórico de descarte. O contrato de persistência e os nomes técnicos serão definidos com o Gateway antes da integração.
 
@@ -175,9 +184,8 @@ Consolida avaliações de ciclos encerrados, evidências, resultados, deliberaç
 
 A retirada da Central de Decisões do nível Agência não elimina a necessidade de perceber situações entre clientes. Essa responsabilidade pertence ao Início:
 
-- mostrar que existe uma situação relevante;
+- mostrar que existe uma decisão pendente;
 - identificar o cliente e o contexto;
-- indicar prioridade sem bloquear o trabalho;
 - abrir a Central de Decisões ou o ciclo do cliente correspondente.
 
 O Início oferece percepção e encaminhamento. A Central contextual oferece fundamento e deliberação.

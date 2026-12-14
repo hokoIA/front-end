@@ -36,6 +36,15 @@ export const queryKeys = {
     list: (idCustomer: string) =>
       ["strategic-goals", idCustomer, "list"] as const,
   },
+  operationalCycles: {
+    all: ["operational-cycles"] as const,
+    current: (idCustomer: string) =>
+      ["operational-cycles", idCustomer, "current"] as const,
+    list: (idCustomer: string, offset: number) =>
+      ["operational-cycles", idCustomer, "list", offset] as const,
+    detail: (idCustomer: string, idCycle: string) =>
+      ["operational-cycles", idCustomer, "detail", idCycle] as const,
+  },
   agencyAttention: {
     all: ["agency-attention"] as const,
     list: (limit: number) => ["agency-attention", "list", limit] as const,

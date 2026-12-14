@@ -1,0 +1,153 @@
+# Ciclo Operacional V2 — plano executável
+
+**Iniciado:** 2026-12-12  
+**Atualizado:** 2026-12-13
+
+**Estado:** modelo e contratos aprovados; persistência aplicada, primeira fatia de Gateway/frontend implementada e workflows operacionais publicados no n8n local. Publicação dos serviços, implantação AWS e homologação integrada permanecem pendentes.
+
+**Controle:** marcar `[x]` somente após entrega e verificação. `schema.sql` deve refletir apenas o catálogo real após migrations executadas.
+
+## Objetivo já acordado
+
+O Ciclo Operacional (CO) é o monitor contínuo da saúde operacional do cliente, organizado em competências mensais. Ele não se mistura ao Ciclo Estratégico (CE). O CO executa automaticamente seu próprio OID rotineiro — Observar, Interpretar e Decidir — durante o mês, e suas decisões são correções de curto prazo restritas à competência corrente; não atravessam ciclos.
+
+O CO não planeja pautas, artes, publicações ou campanhas. Essa produção permanece no Kanban e é observada no momento de seus acontecimentos. Metas estratégicas vigentes são contexto, não metas mensais copiadas. Focos operacionais são opcionais e expiram com a competência.
+
+Após o encerramento, o módulo de Aprendizagem consolida o mês em documento durável no RAG. O próximo CO não espera essa geração: se ela falhar, os dados anteriores são preservados para retomada e o monitoramento do novo mês continua. O CE permanece manual.
+
+## Estado atual comprovado
+
+- Frontend: `/ciclos` usa a experiência real e o cliente tipado do CO; os dados demonstrativos foram removidos. A tela depende da publicação do Gateway e da migration.
+- Gateway e banco: migration aditiva aplicada em 13/12/2026; repositório, rotas públicas, despacho interno e worker durável estão implementados em código.
+- n8n local: `CO-OBS-IA-OBSERVAR`, `CO-INT-IA-INTERPRETAR` e `CO-DEC-IA-DECIDIR` foram criados e publicados com webhooks próprios. O ambiente publicado em AWS ainda não recebeu esta versão.
+- Planejamento: já reúne metas vigentes, mas ainda não existe contrato de vínculo ou fotografia dessas metas no CO.
+- Frontend analítico reutilizável: `useDashboardPeriodQueries`, `buildPeriodPayload`, normalizadores, gráficos e endpoints de alcance, impressões, seguidores, tráfego, busca e conteúdos já trabalham por cliente e intervalo.
+- Coleta local encontrada: `platformSyncScheduler` não é cron diário nem fila persistente; ele apenas evita duas sincronizações simultâneas do mesmo cliente/plataforma em memória e hoje é disparado ao conectar recursos.
+- Coordenador reutilizável: a Inteligência Estratégica já implementa execução persistente por cliente, idempotência, etapas OID, lease, retry, retomada, worker serial e contratos n8n. O CO deve adaptar esse padrão, sem reutilizar tabelas ou semântica estratégica.
+
+## Auditoria AWS de 13/12/2026
+
+- Conta e região: `796973488364`, `us-east-1`.
+- Não existem recursos no EventBridge Scheduler.
+- A regra clássica `consumo-diario-dados` está ativa com `cron(0 3 * * ? *)`, equivalente a 00:00 em `America/Sao_Paulo` nesta data, e dispara em paralelo `consumo-facebook`, `consumo-instagram`, `consumo-linkedin` e `general-google-analytics`.
+- Cada Lambda consulta `customer_integrations`, percorre todas as integrações conectadas daquela plataforma, coleta o dia UTC anterior e grava uma linha diária por cliente nas tabelas relacionais de métricas.
+- Os últimos logs consultados mostraram execução bem-sucedida, porém zero clientes conectados nas quatro plataformas.
+- `limpeza-mensal-customer` pertence a cobrança/limpeza e não será reutilizada pelo CO.
+- As Lambdas de coleta são legado técnico: acessam o RDS diretamente, não usam VPC, DLQ ou tracing e contêm configuração sensível dentro dos pacotes. A função do LinkedIn também contém configuração OAuth sensível incorporada. Nenhum valor foi copiado para a documentação.
+- O novo despachante do CO não copiará esse modelo. Será uma Lambda On-Demand mínima, sem acesso direto ao RDS ou n8n, autenticada contra uma rota interna do Gateway; segredos ficarão fora do código e as execuções individuais serão persistidas e retomadas pelo Gateway.
+- A infraestrutura SAM foi preparada em `Hoko-Backend/infra/operational-dispatcher`: Scheduler com timezone de São Paulo, Lambda arm64 de 128 MB, Secrets Manager, duas tentativas e DLQ. O agendamento nasce `DISABLED` e ainda não foi implantado.
+
+## Decisões aprovadas
+
+- [x] **C01 — responsabilidade:** Admin configura, inicia e encerra; Equipe apenas consulta.
+- [x] **C02 — competência:** existe um CO por cliente e por mês-calendário, sem sobreposição; após a configuração inicial, a transição mensal é automática.
+- [x] **C03 — início enxuto:** criar o primeiro CO já o inicia; não existe rascunho na V2.0.
+- [x] **C04 — contextos distintos:** OKRs, KPIs e direção estratégica preservam sua validade e alimentam vários ciclos; focos operacionais são opcionais, pertencem ao mês e expiram no encerramento.
+- [x] **C05 — ausência de metas:** o CO acontece mesmo sem meta ou foco vigente, sem bloqueio.
+- [x] **C06 — OID contínuo:** o CO possui várias execuções automáticas de Observar, Interpretar e Decidir durante o mês; uma execução pode não produzir decisão.
+- [x] **C07 — tempo do acontecimento:** produção futura permanece no Kanban; o CO observa criação, aprovação, publicação e resultado nas competências em que esses acontecimentos ocorrem.
+- [x] **C08 — Aprendizagem desacoplada:** o mês encerra e o próximo CO começa mesmo se a Aprendizagem estiver processando ou falhar. Dados intermediários só podem ser limpos após persistência bem-sucedida do documento durável.
+- [x] **C09 — fronteira estratégica:** a Aprendizagem alimenta o CE, mas não o dispara; o CE continua manual na V2.0.
+- [x] **C10 — decisão como atenção:** não existe entidade de alerta, classificação de urgência ou etapa entre Interpretar e Decidir. Se houver decisão, ela recebe destaque no CO e é deliberada em `/decisoes`; observações e interpretações permanecem consultáveis em detalhe.
+- [x] **C11 — visão mensal compacta:** o CO resume todas as plataformas conectadas reutilizando a experiência analítica existente. Comparações são opcionais e, quando usadas, exigem períodos equivalentes e proporcionais; não limitam o trabalho da Observação.
+- [x] **C12 — escopo visual enxuto:** a visão inicial não repete metas estratégicas nem acompanha produção interna da agência. Direção estratégica permanece contexto do OID e aparece apenas quando fundamentar uma decisão.
+- [x] **C13 — acompanhamento consultivo:** observações e interpretações ficam em `Acompanhamento do ciclo`, dentro da experiência do CO e agrupadas por execução/data. Cada detalhe preserva fontes e evidências e encaminha eventual decisão relacionada para `/decisoes`; não existem páginas independentes por etapa.
+- [x] **C14 — cadência e controle:** o OID rotineiro roda automaticamente uma vez ao dia. A interface mostra última atualização e estado; execução adicional arbitrária não é oferecida. O Admin pode tentar novamente somente uma execução que falhou.
+- [x] **C15 — disparo individual:** um EventBridge Scheduler diário aciona uma Lambda On-Demand despachante; o agendamento é global, mas o Gateway cria e processa uma execução idempotente separada para cada cliente elegível. Não criar agenda ou Lambda por cliente e não manter a Lambda aguardando o n8n.
+- [x] **C16 — data operacional e virada:** a coleta das 00:00 busca o dia anterior; o despacho do CO ocorre às 00:15 em `America/Sao_Paulo` e usa o dia anterior como `operational_date`. No dia 1, essa execução ainda pertence ao mês encerrado. O novo mês pode ficar ativo enquanto o anterior permanece em encerramento por falha e aguarda retomada.
+
+## Estados e invariantes da primeira fatia
+
+### Ciclo
+
+- `active`: competência atual recebendo execuções.
+- `closing`: competência anterior aguardando a última execução diária ou sua retomada.
+- `closed`: competência encerrada; não recebe novas execuções.
+- Competência é sempre um mês-calendário e é única por conta, cliente e mês.
+- Pode existir somente um ciclo `active` por cliente. Um ciclo `closing` anterior pode coexistir temporariamente com o atual.
+- O primeiro ciclo é iniciado pelo Admin; transições posteriores são automáticas.
+
+### Execução diária
+
+- Estados: `queued`, `running`, `completed` e `failed`.
+- Etapas persistidas separadamente: `observe`, `interpret` e `decide`.
+- A chave idempotente é conta + cliente + ciclo + `operational_date`; retry retoma a mesma execução.
+- Uma falha de cliente não interrompe outros clientes.
+- Decidir pode concluir com zero decisões.
+
+### Decisão rotineira
+
+- Estados persistidos: `pending`, `accepted` e `expired`.
+- Recusa remove a decisão na V2.0, sem histórico de descarte.
+- Decisões pendentes ou aceitas deixam de ser vigentes quando o ciclo fecha; não atravessam competências.
+
+### RBAC
+
+- `operational:read`: Admin e Equipe.
+- `operational:manage`: somente Admin.
+- A rota interna do despachante não usa sessão de usuário; exige segredo interno e nunca fica disponível ao browser.
+
+## Contratos HTTP da primeira fatia
+
+- `POST /api/v2/customers/:id_customer/operational-cycles/start`: inicia o primeiro ciclo; Admin.
+- `GET /api/v2/customers/:id_customer/operational-cycles/current`: retorna competência vigente e síntese; Admin e Equipe.
+- `GET /api/v2/customers/:id_customer/operational-cycles`: histórico paginado; Admin e Equipe.
+- `GET /api/v2/customers/:id_customer/operational-cycles/:id_cycle`: ciclo, execuções e saídas; Admin e Equipe.
+- `POST /api/v2/customers/:id_customer/operational-executions/:id_execution/retry`: retoma somente execução falha; Admin.
+- `POST /internal/v2/operational-cycles/dispatch-daily`: chamado pela Lambda com segredo interno; cria/transiciona ciclos e enfileira uma execução por cliente elegível.
+
+## Checklist executivo
+
+### CO0 — contrato e desenho
+
+- [x] Inventariar frontend, banco, Gateway e integrações existentes.
+- [x] Validar C01–C15 com o responsável do produto.
+- [x] Atualizar `PRODUCT_SOURCE_OF_TRUTH.md` após aprovação explícita em 13/12/2026.
+- [x] Fechar estados, invariantes, RBAC, erros e respostas das APIs.
+
+### CO1 — persistência
+
+- [x] Escrever e revisar migration de ciclos, execuções, saídas, decisões e permissões.
+- [x] Executar a migration no RDS após aprovação.
+- [x] Conferir o catálogo real e regenerar `D:\hoko\Hoko-Backend\schema.sql`.
+- [x] Preservar clientes e metas existentes, sem backfill artificial.
+
+### CO2 — Gateway
+
+- [x] Implementar escopo por tenant e RBAC no código do Gateway.
+- [x] Implementar criação/início idempotente no código do Gateway.
+- [x] Implementar ciclo vigente, histórico e detalhe no código do Gateway.
+- [x] Impedir segundo ciclo ativo e sobreposição por restrições e transação.
+
+### CO3 — frontend real
+
+- [x] Substituir `CyclesPreview` por dados reais.
+- [x] Remover dados e avisos demonstrativos.
+- [x] Reutilizar contratos existentes em um resumo compacto das plataformas conectadas.
+- [x] Exibir decisões pendentes em destaque e encaminhar a deliberação para `/decisoes`.
+- [x] Disponibilizar observações e interpretações em detalhe secundário, sem criar alertas.
+- [x] Tratar vazio, carregamento, erro e permissão na primeira fatia.
+- [ ] Manter produção de peças fora do CO e encaminhar ao Kanban.
+
+### CO4 — inteligência rotineira
+
+- [x] Fechar frequência diária e controle de execução do OID rotineiro.
+- [x] Confirmar os recursos reais de coleta e agendamento existentes na AWS.
+- [ ] Fechar fontes e critério de frescor/indisponibilidade por plataforma.
+- [x] Definir e implementar rota interna autenticada do despachante e idempotência por cliente, ciclo e data operacional.
+- [x] Construir e publicar localmente workflows separados de Observar, Interpretar e Decidir rotineiros.
+- [ ] Persistir saídas e decisões de curto prazo vinculadas ao ciclo.
+- [ ] Impedir que decisões rotineiras atravessem o encerramento do CO.
+
+### CO5 — central de decisões
+
+- [ ] Integrar decisões rotineiras reais em `/decisoes`.
+- [ ] Implementar deliberação compatível com o peso e a validade do CO.
+- [ ] Integrar percepção entre clientes na Home sem misturar CE e CO.
+
+### CO6 — encerramento e Aprendizagem
+
+- [ ] Fechar o contrato de encerramento.
+- [ ] Produzir e persistir a Aprendizagem durável do ciclo.
+- [ ] Disponibilizar histórico em `/aprendizagem`.
+- [ ] Homologar o percurso completo em produção.

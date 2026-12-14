@@ -1,0 +1,66 @@
+export type OperationalCycleStatus = "active" | "closing" | "closed";
+export type OperationalExecutionStatus = "queued" | "running" | "completed" | "failed";
+export type OperationalStage = "observe" | "interpret" | "decide";
+
+export type OperationalStageOutput = {
+  id_output: string;
+  stage: OperationalStage;
+  status: OperationalExecutionStatus;
+  content: unknown | null;
+  evidence: unknown[];
+  error_code: string | null;
+  started_at: string | null;
+  completed_at: string | null;
+};
+
+export type OperationalExecution = {
+  id_execution: string;
+  id_cycle: string;
+  operational_date: string;
+  trigger_reason: "scheduled" | "initial";
+  status: OperationalExecutionStatus;
+  error_code: string | null;
+  attempt_count: number;
+  requested_at: string;
+  started_at: string | null;
+  completed_at: string | null;
+  outputs?: OperationalStageOutput[];
+};
+
+export type OperationalDecision = {
+  id_decision: string;
+  id_execution: string;
+  title: string;
+  decision_text: string;
+  rationale: string;
+  expected_impact: string;
+  risks: unknown[];
+  confidence: string;
+  status: "pending" | "accepted" | "expired";
+  created_at: string;
+  decided_at: string | null;
+};
+
+export type OperationalCycleSummary = {
+  id_cycle: string;
+  id_customer: number;
+  competence_month: string;
+  status: OperationalCycleStatus;
+  started_at: string;
+  closing_started_at: string | null;
+  closed_at: string | null;
+  last_completed_operational_date?: string | null;
+  pending_decisions?: number;
+  execution_count?: number;
+};
+
+export type OperationalCycleDetail = OperationalCycleSummary & {
+  executions: OperationalExecution[];
+  decisions: OperationalDecision[];
+};
+
+export type CurrentOperationalCycleResponse = { success: true; cycle: OperationalCycleSummary | null };
+export type OperationalCyclesListResponse = { success: true; items: OperationalCycleSummary[]; next_offset: number | null };
+export type OperationalCycleDetailResponse = { success: true; cycle: OperationalCycleDetail };
+export type StartOperationalCycleResponse = { success: true; created: boolean; cycle: OperationalCycleSummary };
+export type RetryOperationalExecutionResponse = { success: true; execution: OperationalExecution };
