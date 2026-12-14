@@ -3,7 +3,7 @@
 **Iniciado:** 2026-12-12  
 **Atualizado:** 2026-12-14
 
-**Estado:** persistência de CO e Aprendizagem aplicada; Gateway e frontend integrados; workflows OID publicados no n8n hospedado; workflow de Aprendizagem preparado localmente e aguardando renovação da sessão AWS para publicação. O despachante AWS permanece deliberadamente desativado. Homologação integrada permanece pendente.
+**Estado:** persistência de CO e Aprendizagem aplicada; Gateway e frontend integrados; workflows OID e Aprendizagem publicados no n8n hospedado. O despachante AWS permanece deliberadamente desativado. Homologação integrada com um ciclo real permanece pendente.
 
 **Controle:** marcar `[x]` somente após entrega e verificação. `schema.sql` deve refletir apenas o catálogo real após migrations executadas.
 
@@ -150,5 +150,6 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 - [x] Fechar e implementar o encerramento técnico após a última execução diária da competência, expirando decisões rotineiras sem bloquear o novo ciclo.
 - [x] Criar persistência, fila recuperável e contrato de geração/publicação da Aprendizagem.
 - [x] Integrar histórico e detalhe reais em `/aprendizagem`, removendo o mock.
-- [ ] Publicar `CO-APR-IA-APRENDER` no n8n hospedado e validar uma geração real.
+- [x] Publicar `CO-APR-IA-APRENDER` no n8n hospedado, com webhook registrado e protegido.
+- [ ] Validar uma geração real após o primeiro encerramento mensal homologado.
 - [ ] Homologar o percurso completo em produção.
