@@ -3,7 +3,7 @@
 **Iniciado:** 2026-12-12  
 **Atualizado:** 2026-12-14
 
-**Estado:** persistência de CO e Aprendizagem aplicada; Gateway e frontend confirmados `Live` no Render em 14/12/2026; workflows OID e Aprendizagem publicados no n8n hospedado. O runtime possui um cliente ativo, nenhum ciclo iniciado e nenhuma fila/falha operacional. O despachante AWS permanece deliberadamente desativado até o Admin criar o primeiro CO real.
+**Estado:** persistência de CO e Aprendizagem aplicada; Gateway e frontend confirmados `Live` no Render em 14/12/2026; workflows OID e Aprendizagem publicados no n8n hospedado. O primeiro CO real foi criado para um cliente ativo, sem filas ou falhas residuais. O Scheduler `hoko-operational-cycle-daily` está `ENABLED` para 00:15 em `America/Sao_Paulo`; a primeira execução diária real ainda precisa ser observada.
 
 **Controle:** marcar `[x]` somente após entrega e verificação. `schema.sql` deve refletir apenas o catálogo real após migrations executadas.
 
@@ -136,6 +136,7 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 - [ ] Fechar fontes e critério de frescor/indisponibilidade por plataforma.
 - [x] Definir e implementar rota interna autenticada do despachante e idempotência por cliente, ciclo e data operacional.
 - [x] Construir e publicar no n8n hospedado workflows separados de Observar, Interpretar e Decidir rotineiros.
+- [x] Habilitar o EventBridge Scheduler somente após a criação do primeiro CO real e a conferência de filas limpas.
 - [ ] Persistir saídas e decisões de curto prazo vinculadas ao ciclo.
 - [ ] Impedir que decisões rotineiras atravessem o encerramento do CO.
 
