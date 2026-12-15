@@ -3,7 +3,7 @@
 **Iniciado:** 2026-12-12  
 **Atualizado:** 2026-12-15
 
-**Estado:** persistência de CR e Aprendizagem aplicada; Gateway e frontend confirmados `Live` no Render em 15/12/2026; workflows OID e Aprendizagem publicados no n8n hospedado. O primeiro CR real foi criado para um cliente ativo. A primeira execução automática ocorreu em 15/12/2026 para a data recorrente 14/12, concluindo Observar, Interpretar e Decidir sem fontes, evidências, decisões ou falhas. O Scheduler `hoko-operational-cycle-daily` está `ENABLED` para 00:15 em `America/Sao_Paulo`.
+**Estado:** persistência de CR e Aprendizagem aplicada; Gateway e frontend confirmados `Live` no Render em 15/12/2026; workflows OID e Aprendizagem publicados no n8n hospedado. O primeiro CR real foi criado para um cliente ativo. A primeira execução automática ocorreu em 15/12/2026 para a data recorrente 14/12, concluindo Observar, Interpretar e Decidir sem fontes, evidências, decisões ou falhas. Após o deploy do contrato de disponibilidade, uma execução manual idempotente para 15/12 também foi concluída e persistiu `source_availability: []`, resultado correto para o cliente sem integrações cadastradas. O Scheduler `hoko-operational-cycle-daily` está `ENABLED` para 00:15 em `America/Sao_Paulo`.
 
 **Controle:** marcar `[x]` somente após entrega e verificação. `schema.sql` deve refletir apenas o catálogo real após migrations executadas.
 
@@ -161,4 +161,4 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 - [x] Integrar histórico e detalhe reais em `/aprendizagem`, removendo o mock.
 - [x] Publicar `CO-APR-IA-APRENDER` no n8n hospedado, com webhook registrado e protegido.
 - [ ] Validar uma geração real após o primeiro encerramento mensal homologado.
-- [ ] Homologar o percurso completo em produção.
+- [ ] Homologar o percurso completo em produção. O caminho vazio diário, despacho, idempotência e persistência estão validados; faltam o caminho com fonte real e o fechamento mensal com Aprendizagem.
