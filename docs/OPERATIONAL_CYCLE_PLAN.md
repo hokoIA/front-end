@@ -1,9 +1,9 @@
 # Ciclo Recorrente V2 — plano executável
 
 **Iniciado:** 2026-12-12  
-**Atualizado:** 2026-12-14
+**Atualizado:** 2026-12-15
 
-**Estado:** persistência de CR e Aprendizagem aplicada; Gateway e frontend confirmados `Live` no Render em 14/12/2026; workflows OID e Aprendizagem publicados no n8n hospedado. O primeiro CR real foi criado para um cliente ativo. A primeira execução automática ocorreu em 15/12/2026 para a data operacional 14/12, concluindo Observar, Interpretar e Decidir sem fontes, evidências, decisões ou falhas. O Scheduler `hoko-operational-cycle-daily` está `ENABLED` para 00:15 em `America/Sao_Paulo`.
+**Estado:** persistência de CR e Aprendizagem aplicada; Gateway e frontend confirmados `Live` no Render em 15/12/2026; workflows OID e Aprendizagem publicados no n8n hospedado. O primeiro CR real foi criado para um cliente ativo. A primeira execução automática ocorreu em 15/12/2026 para a data recorrente 14/12, concluindo Observar, Interpretar e Decidir sem fontes, evidências, decisões ou falhas. O Scheduler `hoko-operational-cycle-daily` está `ENABLED` para 00:15 em `America/Sao_Paulo`.
 
 **Controle:** marcar `[x]` somente após entrega e verificação. `schema.sql` deve refletir apenas o catálogo real após migrations executadas.
 
@@ -24,6 +24,14 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 - Frontend analítico reutilizável: `useDashboardPeriodQueries`, `buildPeriodPayload`, normalizadores, gráficos e endpoints de alcance, impressões, seguidores, tráfego, busca e conteúdos já trabalham por cliente e intervalo.
 - Coleta local encontrada: `platformSyncScheduler` não é cron diário nem fila persistente; ele apenas evita duas sincronizações simultâneas do mesmo cliente/plataforma em memória e hoje é disparado ao conectar recursos.
 - Coordenador reutilizável: a Inteligência Estratégica já implementa execução persistente por cliente, idempotência, etapas OID, lease, retry, retomada, worker serial e contratos n8n. O CR adapta esse padrão, sem reutilizar tabelas ou semântica estratégica.
+
+## Fontes e disponibilidade do CR
+
+- O CR lê somente métricas já persistidas no banco pelos coletores existentes; não chama APIs das plataformas durante o OID.
+- Fontes suportadas nesta versão: Facebook, Instagram, Google Analytics e LinkedIn. Meta Ads, Google Ads, YouTube e outras integrações conectadas permanecem explicitamente `indisponíveis` até terem coletor relacional próprio.
+- Cada execução usa apenas dados com data menor ou igual à sua `operational_date`, impedindo que uma retomada histórica enxergue dados futuros.
+- Para cada integração, o contexto registra: `fresh` quando há dados até a data esperada; `stale` quando há dados apenas de data anterior; `unavailable` quando está conectada sem métricas suportadas; e `not_connected` quando a integração não está conectada.
+- Ausência ou atraso de fonte não falha o ciclo e não autoriza inferência: a etapa pode concluir vazia e preserva a indisponibilidade no contexto.
 
 ## Auditoria AWS de 13/12/2026
 
@@ -98,28 +106,28 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 
 ## Checklist executivo
 
-### CO0 — contrato e desenho
+### CR0 — contrato e desenho
 
 - [x] Inventariar frontend, banco, Gateway e integrações existentes.
 - [x] Validar C01–C15 com o responsável do produto.
 - [x] Atualizar `PRODUCT_SOURCE_OF_TRUTH.md` após aprovação explícita em 13/12/2026.
 - [x] Fechar estados, invariantes, RBAC, erros e respostas das APIs.
 
-### CO1 — persistência
+### CR1 — persistência
 
 - [x] Escrever e revisar migration de ciclos, execuções, saídas, decisões e permissões.
 - [x] Executar a migration no RDS após aprovação.
 - [x] Conferir o catálogo real e regenerar `D:\hoko\Hoko-Backend\schema.sql`.
 - [x] Preservar clientes e metas existentes, sem backfill artificial.
 
-### CO2 — Gateway
+### CR2 — Gateway
 
 - [x] Implementar escopo por tenant e RBAC no código do Gateway.
 - [x] Implementar criação/início idempotente no código do Gateway.
 - [x] Implementar ciclo vigente, histórico e detalhe no código do Gateway.
 - [x] Impedir segundo ciclo ativo e sobreposição por restrições e transação.
 
-### CO3 — frontend real
+### CR3 — frontend real
 
 - [x] Substituir `CyclesPreview` por dados reais.
 - [x] Remover dados e avisos demonstrativos.
@@ -129,24 +137,24 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 - [x] Tratar vazio, carregamento, erro e permissão na primeira fatia.
 - [x] Manter produção e correção de peças fora do CR; esse futuro fluxo pertence ao CO.
 
-### CO4 — inteligência rotineira
+### CR4 — inteligência recorrente
 
 - [x] Fechar frequência diária e controle de execução do OID rotineiro.
 - [x] Confirmar os recursos reais de coleta e agendamento existentes na AWS.
-- [ ] Fechar fontes e critério de frescor/indisponibilidade por plataforma.
+- [x] Fechar fontes e critério de frescor/indisponibilidade por plataforma.
 - [x] Definir e implementar rota interna autenticada do despachante e idempotência por cliente, ciclo e data operacional.
 - [x] Construir e publicar no n8n hospedado workflows separados de Observar, Interpretar e Decidir rotineiros.
 - [x] Habilitar o EventBridge Scheduler somente após a criação do primeiro CR real e a conferência de filas limpas.
-- [ ] Persistir saídas e decisões de curto prazo vinculadas ao ciclo.
+- [x] Persistir saídas e decisões de curto prazo vinculadas ao ciclo.
 - [x] Impedir que decisões recorrentes atravessem o encerramento do CR.
 
-### CO5 — central de decisões
+### CR5 — central de decisões
 
 - [x] Integrar decisões rotineiras reais em `/decisoes` no código de Gateway e frontend.
 - [x] Implementar aceite e descarte limitados ao ciclo ativo, com RBAC e tenant guard.
 - [x] Integrar decisões operacionais pendentes na percepção entre clientes da Home, com encaminhamento contextual separado do CE.
 
-### CO6 — encerramento e Aprendizagem
+### CR6 — encerramento e Aprendizagem
 
 - [x] Fechar e implementar o encerramento técnico após a última execução diária da competência, expirando decisões rotineiras sem bloquear o novo ciclo.
 - [x] Criar persistência, fila recuperável e contrato de geração/publicação da Aprendizagem.

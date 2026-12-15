@@ -78,6 +78,8 @@ O Gateway possui coordenador durável separado do estratégico, com lease, retry
 A migration 2B criou `operational_learning`, uma Aprendizagem única por ciclo, com fila, lease, retry, documento estruturado, evidências e confirmação de publicação. O fechamento apenas enfileira a geração e não bloqueia o novo ciclo. O workflow de Aprendizagem está publicado no n8n hospedado, usa ID vetorial determinístico `operational_learning_<id_cycle>` no namespace do cliente e seu webhook foi confirmado como registrado e protegido em 14/12/2026. A primeira geração com ciclo real encerrado permanece pendente.
 
 Os nomes técnicos existentes (`operational_*`, `/operational/*`, `CO-*` nos artefatos implantados) permanecem temporariamente por compatibilidade e não alteram a nomenclatura de produto: CE é estratégico, CR é o monitor mensal atual e CO fica reservado ao futuro fluxo de pautas, briefings e entregas.
+
+O coletor recorrente lê somente métricas relacionais persistidas de Facebook, Instagram, Google Analytics e LinkedIn, limitadas à `operational_date` da execução. O contexto registra disponibilidade por integração como `fresh`, `stale`, `unavailable` ou `not_connected`; integração sem fonte suportada ou dado atrasado não é silenciosamente tratada como observada. O OID pode concluir sem fontes e sem decisões sem caracterizar falha.
 - `GET /api/v2/cycles/:id/decisions`; mutações de aceite e descarte a definir — propostas rotineiras limitadas ao ciclo. Na V2.0, o descarte remove a proposta sem histórico persistido; o contrato final não está definido.
 - `POST /api/v2/kanban/cards/:id/quality-check` — avaliação por entrega antes da mudança de estágio.
 - `GET /api/v2/cycles/:id/evaluation` — aprendizagem/diagnóstico final.
