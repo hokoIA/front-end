@@ -12,7 +12,9 @@ Use este arquivo apenas como orientação de entrada. A missão atual sempre é 
 ## Estado de trabalho
 
 - Etapa 0 — Ativação: homologada em produção pelo responsável.
-- Inteligência Estratégica: homologada em produção pelo responsável em 12/12/2026, com execução real de Observar, Interpretar e Decidir, persistência das saídas, leitura/deliberação e metas aceitas no Planejamento. Não existe disparo automático pós-Ativação nem cron na V2.0. O foco atual é o Ciclo Operacional mensal, controlado por `OPERATIONAL_CYCLE_PLAN.md`; não reabrir o desenho estratégico concluído por padrão.
+- Ciclo Estratégico (CE): homologado em produção pelo responsável em 12/12/2026, com execução real de Observar, Interpretar e Decidir, persistência das saídas, leitura/deliberação e metas aceitas no Planejamento. Não existe disparo automático pós-Ativação nem cron na V2.0.
+- Ciclo Recorrente (CR): monitor mensal automático controlado por `OPERATIONAL_CYCLE_PLAN.md`. A primeira execução diária automática foi concluída em 15/12/2026, sem fontes disponíveis, decisões ou falhas. O fechamento mensal e a Aprendizagem estão implementados, mas ainda dependem de homologação com um ciclo real encerrado.
+- Ciclo Operacional (CO): nome reservado ao futuro fluxo de construção, revisão e correção de pautas, briefings e entregas; não confundir com o CR.
 - O mesmo agente pode atuar em Frontend, Gateway, Analyze e n8n durante a construção da V2, respeitando as instruções de cada repositório.
 
 ## Regras essenciais

@@ -1,29 +1,29 @@
-# Ciclo Operacional V2 — plano executável
+# Ciclo Recorrente V2 — plano executável
 
 **Iniciado:** 2026-12-12  
 **Atualizado:** 2026-12-14
 
-**Estado:** persistência de CO e Aprendizagem aplicada; Gateway e frontend confirmados `Live` no Render em 14/12/2026; workflows OID e Aprendizagem publicados no n8n hospedado. O primeiro CO real foi criado para um cliente ativo, sem filas ou falhas residuais. O Scheduler `hoko-operational-cycle-daily` está `ENABLED` para 00:15 em `America/Sao_Paulo`; a primeira execução diária real ainda precisa ser observada.
+**Estado:** persistência de CR e Aprendizagem aplicada; Gateway e frontend confirmados `Live` no Render em 14/12/2026; workflows OID e Aprendizagem publicados no n8n hospedado. O primeiro CR real foi criado para um cliente ativo. A primeira execução automática ocorreu em 15/12/2026 para a data operacional 14/12, concluindo Observar, Interpretar e Decidir sem fontes, evidências, decisões ou falhas. O Scheduler `hoko-operational-cycle-daily` está `ENABLED` para 00:15 em `America/Sao_Paulo`.
 
 **Controle:** marcar `[x]` somente após entrega e verificação. `schema.sql` deve refletir apenas o catálogo real após migrations executadas.
 
 ## Objetivo já acordado
 
-O Ciclo Operacional (CO) é o monitor contínuo da saúde operacional do cliente, organizado em competências mensais. Ele não se mistura ao Ciclo Estratégico (CE). O CO executa automaticamente seu próprio OID rotineiro — Observar, Interpretar e Decidir — durante o mês, e suas decisões são correções de curto prazo restritas à competência corrente; não atravessam ciclos.
+O Ciclo Recorrente (CR) é o monitor contínuo da saúde do cliente, organizado em competências mensais. Ele não se mistura ao Ciclo Estratégico (CE). O CR executa automaticamente seu próprio OID rotineiro — Observar, Interpretar e Decidir — durante o mês, e suas decisões são correções de curto prazo restritas à competência corrente; não atravessam ciclos.
 
-O CO não planeja pautas, artes, publicações ou campanhas. Essa produção permanece no Kanban e é observada no momento de seus acontecimentos. Metas estratégicas vigentes são contexto, não metas mensais copiadas. Focos operacionais são opcionais e expiram com a competência.
+O CR não planeja pautas, artes, publicações ou campanhas. Essa produção permanece no Kanban e é observada no momento de seus acontecimentos. Metas estratégicas vigentes são contexto, não metas mensais copiadas. Focos recorrentes são opcionais e expiram com a competência. **Ciclo Operacional (CO)** fica reservado ao futuro fluxo de construção e correção de pautas, briefings e entregas, fora desta etapa.
 
-Após o encerramento, o módulo de Aprendizagem consolida o mês em documento durável no RAG. O próximo CO não espera essa geração: se ela falhar, os dados anteriores são preservados para retomada e o monitoramento do novo mês continua. O CE permanece manual.
+Após o encerramento, o módulo de Aprendizagem consolida o mês em documento durável no RAG. O próximo CR não espera essa geração: se ela falhar, os dados anteriores são preservados para retomada e o monitoramento do novo mês continua. O CE permanece manual.
 
 ## Estado atual comprovado
 
-- Frontend: `/ciclos` usa a experiência real e o cliente tipado do CO; os dados demonstrativos foram removidos. A tela depende da publicação do Gateway e da migration.
+- Frontend: `/ciclos` usa a experiência real e o cliente tipado do CR; os dados demonstrativos foram removidos.
 - Gateway e banco: migration aditiva aplicada em 13/12/2026; repositório, rotas públicas, despacho interno e worker durável estão implementados em código.
 - n8n hospedado: `CO-OBS-IA-OBSERVAR`, `CO-INT-IA-INTERPRETAR` e `CO-DEC-IA-DECIDIR` foram importados e publicados com webhooks próprios, protegidos pelo segredo interno compartilhado.
-- Planejamento: já reúne metas vigentes, mas ainda não existe contrato de vínculo ou fotografia dessas metas no CO.
+- Planejamento: já reúne metas vigentes, mas ainda não existe contrato de vínculo ou fotografia dessas metas no CR.
 - Frontend analítico reutilizável: `useDashboardPeriodQueries`, `buildPeriodPayload`, normalizadores, gráficos e endpoints de alcance, impressões, seguidores, tráfego, busca e conteúdos já trabalham por cliente e intervalo.
 - Coleta local encontrada: `platformSyncScheduler` não é cron diário nem fila persistente; ele apenas evita duas sincronizações simultâneas do mesmo cliente/plataforma em memória e hoje é disparado ao conectar recursos.
-- Coordenador reutilizável: a Inteligência Estratégica já implementa execução persistente por cliente, idempotência, etapas OID, lease, retry, retomada, worker serial e contratos n8n. O CO deve adaptar esse padrão, sem reutilizar tabelas ou semântica estratégica.
+- Coordenador reutilizável: a Inteligência Estratégica já implementa execução persistente por cliente, idempotência, etapas OID, lease, retry, retomada, worker serial e contratos n8n. O CR adapta esse padrão, sem reutilizar tabelas ou semântica estratégica.
 
 ## Auditoria AWS de 13/12/2026
 
@@ -32,29 +32,29 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 - A regra clássica `consumo-diario-dados` está ativa com `cron(0 3 * * ? *)`, equivalente a 00:00 em `America/Sao_Paulo` nesta data, e dispara em paralelo `consumo-facebook`, `consumo-instagram`, `consumo-linkedin` e `general-google-analytics`.
 - Cada Lambda consulta `customer_integrations`, percorre todas as integrações conectadas daquela plataforma, coleta o dia UTC anterior e grava uma linha diária por cliente nas tabelas relacionais de métricas.
 - Os últimos logs consultados mostraram execução bem-sucedida, porém zero clientes conectados nas quatro plataformas.
-- `limpeza-mensal-customer` pertence a cobrança/limpeza e não será reutilizada pelo CO.
+- `limpeza-mensal-customer` pertence a cobrança/limpeza e não será reutilizada pelo CR.
 - As Lambdas de coleta são legado técnico: acessam o RDS diretamente, não usam VPC, DLQ ou tracing e contêm configuração sensível dentro dos pacotes. A função do LinkedIn também contém configuração OAuth sensível incorporada. Nenhum valor foi copiado para a documentação.
-- O novo despachante do CO não copiará esse modelo. Será uma Lambda On-Demand mínima, sem acesso direto ao RDS ou n8n, autenticada contra uma rota interna do Gateway; segredos ficarão fora do código e as execuções individuais serão persistidas e retomadas pelo Gateway.
+- O despachante do CR não copia esse modelo. É uma Lambda On-Demand mínima, sem acesso direto ao RDS ou n8n, autenticada contra uma rota interna do Gateway; segredos ficam fora do código e as execuções individuais são persistidas e retomadas pelo Gateway.
 - A infraestrutura SAM de `Hoko-Backend/infra/operational-dispatcher` foi implantada na stack `hoko-operational-dispatcher`: Scheduler com timezone de São Paulo, Lambda arm64 de 128 MB, segredo no Secrets Manager, duas tentativas e DLQ. O agendamento permanece `DISABLED` até a homologação integrada.
 
 ## Decisões aprovadas
 
 - [x] **C01 — responsabilidade:** Admin configura, inicia e encerra; Equipe apenas consulta.
-- [x] **C02 — competência:** existe um CO por cliente e por mês-calendário, sem sobreposição; após a configuração inicial, a transição mensal é automática.
-- [x] **C03 — início enxuto:** criar o primeiro CO já o inicia; não existe rascunho na V2.0.
+- [x] **C02 — competência:** existe um CR por cliente e por mês-calendário, sem sobreposição; após a configuração inicial, a transição mensal é automática.
+- [x] **C03 — início enxuto:** criar o primeiro CR já o inicia; não existe rascunho na V2.0.
 - [x] **C04 — contextos distintos:** OKRs, KPIs e direção estratégica preservam sua validade e alimentam vários ciclos; focos operacionais são opcionais, pertencem ao mês e expiram no encerramento.
-- [x] **C05 — ausência de metas:** o CO acontece mesmo sem meta ou foco vigente, sem bloqueio.
-- [x] **C06 — OID contínuo:** o CO possui várias execuções automáticas de Observar, Interpretar e Decidir durante o mês; uma execução pode não produzir decisão.
-- [x] **C07 — tempo do acontecimento:** produção futura permanece no Kanban; o CO observa criação, aprovação, publicação e resultado nas competências em que esses acontecimentos ocorrem.
-- [x] **C08 — Aprendizagem desacoplada:** o mês encerra e o próximo CO começa mesmo se a Aprendizagem estiver processando ou falhar. Dados intermediários só podem ser limpos após persistência bem-sucedida do documento durável.
+- [x] **C05 — ausência de metas:** o CR acontece mesmo sem meta ou foco vigente, sem bloqueio.
+- [x] **C06 — OID contínuo:** o CR possui várias execuções automáticas de Observar, Interpretar e Decidir durante o mês; uma execução pode não produzir decisão.
+- [x] **C07 — tempo do acontecimento:** produção futura permanece no Kanban; o CR observa criação, aprovação, publicação e resultado nas competências em que esses acontecimentos ocorrem.
+- [x] **C08 — Aprendizagem desacoplada:** o mês encerra e o próximo CR começa mesmo se a Aprendizagem estiver processando ou falhar. Dados intermediários só podem ser limpos após persistência bem-sucedida do documento durável.
 - [x] **C09 — fronteira estratégica:** a Aprendizagem alimenta o CE, mas não o dispara; o CE continua manual na V2.0.
-- [x] **C10 — decisão como atenção:** não existe entidade de alerta, classificação de urgência ou etapa entre Interpretar e Decidir. Se houver decisão, ela recebe destaque no CO e é deliberada em `/decisoes`; observações e interpretações permanecem consultáveis em detalhe.
-- [x] **C11 — visão mensal compacta:** o CO resume todas as plataformas conectadas reutilizando a experiência analítica existente. Comparações são opcionais e, quando usadas, exigem períodos equivalentes e proporcionais; não limitam o trabalho da Observação.
+- [x] **C10 — decisão como atenção:** não existe entidade de alerta, classificação de urgência ou etapa entre Interpretar e Decidir. Se houver decisão, ela recebe destaque no CR e é deliberada em `/decisoes`; observações e interpretações permanecem consultáveis em detalhe.
+- [x] **C11 — visão mensal compacta:** o CR resume todas as plataformas conectadas reutilizando a experiência analítica existente. Comparações são opcionais e, quando usadas, exigem períodos equivalentes e proporcionais; não limitam o trabalho da Observação.
 - [x] **C12 — escopo visual enxuto:** a visão inicial não repete metas estratégicas nem acompanha produção interna da agência. Direção estratégica permanece contexto do OID e aparece apenas quando fundamentar uma decisão.
-- [x] **C13 — acompanhamento consultivo:** observações e interpretações ficam em `Acompanhamento do ciclo`, dentro da experiência do CO e agrupadas por execução/data. Cada detalhe preserva fontes e evidências e encaminha eventual decisão relacionada para `/decisoes`; não existem páginas independentes por etapa.
+- [x] **C13 — acompanhamento consultivo:** observações e interpretações ficam em `Acompanhamento do ciclo`, dentro da experiência do CR e agrupadas por execução/data. Cada detalhe preserva fontes e evidências e encaminha eventual decisão relacionada para `/decisoes`; não existem páginas independentes por etapa.
 - [x] **C14 — cadência e controle:** o OID rotineiro roda automaticamente uma vez ao dia. A interface mostra última atualização e estado; execução adicional arbitrária não é oferecida. O Admin pode tentar novamente somente uma execução que falhou.
 - [x] **C15 — disparo individual:** um EventBridge Scheduler diário aciona uma Lambda On-Demand despachante; o agendamento é global, mas o Gateway cria e processa uma execução idempotente separada para cada cliente elegível. Não criar agenda ou Lambda por cliente e não manter a Lambda aguardando o n8n.
-- [x] **C16 — data operacional e virada:** a coleta das 00:00 busca o dia anterior; o despacho do CO ocorre às 00:15 em `America/Sao_Paulo` e usa o dia anterior como `operational_date`. No dia 1, essa execução ainda pertence ao mês encerrado. O novo mês pode ficar ativo enquanto o anterior permanece em encerramento por falha e aguarda retomada.
+- [x] **C16 — data recorrente e virada:** a coleta das 00:00 busca o dia anterior; o despacho do CR ocorre às 00:15 em `America/Sao_Paulo` e usa o dia anterior como `operational_date`. No dia 1, essa execução ainda pertence ao mês encerrado. O novo mês pode ficar ativo enquanto o anterior permanece em encerramento por falha e aguarda retomada.
 
 ## Estados e invariantes da primeira fatia
 
@@ -127,7 +127,7 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 - [x] Exibir decisões pendentes em destaque e encaminhar a deliberação para `/decisoes`.
 - [x] Disponibilizar observações e interpretações em detalhe secundário, sem criar alertas.
 - [x] Tratar vazio, carregamento, erro e permissão na primeira fatia.
-- [ ] Manter produção de peças fora do CO e encaminhar ao Kanban.
+- [x] Manter produção e correção de peças fora do CR; esse futuro fluxo pertence ao CO.
 
 ### CO4 — inteligência rotineira
 
@@ -136,9 +136,9 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 - [ ] Fechar fontes e critério de frescor/indisponibilidade por plataforma.
 - [x] Definir e implementar rota interna autenticada do despachante e idempotência por cliente, ciclo e data operacional.
 - [x] Construir e publicar no n8n hospedado workflows separados de Observar, Interpretar e Decidir rotineiros.
-- [x] Habilitar o EventBridge Scheduler somente após a criação do primeiro CO real e a conferência de filas limpas.
+- [x] Habilitar o EventBridge Scheduler somente após a criação do primeiro CR real e a conferência de filas limpas.
 - [ ] Persistir saídas e decisões de curto prazo vinculadas ao ciclo.
-- [ ] Impedir que decisões rotineiras atravessem o encerramento do CO.
+- [x] Impedir que decisões recorrentes atravessem o encerramento do CR.
 
 ### CO5 — central de decisões
 

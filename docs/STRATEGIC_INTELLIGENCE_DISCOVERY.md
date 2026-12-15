@@ -7,7 +7,7 @@
 
 ## Objetivo e percurso acordado
 
-O Admin acompanha a inteligência macro do cliente ativo de modo contínuo. Cada execução preserva saídas separadas de **Observar**, **Interpretar** e **Decidir**; nem toda execução gera decisões. Na V2.0, toda execução é iniciada manualmente pelo Admin. Recorrência e uso automático da Aprendizagem de um CO encerrado são evoluções posteriores, não pendências desta versão. O CE não termina automaticamente ao encerrar um CO mensal.
+O Admin acompanha a inteligência macro do cliente ativo de modo contínuo. Cada execução preserva saídas separadas de **Observar**, **Interpretar** e **Decidir**; nem toda execução gera decisões. Na V2.0, toda execução é iniciada manualmente pelo Admin. Recorrência e uso automático da Aprendizagem de um CR encerrado são evoluções posteriores, não pendências desta versão. O CE não termina automaticamente ao encerrar um CR mensal.
 
 - **Início da agência:** percepção de achados relevantes entre clientes; decisões pendentes com maior destaque.
 - **Visão Geral do cliente:** sinal breve de atualização ou atenção.
@@ -15,16 +15,17 @@ O Admin acompanha a inteligência macro do cliente ativo de modo contínuo. Cada
 - **Detalhe:** decisões pendentes primeiro, com acesso a Interpretar e Observar; sem decisão, começa por Observar. Saídas completas consultáveis separadamente.
 - **Decidir:** o Admin edita, aceita ou recusa cada decisão. Original e versão adotada são distinguíveis. Recusa permanece no histórico, fora da direção vigente.
 - **Planejamento Estratégico:** metas vigentes juntas independentemente da origem, OKRs e KPIs preservados. Aceite cria uma meta vigente imediatamente, com validade definida pelo Admin, sem prazo sugerido por IA. Vencimento a torna inativa; aviso antes do prazo e prorrogação manual. A equipe vê a direção aprovada, não as saídas estratégicas.
-- **CO:** mensal, com Aprendizagem durável ao final para alimentar o CE. Não criar lista de todas as saídas rotineiras diárias nesta etapa. Nova direção estratégica orienta trabalho criado depois do aceite; não altera nem sinaliza pautas ou artes já criadas.
+- **CR:** mensal, com Aprendizagem durável ao final para alimentar o CE. Não criar lista de todas as saídas recorrentes diárias nesta etapa. Nova direção estratégica orienta trabalho criado depois do aceite; não altera nem sinaliza pautas ou artes já criadas.
+- **CO:** reservado ao futuro fluxo de construção, revisão e correção de pautas, briefings e entregas.
 
-O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é o nome de trabalho discutido. A jornada real está em `/analises`. O endpoint síncrono `POST /api/analyze` não representa o OIDEA V2 e não possui mais uma tela própria nesta jornada. A Central de Decisões contextual permanece ligada ao CO.
+O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é o nome de trabalho discutido. A jornada real está em `/analises`. O endpoint síncrono `POST /api/analyze` não representa o OIDEA V2 e não possui mais uma tela própria nesta jornada. A Central de Decisões contextual permanece ligada ao CR.
 
 ## Checklist de execução
 
 ### E0 — produto e fronteiras
 
-- [x] Discutir CE contínuo, CO mensal, saídas, deliberação, metas e percurso visual com o responsável.
-- [x] Reconciliar o plano com `PRODUCT_SOURCE_OF_TRUTH.md`: V2.0 manual pelo Admin, sem cron ou gatilho automático pós-Ativação/CO. Nenhuma mudança adicional de produto foi necessária nesta revisão.
+- [x] Discutir CE contínuo, CR mensal, saídas, deliberação, metas e percurso visual com o responsável.
+- [x] Reconciliar o plano com `PRODUCT_SOURCE_OF_TRUTH.md`: V2.0 manual pelo Admin, sem cron ou gatilho automático pós-Ativação/CR. Nenhuma mudança adicional de produto foi necessária nesta revisão.
 - [x] Fechar cadência inicial, fonte mínima, falha parcial e entrada manual: V2.0 somente manual pelo Admin, sem novo gate documental depois de `active`, sem cron e com retomada da etapa falha.
 
 ### E1 — primeira entrega visual, preservando V1
@@ -52,7 +53,7 @@ O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é 
 - [x] Aplicar `migration_strategic_1b_dispatch.sql`: lease, tentativas, retomada e uma execução ativa por cliente; regenerar `schema.sql` e validar claim/conclusão em transação revertida.
 - [x] Implementar leitura paginada e detalhe de execução no Gateway, com `strategic:read`, cliente ativo e escopo de conta/cliente; consulta real a tabela vazia validada.
 - [x] Ler instruções/código reais do Gateway, Analyze e n8n e o `schema.sql` antes de editar esses projetos.
-- [x] Fechar endpoints para iniciar manualmente, listar, detalhar, consultar saídas e deliberar. Não há eventos automáticos de Ativação ou CO na V2.0.
+- [x] Fechar endpoints para iniciar manualmente, listar, detalhar, consultar saídas e deliberar. Não há eventos automáticos de Ativação ou CR na V2.0.
 - [x] Aplicar `migration_strategic_1c_decisions_goals.sql` para decisões, metas estratégicas, prorrogações e fila de publicação; verificar catálogo real e regenerar `schema.sql`.
 - [x] Aplicar `migration_strategic_1d_direction_dispatch.sql` para lease/retry recuperável da publicação; verificar as colunas no catálogo real e regenerar `schema.sql`.
 - [x] Implementar e habilitar localmente o coordenador técnico durável no Gateway, sem n8n/Python expostos ao browser. Ele chama um workflow por etapa, persiste cada saída e retoma falhas. A fila estava vazia e nenhuma execução foi disparada na habilitação.
@@ -74,8 +75,8 @@ O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é 
 
 ### E4 — gatilhos, atenção e metas
 
-- [x] Permitir início exclusivamente manual e idempotente pelo Admin para cliente ativo. Não há enfileiramento pós-Ativação, cron ou disparo por encerramento de CO na V2.0.
-- [x] Manter recorrência e incorporação automática da Aprendizagem do CO fora da V2.0, preservando somente o início manual aprovado.
+- [x] Permitir início exclusivamente manual e idempotente pelo Admin para cliente ativo. Não há enfileiramento pós-Ativação, cron ou disparo por encerramento de CR na V2.0.
+- [x] Manter recorrência e incorporação automática da Aprendizagem do CR fora da V2.0, preservando somente o início manual aprovado.
 - [x] Expor atenção estratégica no Início/Visão Geral apenas a usuários autorizados; endpoint, guard e superfícies foram implantados e aprovados pelo responsável.
 - [x] Persistir decisão original, ajuste, aceite/recusa e autoria; recusa consultável no histórico e controle otimista de versão nas mutações.
 - [x] Aceite cria meta com validade informada pelo Admin, sem alterar OKR/KPI; criação, vencimento na leitura, prorrogação manual e contagem visível até o fim da validade estão implantados e aprovados.
@@ -93,4 +94,4 @@ O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é 
 - Front: `/analises` inicia e consulta execuções reais, lê saídas e decisões, permite aceite/recusa individual ao Admin e preserva original versus conteúdo adotado. As URLs estratégicas antigas apenas redirecionam para essa entrada. O Planejamento reúne metas estratégicas e metas legadas sem fabricar plataforma ou KPI. Início e Visão Geral consomem a atenção estratégica real somente quando o RBAC permite.
 - Gateway: `POST /api/analyze` legado continua síncrono. Início manual, execuções, detalhe, deliberação e metas estratégicas estão escopados por account/customer ativo, com `strategic:read` e `strategic:manage`. A autorização da Ativação não cria execução. O coletor envia ao Observar materiais processados, direção/metas, disponibilidade das integrações e métricas persistidas agregadas por plataforma, sem consumir APIs externas durante a execução. A publicação da direção possui fila, lease, retry e worker serial. A execução funcional em produção foi homologada em 12/12/2026.
 - Analyze: `/analyze/` retorna um único resultado e a recuperação interna de chunks permanece disponível. n8n: Observar, Interpretar, Decidir e Publicar Direção estão publicados como workflows independentes com webhook interno autenticado. O motor foi migrado para uma EC2 em `us-east-1`, usa n8n 2.40.5 e Caddy 2.10.2 e responde `200` em `https://n8n.hokoainalytics.com/healthz`. Banco: migrations 1A–1E aplicadas e `schema.sql` regenerado do catálogo real.
-- A Aprendizagem do CO e o gate de qualidade do Kanban são entregas próprias. A direção estratégica e a validade da meta entram nelas por contratos, não por inferência de interface.
+- A Aprendizagem do CR e o gate de qualidade do Kanban são entregas próprias. A direção estratégica e a validade da meta entram nelas por contratos, não por inferência de interface.

@@ -7,7 +7,7 @@
 | 0 — Ativação | Implementada; homologação humana pendente | Cliente em preparação com materiais, mínimos, avaliação, autorização e exclusão controlada | `ACTIVATION_CROSS_STACK_PLAN.md` |
 | 1 — Inteligência estratégica | Em construção | Persistência, leitura, workflows por etapa e deliberação implantados; início e primeira execução integrada pendentes | `STRATEGIC_INTELLIGENCE_DISCOVERY.md` |
 | 2 — Planejamento estratégico | Integração inicial | Metas estratégicas aceitas já aparecem com metas legadas; publicação RAG, avisos e leitura para Equipe pendentes | `STRATEGIC_INTELLIGENCE_DISCOVERY.md` |
-| 3 — Ciclo operacional | Não iniciada | Criação manual com período/objetivos; decisões rotineiras não atravessam ciclos | `IMPLEMENTATION_PLAN.md` |
+| 3 — Ciclo recorrente | Em homologação | Monitor mensal automático; decisões recorrentes não atravessam ciclos; primeira execução vazia concluída | `OPERATIONAL_CYCLE_PLAN.md` |
 | 4 — Qualidade da entrega | Não iniciada | Verificação contextual na passagem de um card ao próximo responsável | `IMPLEMENTATION_PLAN.md` |
 | 5 — Aprendizagem e histórico | Não iniciada | Avaliação de ciclo com evidências e limites, sem causalidade presumida | `IMPLEMENTATION_PLAN.md` |
 

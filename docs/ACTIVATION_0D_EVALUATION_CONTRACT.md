@@ -10,7 +10,7 @@
 - O parecer pode ser `blocked`, `ready_with_limitations` ou `ready`; nenhum deles altera o cliente automaticamente.
 - Somente a ação humana autenticada de autorização muda `customer.status` de `activating` para `active`.
 - O Admin pode autorizar mesmo com limitações ou complementos recomendados, sem justificar a decisão.
-- Autorizar libera o cliente para a inteligência estratégica, mas não cria análise nem ciclo operacional automaticamente.
+- Autorizar libera o cliente para a inteligência estratégica, mas não cria análise nem ciclo recorrente automaticamente.
 
 ## Contrato HTTP do Gateway
 
@@ -55,7 +55,7 @@ O browser não recebe URLs nem segredos do n8n. O Gateway dispara o processament
 - Persiste autor, data e se a autorização assumiu limitações.
 - Muda o cliente para `active` na mesma transação.
 - Não recebe nem persiste justificativa.
-- Não dispara ciclo operacional ou análise estratégica.
+- Não dispara ciclo recorrente ou análise estratégica.
 
 ## Persistência
 

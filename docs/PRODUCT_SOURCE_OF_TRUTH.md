@@ -73,7 +73,7 @@ Inteligência & Estratégia
   Planejamento Estratégico
 
 Operação
-  Ciclos Operacionais
+  Ciclos Recorrentes
   Central de Decisões
   Kanban
 
@@ -111,7 +111,7 @@ A IA pode organizar entradas, classificar conteúdo e sinalizar lacunas, mas a a
 
 Papéis funcionais do cliente e do contrato — como decisor, ponto focal, aprovador e responsável — não equivalem automaticamente aos papéis de acesso `Admin` e `Equipe` do SaaS. Permissões da plataforma continuam determinadas pelo RBAC do backend.
 
-A Ativação completa não se repete a cada ciclo operacional. Sua conclusão preserva objetivos iniciais vigentes e torna o cliente apto à inteligência estratégica, reaproveitando o contexto informado. Na V2.0, ativar o cliente **não dispara automaticamente** uma execução estratégica: o Admin inicia a primeira execução quando considerar o cliente pronto. Propostas estratégicas posteriores são complementares e dependem de deliberação humana; a conclusão da Ativação não cria automaticamente um ciclo operacional.
+A Ativação completa não se repete a cada ciclo recorrente. Sua conclusão preserva objetivos iniciais vigentes e torna o cliente apto à inteligência estratégica, reaproveitando o contexto informado. Na V2.0, ativar o cliente **não dispara automaticamente** uma execução estratégica: o Admin inicia a primeira execução quando considerar o cliente pronto. Propostas estratégicas posteriores são complementares e dependem de deliberação humana; a conclusão da Ativação não cria automaticamente um ciclo recorrente.
 
 ### Equipe
 
@@ -133,7 +133,7 @@ Mostra dados, sinais e andamento pertinentes ao cliente selecionado. Não repres
 
 ### Análises Estratégicas
 
-Inicia e consulta inteligência estratégica de horizonte macro, independente do calendário de ciclos operacionais. Na V2.0, somente o Admin inicia ou atualiza manualmente a inteligência, consulta as saídas de Observar/Interpretar/Decidir e delibera decisões. A ação não possui formulário de escopo: a execução usa todo o contexto autorizado disponível naquele momento. O fluxo é assíncrono, idempotente, não permite duas execuções simultâneas para o mesmo cliente e preserva saídas consultáveis e suas evidências. Não existe cron ou disparo automático ao ativar o cliente ou encerrar o ciclo operacional nesta versão.
+Inicia e consulta o Ciclo Estratégico (CE) de horizonte macro, independente do calendário de ciclos recorrentes. Na V2.0, somente o Admin inicia ou atualiza manualmente a inteligência, consulta as saídas de Observar/Interpretar/Decidir e delibera decisões. A ação não possui formulário de escopo: a execução usa todo o contexto autorizado disponível naquele momento. O fluxo é assíncrono, idempotente, não permite duas execuções simultâneas para o mesmo cliente e preserva saídas consultáveis e suas evidências. Não existe cron ou disparo automático ao ativar o cliente ou encerrar o ciclo recorrente nesta versão.
 
 A rota contextual `/analises`, acessível pelo menu, é a única entrada da experiência estratégica real. Demonstrações, cenários simulados e a tela pontual legada não fazem parte dessa jornada; URLs antigas apenas encaminham para a experiência vigente.
 
@@ -141,21 +141,21 @@ A rota contextual `/analises`, acessível pelo menu, é a única entrada da expe
 
 Mantém objetivos vigentes, OKRs/KRs e direcionamentos estratégicos aprovados. Admin e Equipe podem consultar a direção já aprovada necessária à operação; somente o Admin acessa as saídas estratégicas privadas, delibera decisões, prorroga ou gerencia essa direção. Propostas ainda não deliberadas não se tornam objetivos automaticamente.
 
-### Ciclos Operacionais
+### Ciclos Recorrentes
 
-É o monitor contínuo da saúde operacional do cliente, organizado em competências mensais. Após a configuração inicial, cada cliente ativo possui um ciclo mensal vigente e a sucessão dos meses é automática, sem sobreposição. O ciclo executa seu próprio OID rotineiro — Observar, Interpretar e Decidir — automaticamente uma vez ao dia, podendo produzir zero ou mais decisões pontuais de curto prazo. Admin cria/configura, inicia e encerra; Equipe apenas consulta. A interface permite retomar uma execução que falhou, mas não oferece disparos adicionais arbitrários durante o dia.
+O Ciclo Recorrente (CR) é o monitor contínuo da saúde do cliente, organizado em competências mensais. Após a configuração inicial, cada cliente ativo possui um ciclo mensal vigente e a sucessão dos meses é automática, sem sobreposição. O ciclo executa seu próprio OID recorrente — Observar, Interpretar e Decidir — automaticamente uma vez ao dia, podendo produzir zero ou mais decisões pontuais de curto prazo. Admin cria/configura, inicia e encerra; Equipe apenas consulta. A interface permite retomar uma execução que falhou, mas não oferece disparos adicionais arbitrários durante o dia.
 
 Observações e interpretações completas ficam disponíveis de forma secundária em `Acompanhamento do ciclo`, agrupadas por execução e data, com suas fontes e evidências. Não existem páginas independentes para cada etapa. Se uma execução produzir decisão, o detalhe encaminha para a Central de Decisões.
 
-O CO observa acontecimentos no momento em que ocorrem. Uma pauta produzida em dezembro para publicação em fevereiro pode ser contexto de dezembro como produção realizada, enquanto seus resultados entram no ciclo de fevereiro. Produção, pautas, artes, publicações e campanhas continuam pertencendo ao Kanban; a futura assistência de construção consumirá o contexto do CO e do CE, mas está fora desta entrega.
+O CR observa acontecimentos no momento em que ocorrem. Uma pauta produzida em dezembro para publicação em fevereiro pode ser contexto de dezembro como produção realizada, enquanto seus resultados entram no ciclo de fevereiro. Produção, pautas, artes, publicações e campanhas continuam pertencendo ao Kanban. **Ciclo Operacional (CO)** fica reservado ao futuro fluxo de construção, revisão e correção de pautas, briefings e entregas; esse fluxo poderá consumir o contexto do CR e do CE, mas está fora desta entrega.
 
-Direção estratégica, OKRs e KPIs vigentes alimentam o CO como contexto e preservam sua própria validade. Focos operacionais mensais são opcionais, pertencem somente à competência corrente e expiram com ela. A ausência de meta ou foco não bloqueia o ciclo.
+Direção estratégica, OKRs e KPIs vigentes alimentam o CR como contexto e preservam sua própria validade. Focos recorrentes mensais são opcionais, pertencem somente à competência corrente e expiram com ela. A ausência de meta ou foco não bloqueia o ciclo.
 
 ### Central de Decisões
 
 Responde, dentro do cliente selecionado: **“O que precisa de atenção e deliberação neste cliente?”**
 
-Reúne decisões pontuais do ciclo, seus fundamentos, vigência e deliberação humana. Na V2.0 não existe entidade de alerta nem classificação separada de urgência: se o OID produz uma decisão, ela já recebe atenção visual. Decisões rotineiras pedem correções rápidas e **não atravessam ciclos**; direcionamentos estratégicos aprovados, como OKRs/KPIs, podem permanecer vigentes por mais de um ciclo. Não é lista genérica de tarefas administrativas, não substitui o Kanban e não se confunde com a verificação de qualidade de um card. O CO apresenta uma prévia das decisões pendentes e encaminha para esta central contextual, onde ocorre a deliberação.
+Reúne decisões pontuais do CR, seus fundamentos, vigência e deliberação humana. Na V2.0 não existe entidade de alerta nem classificação separada de urgência: se o OID produz uma decisão, ela já recebe atenção visual. Decisões recorrentes pedem correções rápidas e **não atravessam ciclos**; direcionamentos estratégicos aprovados, como OKRs/KPIs, podem permanecer vigentes por mais de um ciclo. Não é lista genérica de tarefas administrativas, não substitui o Kanban e não se confunde com a verificação de qualidade de um card. O CR apresenta uma prévia das decisões pendentes e encaminha para esta central contextual, onde ocorre a deliberação.
 
 ### Kanban
 
@@ -163,20 +163,20 @@ Reúne decisões pontuais do ciclo, seus fundamentos, vigência e deliberação 
 
 ### Aprendizagem & Histórico
 
-É um módulo posterior ao encerramento do CO. Consolida cada competência encerrada, suas evidências, resultados, deliberações aceitas pertinentes e limites de inferência em um documento durável armazenado no RAG. Não afirma causalidade apenas por correlação temporal e não mantém decisões rotineiras antigas como pendências vigentes.
+É um módulo posterior ao encerramento do CR. Consolida cada competência encerrada, suas evidências, resultados, deliberações aceitas pertinentes e limites de inferência em um documento durável armazenado no RAG. Não afirma causalidade apenas por correlação temporal e não mantém decisões recorrentes antigas como pendências vigentes.
 
-O encerramento mensal não depende do sucesso imediato da Aprendizagem: o próximo CO pode começar enquanto a competência anterior está com Aprendizagem `processando` ou `falhou`. Em caso de falha, os dados intermediários permanecem disponíveis para retomada. Somente após a Aprendizagem ser concluída e persistida com sucesso as saídas intermediárias descartáveis podem ser limpas; permanecem o registro resumido do ciclo, a Aprendizagem e as decisões que exigem rastreabilidade. A Aprendizagem alimenta futuras execuções estratégicas, que continuam manuais na V2.0.
+O encerramento mensal não depende do sucesso imediato da Aprendizagem: o próximo CR pode começar enquanto a competência anterior está com Aprendizagem `processando` ou `falhou`. Em caso de falha, os dados intermediários permanecem disponíveis para retomada. Somente após a Aprendizagem ser concluída e persistida com sucesso as saídas intermediárias descartáveis podem ser limpas; permanecem o registro resumido do ciclo, a Aprendizagem e as decisões que exigem rastreabilidade. A Aprendizagem alimenta futuras execuções estratégicas, que continuam manuais na V2.0.
 
 ## 6. Limites de produto aprovados para a V2.0
 
-- O primeiro ciclo operacional não depende de nova aprovação do cliente final sobre propostas estratégicas; eventual gate em revisões estratégicas posteriores exige desenho próprio.
+- O primeiro ciclo recorrente não depende de nova aprovação do cliente final sobre propostas estratégicas; eventual gate em revisões estratégicas posteriores exige desenho próprio.
 - Não há links externos ou públicos de compartilhamento.
 - A organização atual de Clientes & Integrações e Equipe permanece nesta versão. Uma reorganização estrutural dessas áreas será discutida como UX/UI da V2.1.
 - Não há produção autônoma por agentes, criação automática de tarefas no Kanban a partir de OKRs ou escopo avançado de produção criativa por agentes.
 - Decisões pendentes devem ser perceptíveis sem modal obrigatório nem bloqueio do trabalho. Observações e interpretações não criam alertas por conta própria.
 - A inteligência estratégica não recebe período ou frequência fixa obrigatória.
-- Na V2.0, toda execução estratégica é iniciada manualmente pelo Admin. Automação por cron, conclusão da Ativação ou encerramento do ciclo operacional fica para evolução posterior.
-- O OID rotineiro do CO e a transição mensal são automáticos. Essa automação operacional não inicia automaticamente o CE, que permanece sob ação manual do Admin.
+- Na V2.0, toda execução estratégica é iniciada manualmente pelo Admin. Automação por cron, conclusão da Ativação ou encerramento do ciclo recorrente fica para evolução posterior.
+- O OID recorrente do CR e a transição mensal são automáticos. Essa automação recorrente não inicia automaticamente o CE, que permanece sob ação manual do Admin.
 - Integrações Trello e Google Workspace ficam fora da V2.0.
 - Para propostas rotineiras, os estados conceituais são **pendente**, **aceita** e **expirada**; descartar remove a proposta sem armazenar um estado/histórico de descarte. O contrato de persistência e os nomes técnicos serão definidos com o Gateway antes da integração.
 
@@ -207,7 +207,7 @@ Prioridades futuras relacionadas a esta navegação:
 
 - resumo transversal de saúde e atenção para o Início;
 - visão contextual do cliente;
-- ciclos operacionais;
+- ciclos recorrentes;
 - propostas e deliberações por cliente/ciclo;
 - avaliação e histórico de ciclos.
 

@@ -563,7 +563,7 @@ function ActivationEvaluationPanel({ customerId }: { customerId: string }) {
           <DialogHeader>
             <DialogTitle>Autorizar este cliente?</DialogTitle>
             <DialogDescription>
-              O cliente passará a ficar ativo e poderá iniciar a inteligência estratégica. Essa ação não cria ciclo operacional automaticamente.
+              O cliente passará a ficar ativo e poderá iniciar a inteligência estratégica. Essa ação não cria ciclo recorrente automaticamente.
               {latest?.gate_status !== "ready" ? " As limitações apontadas no parecer serão assumidas pelo Admin." : ""}
             </DialogDescription>
           </DialogHeader>

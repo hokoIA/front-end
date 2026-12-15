@@ -69,13 +69,15 @@ Nomes/paths provisórios; podem mudar depois da revisão conjunta.
 - `POST /internal/v2/operational-cycles/dispatch-daily` — rota interna autenticada para o despachante AWS; recebe `operational_date` e `current_competence` e não fica disponível ao browser.
 - `GET /api/v2/customers/:id_customer/operational-cycles/learnings` e `GET .../learnings/:id_learning` — histórico e documento estruturado da Aprendizagem, escopados por tenant e protegidos por `operational:read`.
 
-### Ciclo Operacional — estado em 13/12/2026
+### Ciclo Recorrente — estado em 15/12/2026
 
 A migration `migration_operational_2a_cycles.sql` foi aplicada no RDS e o `schema.sql` foi regenerado do catálogo real. O catálogo contém `operational_cycle`, `operational_execution`, `operational_stage_output` e `operational_decision`, além das permissões `operational:read` e `operational:manage`. Nenhum ciclo ou execução artificial foi criado durante a migration.
 
-O Gateway possui coordenador durável separado do estratégico, com lease, retry, retomada e persistência por etapa. O n8n hospedado possui três workflows publicados e independentes nos caminhos `operational/observe`, `operational/interpret` e `operational/decide`. A stack AWS do despachante está implantada e seu Scheduler foi habilitado em 14/12/2026 para 00:15 em `America/Sao_Paulo`, após a criação do primeiro CO real e a conferência de filas limpas. A primeira execução diária real ainda precisa ser observada.
+O Gateway possui coordenador durável separado do estratégico, com lease, retry, retomada e persistência por etapa. O n8n hospedado possui três workflows publicados e independentes nos caminhos `operational/observe`, `operational/interpret` e `operational/decide`. A stack AWS do despachante está implantada e seu Scheduler foi habilitado em 14/12/2026 para 00:15 em `America/Sao_Paulo`, após a criação do primeiro CR real e a conferência de filas limpas. A primeira execução automática ocorreu em 15/12/2026 para a data recorrente 14/12: uma execução foi criada e concluída, sem fontes, evidências, decisões ou falhas. Isso comprova agendamento, despacho, idempotência e persistência do caminho vazio; o caminho com dados e modelos ainda depende de fontes conectadas.
 
-A migration 2B criou `operational_learning`, uma Aprendizagem única por ciclo, com fila, lease, retry, documento estruturado, evidências e confirmação de publicação. O fechamento apenas enfileira a geração e não bloqueia o novo ciclo. `CO-APR-IA-APRENDER` está publicado no n8n hospedado, usa ID vetorial determinístico `operational_learning_<id_cycle>` no namespace do cliente e seu webhook foi confirmado como registrado e protegido em 14/12/2026. A primeira geração com ciclo real permanece pendente.
+A migration 2B criou `operational_learning`, uma Aprendizagem única por ciclo, com fila, lease, retry, documento estruturado, evidências e confirmação de publicação. O fechamento apenas enfileira a geração e não bloqueia o novo ciclo. O workflow de Aprendizagem está publicado no n8n hospedado, usa ID vetorial determinístico `operational_learning_<id_cycle>` no namespace do cliente e seu webhook foi confirmado como registrado e protegido em 14/12/2026. A primeira geração com ciclo real encerrado permanece pendente.
+
+Os nomes técnicos existentes (`operational_*`, `/operational/*`, `CO-*` nos artefatos implantados) permanecem temporariamente por compatibilidade e não alteram a nomenclatura de produto: CE é estratégico, CR é o monitor mensal atual e CO fica reservado ao futuro fluxo de pautas, briefings e entregas.
 - `GET /api/v2/cycles/:id/decisions`; mutações de aceite e descarte a definir — propostas rotineiras limitadas ao ciclo. Na V2.0, o descarte remove a proposta sem histórico persistido; o contrato final não está definido.
 - `POST /api/v2/kanban/cards/:id/quality-check` — avaliação por entrega antes da mudança de estágio.
 - `GET /api/v2/cycles/:id/evaluation` — aprendizagem/diagnóstico final.
@@ -130,7 +132,7 @@ A tabela `goals` continua exigindo `platform_name`, `tipo_meta` e ao menos um KP
 
 O motor estratégico possui **um workflow por etapa**. Os três workflows estão publicados com webhooks internos autenticados e continuam invocáveis como subworkflows. O Gateway possui clientes e contratos separados para as três chamadas, coleta fontes autorizadas, persiste cada etapa e retoma a etapa pendente. O coordenador foi habilitado somente no ambiente local após confirmar a fila vazia; nenhuma execução foi disparada nesta entrega. O protótipo arquivado permanece somente como registro histórico.
 
-A conclusão da Ativação somente promove o cliente para `active` e libera a ação de início estratégico. Na V2.0 não existe enfileiramento automático na autorização, backfill para clientes legados, cron ou disparo automático ao encerrar CO. O Admin inicia a execução manualmente, e o motor trabalha com o contexto autorizado disponível naquele momento sem aplicar outro gate documental. A primeira execução real ainda não ocorreu.
+A conclusão da Ativação somente promove o cliente para `active` e libera a ação de início estratégico. Na V2.0 não existe enfileiramento automático na autorização, backfill para clientes legados, cron estratégico ou disparo automático ao encerrar CR. O Admin inicia a execução manualmente, e o motor trabalha com o contexto autorizado disponível naquele momento sem aplicar outro gate documental.
 
 **OBS local verificado e alinhado:** `OBS-IA-OBSERVAR | Observação de Fonte` recebe `{id_cliente,id_execucao,id_observacao,fonte:{id_fonte,nome,tipo,periodo},itens:[{referencia,conteudo}]}`; exige identidade, fonte e ao menos um item. Emite os mesmos IDs, `tipo_resultado:'observacoes'`, fonte e observações rastreáveis. O node de organização rejeita referências fora dos itens enviados. Uma chamada observa **uma fonte**, não o cliente inteiro; o Gateway agrega as saídas por execução antes de Interpretar.
 
@@ -146,7 +148,7 @@ A conclusão da Ativação somente promove o cliente para `active` e libera a a�
 
 | Capacidade proposta | Contrato a fechar antes de implementar |
 |---|---|
-| Início manual | **Implantado:** POST autenticado por Admin para cliente ativo, chave idempotente e resposta rápida com ID/estado, sem esperar LLM. Na V2.0 este é o único gatilho; Ativação, cron e CO encerrado não iniciam automaticamente. |
+| Início manual | **Implantado:** POST autenticado por Admin para cliente ativo, chave idempotente e resposta rápida com ID/estado, sem esperar LLM. Na V2.0 este é o único gatilho; Ativação, cron e CR encerrado não iniciam automaticamente. |
 | Lista e detalhe | GET escopado por account/customer, ordenado por execução. Cada registro informa motivo do disparo, horário, estado geral e estados de Observar/Interpretar/Decidir. Uma execução concluída pode ter zero decisões. |
 | Saídas | Observar e Interpretar preservados integralmente com referências e limitações; Decidir preserva itens individuais com vínculo aos fundamentos. A prévia na UI usa trechos dessas saídas existentes, não síntese gerada por outro agente. |
 | Deliberação | Admin edita e aceita/recusa cada item separadamente. Aceite exige validade da meta informada pelo Admin e cria meta vigente; recusa permanece no histórico. Cada mutação precisa de versão/controle de concorrência e autoria. |
