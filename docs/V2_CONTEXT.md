@@ -18,11 +18,11 @@ O método não deve virar obrigatoriamente cinco telas no menu. **Separar artefa
 
 ## 3. Ciclos e contextos de inteligência
 
-### Ciclo Estratégico — CE (macro, independente do calendário recorrente)
+### Ciclo Estratégico — CE (macro, independente do calendário rotineiro)
 
-Execução OIDEA disponível depois da Ativação e iniciada manualmente pelo Admin quando necessária, sem período estratégico fixo; pode durar horas ou dias. Na V2.0 não há cron nem disparo automático após Ativação ou encerramento do CR. A execução usa todo o contexto autorizado disponível, sem novo formulário de escopo ou gate documental. Observação, Interpretação e Decisões geram **saídas independentes consultáveis**. O formato da avaliação integrada será discutido após testes iniciais de produção interna da agência, com saídas reais. Decisões estratégicas sugeridas podem complementar ou revisar objetivos iniciais. A agência pode editar e aceitar/recusar propostas. Objetivos aprovados permanecem vigentes entre vários ciclos recorrentes; podem usar SMART + OKRs, até três KRs, responsáveis, prazos e custos quando aplicáveis. Não exigir aceite das propostas novas para preservar objetivos já definidos na Ativação.
+Execução OIDEA disponível depois da Ativação e iniciada manualmente pelo Admin quando necessária, sem período estratégico fixo; pode durar horas ou dias. Na V2.0 não há cron nem disparo automático após Ativação ou encerramento do CR. A execução usa todo o contexto autorizado disponível, sem novo formulário de escopo ou gate documental. Observação, Interpretação e Decisões geram **saídas independentes consultáveis**. O formato da avaliação integrada será discutido após testes iniciais de produção interna da agência, com saídas reais. Decisões estratégicas sugeridas podem complementar ou revisar objetivos iniciais. A agência pode editar e aceitar/recusar propostas. Objetivos aprovados permanecem vigentes entre vários ciclos rotineiros; podem usar SMART + OKRs, até três KRs, responsáveis, prazos e custos quando aplicáveis. Não exigir aceite das propostas novas para preservar objetivos já definidos na Ativação.
 
-### Ciclo Recorrente — CR (monitoramento mensal)
+### Ciclo Rotineiro — CR (monitoramento mensal)
 
 O Admin configura e inicia manualmente o primeiro CR do cliente; depois disso, competências mensais avançam automaticamente e sem sobreposição. **Não obrigar metas, quantidade de posts, pautas ou campanhas.** O planejamento de entregas ocorre no Kanban. O ciclo considera fontes autorizadas, dados das plataformas, regras e contexto pertinente quando disponíveis.
 
@@ -30,7 +30,7 @@ Observação e interpretação rotineiras podem ser diárias sem gerar uma decis
 
 ### Ciclo Operacional — CO (evolução futura)
 
-Nome reservado ao futuro fluxo de construção, revisão e correção de pautas, briefings e entregas. O CO poderá consumir contexto do CE e do CR, mas não faz parte do monitoramento mensal recorrente já implementado.
+Nome reservado ao futuro fluxo de construção, revisão e correção de pautas, briefings e entregas. O CO poderá consumir contexto do CE e do CR, mas não faz parte do monitoramento mensal rotineiro já implementado.
 
 ### Verificação de qualidade da entrega (dentro do Kanban)
 
@@ -40,8 +40,8 @@ Pauta, arte, legenda e outras entregas passam por verificação **contextual ant
 
 1. Agência cria/seleciona cliente e conclui **Ativação** (briefing, documentos críticos, governança, responsáveis, objetivos iniciais, integrações), com gate de prontidão.
 2. Ativação concluída disponibiliza a ação manual para iniciar o **OIDEA estratégico inicial**, aproveitando tudo o que já foi informado (sem repetir onboarding ou aplicar um segundo gate documental). Objetivos iniciais continuam válidos; propostas estratégicas são um adicional sujeito a deliberação.
-3. Admin configura/inicia o primeiro ciclo recorrente; depois disso, competências mensais sem sobreposição avançam automaticamente para manter o monitoramento contínuo.
-4. Agência executa o Kanban, com gate de qualidade nas transições; o OID recorrente executa automaticamente durante o mês e acompanha acontecimentos, resultados e sinais do período. Produção futura permanece no Kanban e entra no CR conforme o momento do acontecimento observado.
+3. Admin configura/inicia o primeiro ciclo rotineiro; depois disso, competências mensais sem sobreposição avançam automaticamente para manter o monitoramento contínuo.
+4. Agência executa o Kanban, com gate de qualidade nas transições; o OID rotineiro executa automaticamente durante o mês e acompanha acontecimentos, resultados e sinais do período. Produção futura permanece no Kanban e entra no CR conforme o momento do acontecimento observado.
 5. Situações relevantes aparecem no **Início transversal da agência**, e o profissional abre a Central de Decisões ou o ciclo do cliente para consultar fundamentos e deliberar. Nenhuma notificação deve bloquear o trabalho normal.
 6. O encerramento mensal dispara a **Aprendizagem** como módulo posterior, consolidando evidências, entregas, métricas, deliberações pertinentes e limites de evidência. Falha nessa geração não bloqueia o início do mês seguinte e preserva os dados para retomada.
 7. A Aprendizagem concluída é armazenada como documento durável no RAG e pode alimentar o próximo CE, **sem obrigar rodar automaticamente uma execução estratégica em todo encerramento**.
@@ -54,7 +54,7 @@ Pauta, arte, legenda e outras entregas passam por verificação **contextual ant
 - **Base de contexto / cliente:** documentos, regras, referências, validade e governança do cliente selecionado.
 - **Análises estratégicas:** executar/acompanhar OIDEA assíncrono e consultar saídas independentes e relatório integrado.
 - **Planejamento estratégico:** objetivos de Ativação e diretrizes aceitas da IA, metas/KRs editáveis e histórico de decisões.
-- **Ciclos recorrentes:** configurar e acompanhar competências mensais e seu OID recorrente automático; metas estratégicas são contexto e focos mensais opcionais expiram no encerramento.
+- **Ciclos rotineiros:** configurar e acompanhar competências mensais e seu OID rotineiro automático; metas estratégicas são contexto e focos mensais opcionais expiram no encerramento.
 - **Central de decisões / cliente:** propostas pontuais do ciclo, fundamentos, vigência e deliberação contextual.
 - **Kanban:** produção, responsáveis, movimentação, revisão de qualidade no próprio card.
 - **Aprendizagem / cliente:** avaliação consolidada e histórico de ciclos encerrados.

@@ -24,7 +24,7 @@
 4. O Admin pode indicar manualmente que um mínimo foi atendido, sempre vinculado a material processado. A interface distingue cobertura automática de indicação manual; a avaliação geral confere ambas.
 5. Quando **todos os mínimos vigentes** estão cobertos por materiais processados ou indicação manual válida, o Gateway libera a solicitação da avaliação geral. Integrações OAuth e atribuição de equipe não são bloqueios universais nessa transição.
 6. O Gateway inicia execução assíncrona. A avaliação usa `ATV-IA-DOCUMENTOS` para possíveis exigências extras e `ATV-CTL-ATIVACAO` para parecer. Ordem técnica interna pode ser ajustada, mas o Gateway recebe um resultado consolidado com evidências, limitações e solicitações. O Admin pode complementar e repetir a avaliação.
-7. O Admin autoriza o cliente, inclusive quando decide assumir limitações apontadas pela IA, sem justificativa obrigatória. Só essa ação autenticada do Gateway transforma o cliente em `active`. A primeira análise estratégica fica disponível; nenhum ciclo recorrente nasce automaticamente.
+7. O Admin autoriza o cliente, inclusive quando decide assumir limitações apontadas pela IA, sem justificativa obrigatória. Só essa ação autenticada do Gateway transforma o cliente em `active`. A primeira análise estratégica fica disponível; nenhum ciclo rotineiro nasce automaticamente.
 
 ## Envelope interno mínimo assumido
 

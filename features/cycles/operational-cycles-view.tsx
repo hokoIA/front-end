@@ -163,14 +163,14 @@ export function OperationalCyclesView() {
   const posts = metrics.snapshot?.postsMeta.summary?.amountContents ?? metrics.snapshot?.posts.length;
 
   if (!isReady || isLoadingCustomers) {
-    return <ContextPageLoadingState title="Ciclos Recorrentes" description="Acompanhe a saúde recorrente mensal do cliente." />;
+    return <ContextPageLoadingState title="Ciclos Rotineiros" description="Acompanhe a saúde rotineira mensal do cliente." />;
   }
   if (!selected || !customerId) {
-    return <div className="hk-page space-y-5 py-7"><PageHeader title="Ciclos Recorrentes" description="Acompanhe a saúde recorrente mensal do cliente." /><CustomerContextEmptyState area="os Ciclos Recorrentes" /></div>;
+    return <div className="hk-page space-y-5 py-7"><PageHeader title="Ciclos Rotineiros" description="Acompanhe a saúde rotineira mensal do cliente." /><CustomerContextEmptyState area="os Ciclos Rotineiros" /></div>;
   }
 
   const start = () => startMutation.mutate(undefined, {
-    onSuccess: () => toast.success("Ciclo recorrente iniciado."),
+    onSuccess: () => toast.success("Ciclo rotineiro iniciado."),
     onError: (error) => toast.error(error instanceof Error ? error.message : "Não foi possível iniciar o ciclo."),
   });
 
@@ -178,13 +178,13 @@ export function OperationalCyclesView() {
     <div className="hk-page space-y-6 pb-16 pt-4">
       <PageHeader
         eyebrow={selected.name}
-        title="Ciclo Recorrente"
+        title="Ciclo Rotineiro"
         description="Saúde mensal do cliente, atualizada automaticamente pelo processo diário de observar, interpretar e decidir."
         actions={!current && canManage && !currentQuery.isPending ? <Button onClick={start} disabled={startMutation.isPending}>{startMutation.isPending ? "Iniciando..." : "Iniciar ciclo"}</Button> : undefined}
       />
 
       {currentQuery.isPending ? <Card className="p-5"><div className="hk-skeleton h-24 rounded-lg" /></Card> : null}
-      {currentQuery.isError ? <Card className="border-hk-warning/30 p-5"><p className="font-semibold text-hk-deep">Não foi possível consultar o ciclo recorrente.</p><Button className="mt-4" variant="outline" onClick={() => currentQuery.refetch()}>Tentar novamente</Button></Card> : null}
+      {currentQuery.isError ? <Card className="border-hk-warning/30 p-5"><p className="font-semibold text-hk-deep">Não foi possível consultar o ciclo rotineiro.</p><Button className="mt-4" variant="outline" onClick={() => currentQuery.refetch()}>Tentar novamente</Button></Card> : null}
       {!currentQuery.isPending && !currentQuery.isError && !current ? (
         <Card className="p-6"><h2 className="text-base font-semibold text-hk-deep">Monitoramento ainda não iniciado</h2><p className="mt-2 max-w-2xl text-sm text-hk-muted">{canManage ? "Inicie o primeiro ciclo deste cliente. A partir daí, as competências mensais e as execuções diárias serão criadas automaticamente." : "O primeiro ciclo ainda precisa ser iniciado por um Admin."}</p></Card>
       ) : null}

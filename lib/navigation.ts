@@ -68,7 +68,7 @@ export const CUSTOMER_NAV_SECTIONS: NavSection[] = [
   {
     title: "Operação",
     items: [
-      { href: "/ciclos", label: "Ciclos Recorrentes", icon: CalendarRange },
+      { href: "/ciclos", label: "Ciclos Rotineiros", icon: CalendarRange },
       { href: "/decisoes", label: "Central de Decisões", icon: ListChecks },
       { href: "/kanban", label: "Kanban", icon: Columns3 },
     ],

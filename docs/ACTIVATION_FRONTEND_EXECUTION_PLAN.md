@@ -64,4 +64,4 @@ Não usar porcentagem inventada, timer simulando processamento ou confirmação 
 
 ## Fora deste fluxo
 
-Inteligência estratégica, ciclo recorrente, futuro ciclo operacional, produção no Kanban, configuração de equipe como bloqueio, links públicos e pausa/retenção de Ativação não fazem parte desta tela.
+Inteligência estratégica, ciclo rotineiro, futuro ciclo operacional, produção no Kanban, configuração de equipe como bloqueio, links públicos e pausa/retenção de Ativação não fazem parte desta tela.

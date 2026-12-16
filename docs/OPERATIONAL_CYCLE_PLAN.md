@@ -1,17 +1,17 @@
-# Ciclo Recorrente V2 — plano executável
+# Ciclo Rotineiro V2 — plano executável
 
 **Iniciado:** 2026-12-12  
 **Atualizado:** 2026-12-15
 
-**Estado:** persistência de CR e Aprendizagem aplicada; Gateway e frontend confirmados `Live` no Render em 15/12/2026; workflows OID e Aprendizagem publicados no n8n hospedado. O primeiro CR real foi criado para um cliente ativo. A primeira execução automática ocorreu em 15/12/2026 para a data recorrente 14/12, concluindo Observar, Interpretar e Decidir sem fontes, evidências, decisões ou falhas. Após o deploy do contrato de disponibilidade, uma execução manual idempotente para 15/12 também foi concluída e persistiu `source_availability: []`, resultado correto para o cliente sem integrações cadastradas. O Scheduler `hoko-operational-cycle-daily` está `ENABLED` para 00:15 em `America/Sao_Paulo`.
+**Estado:** persistência de CR e Aprendizagem aplicada; Gateway e frontend confirmados `Live` no Render em 15/12/2026; workflows OID e Aprendizagem publicados no n8n hospedado. O primeiro CR real foi criado para um cliente ativo. A primeira execução automática ocorreu em 15/12/2026 para a data rotineira 14/12, concluindo Observar, Interpretar e Decidir sem fontes, evidências, decisões ou falhas. Após o deploy do contrato de disponibilidade, uma execução manual idempotente para 15/12 também foi concluída e persistiu `source_availability: []`, resultado correto para o cliente sem integrações cadastradas. O Scheduler `hoko-operational-cycle-daily` está `ENABLED` para 00:15 em `America/Sao_Paulo`.
 
 **Controle:** marcar `[x]` somente após entrega e verificação. `schema.sql` deve refletir apenas o catálogo real após migrations executadas.
 
 ## Objetivo já acordado
 
-O Ciclo Recorrente (CR) é o monitor contínuo da saúde do cliente, organizado em competências mensais. Ele não se mistura ao Ciclo Estratégico (CE). O CR executa automaticamente seu próprio OID rotineiro — Observar, Interpretar e Decidir — durante o mês, e suas decisões são correções de curto prazo restritas à competência corrente; não atravessam ciclos.
+O Ciclo Rotineiro (CR) é o monitor contínuo da saúde do cliente, organizado em competências mensais. Ele não se mistura ao Ciclo Estratégico (CE). O CR executa automaticamente seu próprio OID rotineiro — Observar, Interpretar e Decidir — durante o mês, e suas decisões são correções de curto prazo restritas à competência corrente; não atravessam ciclos.
 
-O CR não planeja pautas, artes, publicações ou campanhas. Essa produção permanece no Kanban e é observada no momento de seus acontecimentos. Metas estratégicas vigentes são contexto, não metas mensais copiadas. Focos recorrentes são opcionais e expiram com a competência. **Ciclo Operacional (CO)** fica reservado ao futuro fluxo de construção e correção de pautas, briefings e entregas, fora desta etapa.
+O CR não planeja pautas, artes, publicações ou campanhas. Essa produção permanece no Kanban e é observada no momento de seus acontecimentos. Metas estratégicas vigentes são contexto, não metas mensais copiadas. Focos rotineiros são opcionais e expiram com a competência. **Ciclo Operacional (CO)** fica reservado ao futuro fluxo de construção e correção de pautas, briefings e entregas, fora desta etapa.
 
 Após o encerramento, o módulo de Aprendizagem consolida o mês em documento durável no RAG. O próximo CR não espera essa geração: se ela falhar, os dados anteriores são preservados para retomada e o monitoramento do novo mês continua. O CE permanece manual.
 
@@ -19,7 +19,7 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 
 - Frontend: `/ciclos` usa a experiência real e o cliente tipado do CR; os dados demonstrativos foram removidos.
 - Gateway e banco: migration aditiva aplicada em 13/12/2026; repositório, rotas públicas, despacho interno e worker durável estão implementados em código.
-- n8n hospedado: `CO-OBS-IA-OBSERVAR`, `CO-INT-IA-INTERPRETAR` e `CO-DEC-IA-DECIDIR` foram importados e publicados com webhooks próprios, protegidos pelo segredo interno compartilhado.
+- n8n hospedado: `CR-OBS-IA-OBSERVAR`, `CR-INT-IA-INTERPRETAR` e `CR-DEC-IA-DECIDIR` usam webhooks próprios, protegidos pelo segredo interno compartilhado.
 - Planejamento: já reúne metas vigentes, mas ainda não existe contrato de vínculo ou fotografia dessas metas no CR.
 - Frontend analítico reutilizável: `useDashboardPeriodQueries`, `buildPeriodPayload`, normalizadores, gráficos e endpoints de alcance, impressões, seguidores, tráfego, busca e conteúdos já trabalham por cliente e intervalo.
 - Coleta local encontrada: `platformSyncScheduler` não é cron diário nem fila persistente; ele apenas evita duas sincronizações simultâneas do mesmo cliente/plataforma em memória e hoje é disparado ao conectar recursos.
@@ -62,7 +62,7 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 - [x] **C13 — acompanhamento consultivo:** observações e interpretações ficam em `Acompanhamento do ciclo`, dentro da experiência do CR e agrupadas por execução/data. Cada detalhe preserva fontes e evidências e encaminha eventual decisão relacionada para `/decisoes`; não existem páginas independentes por etapa.
 - [x] **C14 — cadência e controle:** o OID rotineiro roda automaticamente uma vez ao dia. A interface mostra última atualização e estado; execução adicional arbitrária não é oferecida. O Admin pode tentar novamente somente uma execução que falhou.
 - [x] **C15 — disparo individual:** um EventBridge Scheduler diário aciona uma Lambda On-Demand despachante; o agendamento é global, mas o Gateway cria e processa uma execução idempotente separada para cada cliente elegível. Não criar agenda ou Lambda por cliente e não manter a Lambda aguardando o n8n.
-- [x] **C16 — data recorrente e virada:** a coleta das 00:00 busca o dia anterior; o despacho do CR ocorre às 00:15 em `America/Sao_Paulo` e usa o dia anterior como `operational_date`. No dia 1, essa execução ainda pertence ao mês encerrado. O novo mês pode ficar ativo enquanto o anterior permanece em encerramento por falha e aguarda retomada.
+- [x] **C16 — data rotineira e virada:** a coleta das 00:00 busca o dia anterior; o despacho do CR ocorre às 00:15 em `America/Sao_Paulo` e usa o dia anterior como `operational_date`. No dia 1, essa execução ainda pertence ao mês encerrado. O novo mês pode ficar ativo enquanto o anterior permanece em encerramento por falha e aguarda retomada.
 
 ## Estados e invariantes da primeira fatia
 
@@ -138,7 +138,7 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 - [x] Tratar vazio, carregamento, erro e permissão na primeira fatia.
 - [x] Manter produção e correção de peças fora do CR; esse futuro fluxo pertence ao CO.
 
-### CR4 — inteligência recorrente
+### CR4 — inteligência rotineira
 
 - [x] Fechar frequência diária e controle de execução do OID rotineiro.
 - [x] Confirmar os recursos reais de coleta e agendamento existentes na AWS.
@@ -147,7 +147,7 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 - [x] Construir e publicar no n8n hospedado workflows separados de Observar, Interpretar e Decidir rotineiros.
 - [x] Habilitar o EventBridge Scheduler somente após a criação do primeiro CR real e a conferência de filas limpas.
 - [x] Persistir saídas e decisões de curto prazo vinculadas ao ciclo.
-- [x] Impedir que decisões recorrentes atravessem o encerramento do CR.
+- [x] Impedir que decisões rotineiras atravessem o encerramento do CR.
 
 ### CR5 — central de decisões
 
@@ -160,6 +160,6 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 - [x] Fechar e implementar o encerramento técnico após a última execução diária da competência, expirando decisões rotineiras sem bloquear o novo ciclo.
 - [x] Criar persistência, fila recuperável e contrato de geração/publicação da Aprendizagem.
 - [x] Integrar histórico e detalhe reais em `/aprendizagem`, removendo o mock.
-- [x] Publicar `CO-APR-IA-APRENDER` no n8n hospedado, com webhook registrado e protegido.
+- [x] Publicar `CR-APR-IA-APRENDER` no n8n hospedado, com webhook registrado e protegido.
 - [ ] Validar uma geração real após o primeiro encerramento mensal homologado.
 - [ ] Homologar o percurso completo em produção. O caminho vazio diário, despacho, idempotência e persistência estão validados; faltam o caminho com fonte real e o fechamento mensal com Aprendizagem.

@@ -45,7 +45,7 @@ const statusLabels = {
 const reasonLabels = {
   activation: "Cliente ativado",
   periodic: "Atualização periódica",
-  operational_close: "Encerramento de ciclo recorrente",
+  operational_close: "Encerramento de ciclo rotineiro",
   manual: "Solicitação manual",
 } as const;
 

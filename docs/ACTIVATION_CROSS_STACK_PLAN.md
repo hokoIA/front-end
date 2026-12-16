@@ -14,7 +14,7 @@ A autorização:
 - pode ocorrer com limitações apontadas pela avaliação;
 - não exige justificativa ou registro separado de ressalvas;
 - libera a primeira análise estratégica;
-- não cria ciclo recorrente nem configuração de equipe automaticamente.
+- não cria ciclo rotineiro nem configuração de equipe automaticamente.
 
 ## Estado por entrega
 

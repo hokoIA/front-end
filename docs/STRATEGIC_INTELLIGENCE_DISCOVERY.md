@@ -7,7 +7,7 @@
 
 ## Objetivo e percurso acordado
 
-O Admin acompanha a inteligência macro do cliente ativo de modo contínuo. Cada execução preserva saídas separadas de **Observar**, **Interpretar** e **Decidir**; nem toda execução gera decisões. Na V2.0, toda execução é iniciada manualmente pelo Admin. Recorrência e uso automático da Aprendizagem de um CR encerrado são evoluções posteriores, não pendências desta versão. O CE não termina automaticamente ao encerrar um CR mensal.
+O Admin acompanha a inteligência macro do cliente ativo de modo contínuo. Cada execução preserva saídas separadas de **Observar**, **Interpretar** e **Decidir**; nem toda execução gera decisões. Na V2.0, toda execução é iniciada manualmente pelo Admin. A execução periódica do CE e o uso automático da Aprendizagem de um CR encerrado são evoluções posteriores, não pendências desta versão. O CE não termina automaticamente ao encerrar um CR mensal.
 
 - **Início da agência:** percepção de achados relevantes entre clientes; decisões pendentes com maior destaque.
 - **Visão Geral do cliente:** sinal breve de atualização ou atenção.
@@ -15,7 +15,7 @@ O Admin acompanha a inteligência macro do cliente ativo de modo contínuo. Cada
 - **Detalhe:** decisões pendentes primeiro, com acesso a Interpretar e Observar; sem decisão, começa por Observar. Saídas completas consultáveis separadamente.
 - **Decidir:** o Admin edita, aceita ou recusa cada decisão. Original e versão adotada são distinguíveis. Recusa permanece no histórico, fora da direção vigente.
 - **Planejamento Estratégico:** metas vigentes juntas independentemente da origem, OKRs e KPIs preservados. Aceite cria uma meta vigente imediatamente, com validade definida pelo Admin, sem prazo sugerido por IA. Vencimento a torna inativa; aviso antes do prazo e prorrogação manual. A equipe vê a direção aprovada, não as saídas estratégicas.
-- **CR:** mensal, com Aprendizagem durável ao final para alimentar o CE. Não criar lista de todas as saídas recorrentes diárias nesta etapa. Nova direção estratégica orienta trabalho criado depois do aceite; não altera nem sinaliza pautas ou artes já criadas.
+- **CR:** mensal, com Aprendizagem durável ao final para alimentar o CE. Não criar lista de todas as saídas rotineiras diárias nesta etapa. Nova direção estratégica orienta trabalho criado depois do aceite; não altera nem sinaliza pautas ou artes já criadas.
 - **CO:** reservado ao futuro fluxo de construção, revisão e correção de pautas, briefings e entregas.
 
 O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é o nome de trabalho discutido. A jornada real está em `/analises`. O endpoint síncrono `POST /api/analyze` não representa o OIDEA V2 e não possui mais uma tela própria nesta jornada. A Central de Decisões contextual permanece ligada ao CR.
@@ -76,7 +76,7 @@ O menu atual diz **Análises Estratégicas**; **Inteligência Estratégica** é 
 ### E4 — gatilhos, atenção e metas
 
 - [x] Permitir início exclusivamente manual e idempotente pelo Admin para cliente ativo. Não há enfileiramento pós-Ativação, cron ou disparo por encerramento de CR na V2.0.
-- [x] Manter recorrência e incorporação automática da Aprendizagem do CR fora da V2.0, preservando somente o início manual aprovado.
+- [x] Manter execução periódica e incorporação automática da Aprendizagem do CR fora da V2.0, preservando somente o início manual aprovado.
 - [x] Expor atenção estratégica no Início/Visão Geral apenas a usuários autorizados; endpoint, guard e superfícies foram implantados e aprovados pelo responsável.
 - [x] Persistir decisão original, ajuste, aceite/recusa e autoria; recusa consultável no histórico e controle otimista de versão nas mutações.
 - [x] Aceite cria meta com validade informada pelo Admin, sem alterar OKR/KPI; criação, vencimento na leitura, prorrogação manual e contagem visível até o fim da validade estão implantados e aprovados.
