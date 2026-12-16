@@ -12,7 +12,7 @@ const LABELS: Record<string, string> = {
   experiencia: "Experiência visual",
   legado: "Análise pontual",
   decisoes: "Central de Decisões",
-  ciclos: "Ciclos Operacionais",
+  ciclos: "Ciclos Recorrentes",
   aprendizagem: "Aprendizagem & Histórico",
   "alimentar-modelo": "Base de Contexto",
   metas: "Planejamento Estratégico",

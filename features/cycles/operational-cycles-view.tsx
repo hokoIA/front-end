@@ -52,14 +52,55 @@ function formatDay(value: string | null | undefined) {
   );
 }
 
-function outputText(output: OperationalStageOutput | undefined) {
-  if (!output?.content) return "Saída ainda não disponível.";
-  if (typeof output.content === "string") return output.content;
-  const content = output.content as Record<string, unknown>;
-  for (const key of ["summary", "resumo", "text", "texto", "observation", "interpretation"]) {
-    if (typeof content[key] === "string") return content[key] as string;
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : null;
+}
+
+function asRecords(value: unknown) {
+  return Array.isArray(value) ? value.map(asRecord).filter((item): item is Record<string, unknown> => Boolean(item)) : [];
+}
+
+function ObservationOutput({ output }: { output: OperationalStageOutput | undefined }) {
+  const content = asRecord(output?.content);
+  if (!content) return <p className="mt-2 text-sm text-hk-muted">Saída ainda não disponível.</p>;
+  const results = asRecords(content.resultados_observacao);
+  if (results.length === 0) {
+    const context = asRecord(content.contexto);
+    const availability = asRecords(context?.source_availability);
+    if (availability.length === 0) {
+      return <p className="mt-2 text-sm leading-relaxed text-hk-muted">Nenhuma integração cadastrada forneceu dados para esta atualização.</p>;
+    }
+    const availabilityLabels: Record<string, string> = {
+      fresh: "dados atualizados",
+      stale: "dados anteriores à data esperada",
+      unavailable: "sem métricas disponíveis",
+      not_connected: "não conectada",
+    };
+    return <ul className="mt-3 space-y-2">{availability.map((item, index) => <li key={`${String(item.platform)}-${index}`} className="text-sm text-hk-muted"><span className="font-medium text-hk-deep">{String(item.platform)}</span>: {availabilityLabels[String(item.availability)] ?? "disponibilidade desconhecida"}</li>)}</ul>;
   }
-  return "Saída estruturada disponível para consulta.";
+  const observations = results.flatMap((result) => {
+    const source = asRecord(result.fonte);
+    return asRecords(result.observacoes).map((item) => ({
+      source: typeof source?.nome === "string" ? source.nome : "Fonte consultada",
+      text: typeof item.observacao === "string" ? item.observacao : "",
+      reference: typeof item.referencia === "string" ? item.referencia : null,
+    })).filter((item) => item.text);
+  });
+  if (observations.length === 0) return <p className="mt-2 text-sm text-hk-muted">As fontes foram consultadas, mas nenhum fato observável foi identificado.</p>;
+  return <ul className="mt-3 space-y-3">{observations.map((item, index) => <li key={`${item.reference ?? item.source}-${index}`} className="text-sm leading-relaxed text-hk-muted"><span className="block text-xs font-semibold uppercase tracking-[0.06em] text-hk-action">{item.source}</span><span className="mt-1 block text-hk-deep">{item.text}</span>{item.reference ? <span className="mt-1 block text-xs">Referência: {item.reference}</span> : null}</li>)}</ul>;
+}
+
+function InterpretationOutput({ output, hasObservation }: { output: OperationalStageOutput | undefined; hasObservation: boolean }) {
+  const content = asRecord(output?.content);
+  if (!content) return <p className="mt-2 text-sm text-hk-muted">Saída ainda não disponível.</p>;
+  const interpretations = asRecords(content.interpretacoes);
+  if (interpretations.length === 0) {
+    return <p className="mt-2 text-sm leading-relaxed text-hk-muted">{hasObservation ? "Nenhuma interpretação relevante foi identificada nesta atualização." : "Nenhuma interpretação foi gerada porque esta atualização não encontrou observações."}</p>;
+  }
+  return <ul className="mt-3 space-y-3">{interpretations.map((item, index) => {
+    const limitations = Array.isArray(item.limitacoes) ? item.limitacoes.map(String).filter(Boolean) : [];
+    return <li key={String(item.id_interpretacao ?? index)} className="text-sm leading-relaxed text-hk-muted"><span className="block text-hk-deep">{String(item.interpretacao ?? "Interpretação sem descrição.")}</span>{item.confianca ? <span className="mt-1 block text-xs">Confiança: {String(item.confianca)}</span> : null}{limitations.length ? <span className="mt-1 block text-xs">Limitações: {limitations.join(" · ")}</span> : null}</li>;
+  })}</ul>;
 }
 
 function Metric({ label, value, loading }: { label: string; value: number | null | undefined; loading: boolean }) {
@@ -74,6 +115,8 @@ function Metric({ label, value, loading }: { label: string; value: number | null
 function ExecutionRow({ execution, canManage, onRetry, retrying }: { execution: OperationalExecution; canManage: boolean; onRetry: () => void; retrying: boolean }) {
   const observation = execution.outputs?.find((item) => item.stage === "observe");
   const interpretation = execution.outputs?.find((item) => item.stage === "interpret");
+  const observationContent = asRecord(observation?.content);
+  const hasObservation = asRecords(observationContent?.resultados_observacao).some((result) => asRecords(result.observacoes).length > 0);
   return (
     <details className="group border-t border-hk-divider first:border-t-0">
       <summary className="flex cursor-pointer list-none items-center gap-3 py-4">
@@ -92,11 +135,11 @@ function ExecutionRow({ execution, canManage, onRetry, retrying }: { execution: 
       <div className="grid gap-3 pb-4 pl-7 md:grid-cols-2">
         <div className="rounded-lg bg-hk-surface-muted p-4">
           <p className="text-sm font-semibold text-hk-deep">Observação</p>
-          <p className="mt-2 text-sm leading-relaxed text-hk-muted">{outputText(observation)}</p>
+          <ObservationOutput output={observation} />
         </div>
         <div className="rounded-lg bg-hk-surface-muted p-4">
           <p className="text-sm font-semibold text-hk-deep">Interpretação</p>
-          <p className="mt-2 text-sm leading-relaxed text-hk-muted">{outputText(interpretation)}</p>
+          <InterpretationOutput output={interpretation} hasObservation={hasObservation} />
         </div>
       </div>
     </details>

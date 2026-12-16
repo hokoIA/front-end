@@ -134,6 +134,7 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 - [x] Reutilizar contratos existentes em um resumo compacto das plataformas conectadas.
 - [x] Exibir decisões pendentes em destaque e encaminhar a deliberação para `/decisoes`.
 - [x] Disponibilizar observações e interpretações em detalhe secundário, sem criar alertas.
+- [x] Exibir o conteúdo estruturado das saídas e explicar explicitamente execuções sem fontes ou sem interpretações, sem texto genérico de consulta inexistente.
 - [x] Tratar vazio, carregamento, erro e permissão na primeira fatia.
 - [x] Manter produção e correção de peças fora do CR; esse futuro fluxo pertence ao CO.
 
