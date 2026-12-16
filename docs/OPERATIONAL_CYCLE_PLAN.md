@@ -1,7 +1,7 @@
 # Ciclo Rotineiro V2 — plano executável
 
 **Iniciado:** 2026-12-12  
-**Atualizado:** 2026-12-15
+**Atualizado:** 2026-12-16
 
 **Estado:** persistência de CR e Aprendizagem aplicada; Gateway e frontend confirmados `Live` no Render em 15/12/2026; workflows OID e Aprendizagem publicados no n8n hospedado. O primeiro CR real foi criado para um cliente ativo. A primeira execução automática ocorreu em 15/12/2026 para a data rotineira 14/12, concluindo Observar, Interpretar e Decidir sem fontes, evidências, decisões ou falhas. Após o deploy do contrato de disponibilidade, uma execução manual idempotente para 15/12 também foi concluída e persistiu `source_availability: []`, resultado correto para o cliente sem integrações cadastradas. O Scheduler `hoko-operational-cycle-daily` está `ENABLED` para 00:15 em `America/Sao_Paulo`.
 
@@ -19,7 +19,7 @@ Após o encerramento, o módulo de Aprendizagem consolida o mês em documento du
 
 - Frontend: `/ciclos` usa a experiência real e o cliente tipado do CR; os dados demonstrativos foram removidos.
 - Gateway e banco: migration aditiva aplicada em 13/12/2026; repositório, rotas públicas, despacho interno e worker durável estão implementados em código.
-- n8n hospedado: `CR-OBS-IA-OBSERVAR`, `CR-INT-IA-INTERPRETAR` e `CR-DEC-IA-DECIDIR` usam webhooks próprios, protegidos pelo segredo interno compartilhado.
+- n8n hospedado: `CR-OBS-IA-OBSERVAR`, `CR-INT-IA-INTERPRETAR`, `CR-DEC-IA-DECIDIR` e `CR-APR-IA-APRENDER` foram republicados com a nomenclatura rotineira em 16/12/2026, mantendo IDs e webhooks. Os quatro ficaram ativos; o healthcheck respondeu `200` e cada webhook respondeu `403` sem credencial, confirmando registro e proteção.
 - Planejamento: já reúne metas vigentes, mas ainda não existe contrato de vínculo ou fotografia dessas metas no CR.
 - Frontend analítico reutilizável: `useDashboardPeriodQueries`, `buildPeriodPayload`, normalizadores, gráficos e endpoints de alcance, impressões, seguidores, tráfego, busca e conteúdos já trabalham por cliente e intervalo.
 - Coleta local encontrada: `platformSyncScheduler` não é cron diário nem fila persistente; ele apenas evita duas sincronizações simultâneas do mesmo cliente/plataforma em memória e hoje é disparado ao conectar recursos.
